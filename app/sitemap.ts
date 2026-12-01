@@ -4,40 +4,25 @@ import { getSiteUrl } from '@/lib/site-url';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
 
-  const currentDate = new Date();
-  const yesterday = new Date(currentDate.getTime() - 24 * 60 * 60 * 1000);
-  const twoDaysAgo = new Date(currentDate.getTime() - 2 * 24 * 60 * 60 * 1000);
-  const threeDaysAgo = new Date(
-    currentDate.getTime() - 3 * 24 * 60 * 60 * 1000,
-  );
-  const weekAgo = new Date(currentDate.getTime() - 7 * 24 * 60 * 60 * 1000);
-
+  // No lastmod: these pages have no stored content-change date, and build-time
+  // (or made-up "days ago") dates would tell Google every URL changed on each deploy.
   // Only routes that have a matching app/.../page.tsx (no sitemap-only placeholders).
   return [
-    { url: baseUrl, lastModified: currentDate },
-    { url: `${baseUrl}/about`, lastModified: currentDate },
-    { url: `${baseUrl}/amenities`, lastModified: weekAgo },
-    { url: `${baseUrl}/buying-guide`, lastModified: currentDate },
-    { url: `${baseUrl}/home-valuation`, lastModified: currentDate },
-    { url: `${baseUrl}/listings`, lastModified: yesterday },
-    { url: `${baseUrl}/market-data`, lastModified: twoDaysAgo },
-    { url: `${baseUrl}/mortgage-calculator`, lastModified: currentDate },
-    { url: `${baseUrl}/properties/search`, lastModified: yesterday },
-    { url: `${baseUrl}/schools`, lastModified: weekAgo },
-    { url: `${baseUrl}/sell-your-home`, lastModified: currentDate },
-    {
-      url: `${baseUrl}/summerlin-west-market-snapshot`,
-      lastModified: currentDate,
-    },
-    {
-      url: `${baseUrl}/summerlin-west-schools-commute-amenities`,
-      lastModified: currentDate,
-    },
-    {
-      url: `${baseUrl}/summerlin-west-villages-comparison`,
-      lastModified: currentDate,
-    },
-    { url: `${baseUrl}/transportation`, lastModified: weekAgo },
-    { url: `${baseUrl}/villages`, lastModified: threeDaysAgo },
+    { url: baseUrl },
+    { url: `${baseUrl}/about` },
+    { url: `${baseUrl}/amenities` },
+    { url: `${baseUrl}/buying-guide` },
+    { url: `${baseUrl}/home-valuation` },
+    { url: `${baseUrl}/listings` },
+    { url: `${baseUrl}/market-data` },
+    { url: `${baseUrl}/mortgage-calculator` },
+    { url: `${baseUrl}/properties/search` },
+    { url: `${baseUrl}/schools` },
+    { url: `${baseUrl}/sell-your-home` },
+    { url: `${baseUrl}/summerlin-west-market-snapshot` },
+    { url: `${baseUrl}/summerlin-west-schools-commute-amenities` },
+    { url: `${baseUrl}/summerlin-west-villages-comparison` },
+    { url: `${baseUrl}/transportation` },
+    { url: `${baseUrl}/villages` },
   ];
 }
