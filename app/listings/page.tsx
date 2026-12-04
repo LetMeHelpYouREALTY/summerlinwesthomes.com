@@ -1,6 +1,6 @@
 'use client';
 
-import { ExternalLink, Filter, Home, Search } from 'lucide-react';
+import { ExternalLink, Filter, Search } from 'lucide-react';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
@@ -39,33 +39,6 @@ export default function ListingsPage() {
       </PageHero>
 
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
-        {/* Live Luxury Office Inventory */}
-        <section className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
-          <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
-              Live MLS Feed · Updated Continuously
-            </p>
-            <h2 className="mt-1 flex items-center gap-2 font-serif text-3xl text-[#0b1226]">
-              <Home className="h-6 w-6 text-[#8f6c2e]" aria-hidden />
-              Active Summerlin West &amp; Luxury Residences
-            </h2>
-            <p className="mt-1 text-sm text-[#475569]">
-              Filter active single-family estates, townhomes, and luxury homes
-              from $500,000 to $5,000,000+.
-            </p>
-          </div>
-          <SectionImage
-            imageId="service-luxury-buying"
-            caption="Shortlist residences online, then schedule private showings directly with Dr. Jan Duffy."
-            className="mb-8"
-          />
-          <div
-            dangerouslySetInnerHTML={{
-              __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="500000" price-max="5000000" show-filters="true" show-sort="true" show-pagination="true"></realscout-office-listings>`,
-            }}
-          />
-        </section>
-
         {/* Search & Valuation Dual Panel */}
         <section className="grid gap-8 lg:grid-cols-2">
           <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">

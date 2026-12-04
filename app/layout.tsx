@@ -10,10 +10,8 @@ import BreadcrumbTrail from '@/components/seo/breadcrumb-trail';
 import AeoGbpStrip from '@/components/seo/aeo-gbp-strip';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
-import CalendlyAfterListings from '@/components/calendly-after-listings';
 import CalendlyClient from '@/components/calendly-client';
 import LocalBusinessJsonLd from '@/components/gbp/local-business-jsonld';
-import SectionImage from '@/components/media/section-image';
 import './globals.css';
 
 declare global {
@@ -231,41 +229,6 @@ export default function RootLayout({
         {children}
 
         <AeoGbpStrip />
-
-        <section
-          aria-label="Featured Summerlin West live MLS listings"
-          className="border-t border-[#c6a769]/30 bg-[#f2efe9] px-4 py-14"
-        >
-          <div className="mx-auto max-w-6xl">
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-              Las Vegas REALTORS® MLS · Live Feed
-            </p>
-            <h2 className="mt-2 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
-              Featured Summerlin West Luxury Listings
-            </h2>
-            <p className="mx-auto mt-3 mb-8 max-w-2xl text-center text-sm text-[#475569] md:text-base">
-              Active MLS residences curated by {BUSINESS.gbpTitle}. Call{' '}
-              <a
-                href={`tel:${BUSINESS.phoneTel}`}
-                className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
-              >
-                {BUSINESS.phoneDisplay}
-              </a>{' '}
-              daily 8:00 AM–8:00 PM for private showings.
-            </p>
-            <SectionImage
-              imageId="hero-listings"
-              caption={`Live Summerlin West & Las Vegas luxury MLS inventory · ${BUSINESS.gbpTitle}`}
-              className="mb-8"
-            />
-            <div
-              dangerouslySetInnerHTML={{
-                __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="500000" price-max="5000000"></realscout-office-listings>`,
-              }}
-            />
-            <CalendlyAfterListings />
-          </div>
-        </section>
 
         <GlobalRouteFaq />
         <SiteFooter />

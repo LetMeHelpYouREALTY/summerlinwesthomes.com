@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import OfficeListingsCarousel from '@/components/listings/office-listings-carousel';
 import { imageMeta, imageSrc, type SiteImageId } from '@/lib/images';
 import { BUSINESS } from '@/lib/business';
 
@@ -9,6 +10,8 @@ type PageHeroProps = {
   eyebrow?: string;
   children?: React.ReactNode;
   priority?: boolean;
+  /** Search page renders the same carousel itself so filters can update it. */
+  showListings?: boolean;
 };
 
 export default function PageHero({
@@ -18,11 +21,13 @@ export default function PageHero({
   eyebrow = `${BUSINESS.gbpTitle} · Las Vegas, NV ${BUSINESS.postalCode}`,
   children,
   priority = true,
+  showListings = true,
 }: PageHeroProps) {
   const meta = imageMeta(imageId);
   const src = imageSrc(imageId);
 
   return (
+    <>
     <section className="relative flex min-h-[28rem] items-end overflow-hidden bg-[#0b1226] md:min-h-[34rem]">
       <Image
         src={src}
@@ -49,5 +54,7 @@ export default function PageHero({
         {children}
       </div>
     </section>
+    {showListings ? <OfficeListingsCarousel /> : null}
+    </>
   );
 }

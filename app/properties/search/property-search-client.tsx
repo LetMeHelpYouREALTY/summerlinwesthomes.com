@@ -3,11 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import {
   ExternalLink,
-  MapPin,
   Search,
   Sliders,
 } from 'lucide-react';
 import PageHero from '@/components/media/page-hero';
+import OfficeListingsCarousel from '@/components/listings/office-listings-carousel';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
@@ -99,8 +99,8 @@ export default function PropertySearchClient() {
     setSearchSubmitted(true);
     window.requestAnimationFrame(() => {
       const el =
-        document.getElementById('active-criteria-banner') ??
-        document.getElementById('live-mls-results');
+        document.getElementById('office-listings-carousel') ??
+        document.getElementById('active-criteria-banner');
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -124,6 +124,7 @@ export default function PropertySearchClient() {
     <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-search"
+        showListings={false}
         eyebrow={`Live MLS Property Search · ${BUSINESS.gbpTitle}`}
         title="Search Summerlin West & Luxury Las Vegas Homes"
         subtitle="Filter live Las Vegas REALTORS® MLS inventory across The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City, and Del Webb."
@@ -150,8 +151,13 @@ export default function PropertySearchClient() {
         </div>
       </PageHero>
 
+      <OfficeListingsCarousel
+        priceMin={appliedCriteria.minPrice || '500000'}
+        propertyTypes={realScoutPropertyTypes(appliedCriteria.propertyType)}
+      />
+
       {/* Interactive Luxury Criteria Builder */}
-      <section className="relative z-20 -mt-8 px-4">
+      <section className="relative z-20 px-4 pt-10">
         <div className="mx-auto max-w-6xl">
           <form
             onSubmit={handleSearch}
@@ -367,35 +373,6 @@ export default function PropertySearchClient() {
               </div>
             )}
           </form>
-        </div>
-      </section>
-
-      {/* Live MLS Results */}
-      <section
-        id="live-mls-results"
-        className="mx-auto max-w-6xl scroll-mt-36 px-4 py-14"
-      >
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
-              RealScout Live MLS Feed
-            </p>
-            <h2 className="mt-1 font-serif text-3xl text-[#0b1226] md:text-4xl">
-              Active Summerlin West Residences
-            </h2>
-          </div>
-          <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
-            <MapPin className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
-            ZIPs {BUSINESS.serviceZipCodes.join(', ')}
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
-          <div
-            dangerouslySetInnerHTML={{
-              __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="${realScoutPropertyTypes(appliedCriteria.propertyType)}" price-min="${appliedCriteria.minPrice || '500000'}" show-filters="true" show-sort="true" show-pagination="true"></realscout-office-listings>`,
-            }}
-          />
         </div>
       </section>
 

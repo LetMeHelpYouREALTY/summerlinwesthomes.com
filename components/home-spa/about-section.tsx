@@ -13,7 +13,6 @@ import {
   Star,
 } from 'lucide-react';
 import PageHero from '@/components/media/page-hero';
-import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
 import {
@@ -231,31 +230,6 @@ export default function AboutSection() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="mb-8 text-center">
-            <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
-              Curated Summerlin West Residences on the Market
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-sm text-[#475569] md:text-base">
-              Preview active luxury homes in Summerlin West before scheduling
-              your private tour from our West Twain Avenue office.
-            </p>
-          </div>
-          <SectionImage
-            imageId="h3-showing"
-            caption="Private showing preparation with Dr. Jan Duffy across Summerlin West."
-            className="mx-auto mb-8 max-w-4xl"
-          />
-          <div
-            className="rounded-2xl border border-[#c6a769]/35 bg-[#faf8f4] p-6 shadow-sm"
-            dangerouslySetInnerHTML={{
-              __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="650000" price-max="3500000"></realscout-office-listings>`,
-            }}
-          />
         </div>
       </section>
 

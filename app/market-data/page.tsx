@@ -183,28 +183,6 @@ export default function MarketDataPage() {
         </div>
       </section>
 
-      {/* Live Luxury Feed */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="mb-8 text-center">
-            <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
-              Live Summerlin West Luxury Market Feed
-            </h2>
-            <p className="mt-2 text-sm text-[#475569]">
-              Active single-family and luxury inventory pulled directly from
-              RealScout MLS.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#c6a769]/40 bg-[#faf8f4] p-6 shadow-md">
-            <div
-              dangerouslySetInnerHTML={{
-                __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="500000" price-max="5000000"></realscout-office-listings>`,
-              }}
-            />
-          </div>
-        </div>
-      </section>
-
       <ImageCta
         imageId="hero-market"
         title="Request a Village-Specific MLS Comp Packet"

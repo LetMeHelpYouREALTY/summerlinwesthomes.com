@@ -29,6 +29,7 @@ import {
   LEAD_FORM_ERROR_MESSAGE,
   submitContactForm,
 } from '@/lib/submit-contact-form';
+import OfficeListingsCarousel from '@/components/listings/office-listings-carousel';
 
 const btnGold =
   'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#d8c58e] px-6 font-semibold text-[#0b1226] shadow-md transition hover:-translate-y-0.5 hover:bg-[#ebdcb2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8c58e]';
@@ -43,6 +44,7 @@ export default function SummerlinWestHomes() {
   return (
     <div className="min-h-screen bg-[#faf8f4] pb-24 text-[#0b1226] md:pb-0">
       <HeroSection />
+      <OfficeListingsCarousel />
       <TrackRecord />
       <TwoPaths />
       <Villages />
