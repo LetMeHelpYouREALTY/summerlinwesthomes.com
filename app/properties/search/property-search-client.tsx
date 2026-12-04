@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ExternalLink,
   MapPin,
@@ -35,14 +35,39 @@ const PROPERTY_TYPES = [
   'Luxury Townhome / Condo',
 ];
 
+type SearchCriteria = {
+  village: string;
+  minPrice: string;
+  minBeds: string;
+  propertyType: string;
+};
+
+const DEFAULT_CRITERIA: SearchCriteria = {
+  village: '',
+  minPrice: '500000',
+  minBeds: '',
+  propertyType: '',
+};
+
+function realScoutPropertyTypes(propertyType: string): string {
+  if (propertyType === 'Luxury Townhome / Condo') return 'TC,MF';
+  if (propertyType) return 'SFR';
+  return 'SFR,MF,TC';
+}
+
+function matchOption(options: string[], query: string): string {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return '';
+  return (
+    options.find((option) => option.toLowerCase().includes(needle)) ?? ''
+  );
+}
+
 export default function PropertySearchClient() {
-  const [searchParams, setSearchParams] = useState({
-    village: '',
-    minPrice: '500000',
-    maxPrice: '5000000',
-    minBeds: '',
-    propertyType: '',
-  });
+  const [searchParams, setSearchParams] =
+    useState<SearchCriteria>(DEFAULT_CRITERIA);
+  const [appliedCriteria, setAppliedCriteria] =
+    useState<SearchCriteria>(DEFAULT_CRITERIA);
 
   const [filters, setFilters] = useState({
     showFilters: false,
@@ -56,8 +81,21 @@ export default function PropertySearchClient() {
 
   const [searchSubmitted, setSearchSubmitted] = useState(false);
 
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get('q');
+    if (!query) return;
+    const village = matchOption(VILLAGES, query);
+    const propertyType = matchOption(PROPERTY_TYPES, query);
+    if (!village && !propertyType) return;
+    const next = { ...DEFAULT_CRITERIA, village, propertyType };
+    setSearchParams(next);
+    setAppliedCriteria(next);
+    setSearchSubmitted(true);
+  }, []);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    setAppliedCriteria(searchParams);
     setSearchSubmitted(true);
     window.requestAnimationFrame(() => {
       const el =
@@ -292,17 +330,22 @@ export default function PropertySearchClient() {
                     Active Search Criteria Applied
                   </p>
                   <p className="mt-0.5 text-xs text-[#e2e8f0]">
-                    {searchParams.village || 'All Summerlin Villages'} · Min $
-                    {Number(searchParams.minPrice).toLocaleString()}
-                    {searchParams.minBeds
-                      ? ` · ${searchParams.minBeds}+ Beds`
+                    {appliedCriteria.village || 'All Summerlin Villages'} · Min $
+                    {Number(appliedCriteria.minPrice).toLocaleString()}
+                    {appliedCriteria.minBeds
+                      ? ` · ${appliedCriteria.minBeds}+ Beds`
                       : ''}
-                    {searchParams.propertyType
-                      ? ` · ${searchParams.propertyType}`
+                    {appliedCriteria.propertyType
+                      ? ` · ${appliedCriteria.propertyType}`
                       : ''}
                     {activeFeatureTags.length > 0
                       ? ` · ${activeFeatureTags.join(', ')}`
                       : ''}
+                  </p>
+                  <p className="mt-1 text-xs text-[#cbd5e1]">
+                    The live feed below applies your price range and property
+                    type. Village, bedroom, and lifestyle preferences are refined
+                    in the RealScout map or with Dr. Jan.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -350,7 +393,7 @@ export default function PropertySearchClient() {
         <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
           <div
             dangerouslySetInnerHTML={{
-              __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="${searchParams.minPrice || '500000'}" price-max="5000000" show-filters="true" show-sort="true" show-pagination="true"></realscout-office-listings>`,
+              __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="${realScoutPropertyTypes(appliedCriteria.propertyType)}" price-min="${appliedCriteria.minPrice || '500000'}" show-filters="true" show-sort="true" show-pagination="true"></realscout-office-listings>`,
             }}
           />
         </div>
