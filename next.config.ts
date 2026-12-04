@@ -48,9 +48,22 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    // Host canonicalization is handled at the Vercel project/domain layer.
-    // Keeping host redirects in-app can create loops if Vercel host rules differ.
-    return [];
+    // www.summerlinwesthomes.com is the production host. The *.vercel.app
+    // alias also serves production, so send it permanently to www. The apex
+    // domain already redirects at Vercel's edge and never reaches this app.
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'summerlinwesthomes-com.vercel.app',
+          },
+        ],
+        destination: 'https://www.summerlinwesthomes.com/:path*',
+        permanent: true,
+      },
+    ];
   },
 };
 
