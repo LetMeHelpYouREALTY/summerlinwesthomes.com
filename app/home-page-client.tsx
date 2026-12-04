@@ -646,7 +646,16 @@ function RedRockStrip() {
         </h2>
         <p className="mt-2 text-sm text-[#475569] md:text-base">
           Summerlin West borders the Red Rock Canyon National Conservation Area,
-          pairing architectural desert residences with scenic trail access.
+          pairing architectural desert residences with scenic trail access. Golf,
+          dining, and trail distances are in the{' '}
+          <Link
+            href="/amenities"
+            prefetch={false}
+            className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
+          >
+            Summerlin West amenities guide
+          </Link>
+          .
         </p>
       </div>
 

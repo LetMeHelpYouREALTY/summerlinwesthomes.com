@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   Bus,
   Car,
@@ -175,9 +176,21 @@ export default function TransportationPage() {
       {/* Quick Commute Benchmarks */}
       <section className="border-b border-[#c6a769]/25 bg-white py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="mb-8 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
+          <h2 className="mb-3 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
             Typical Off-Peak Drive Times From Summerlin West
           </h2>
+          <p className="mx-auto mb-8 max-w-2xl text-center text-sm text-[#475569] md:text-base">
+            Venue addresses for golf, Downtown Summerlin, and Red Rock Canyon are
+            in the{' '}
+            <Link
+              href="/amenities"
+              prefetch={false}
+              className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
+            >
+              Summerlin West amenities and golf guide
+            </Link>
+            .
+          </p>
           <HeadingPhotoGrid
             columns={4}
             items={[

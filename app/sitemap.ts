@@ -4,12 +4,11 @@ import { getSiteUrl } from '@/lib/site-url';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
 
-  // No lastmod on unchanged routes: these pages have no stored content-change
-  // date, and a build-time stamp would tell Google every URL changed on each deploy.
-  // /amenities is the exception. Search Console last crawled it on 2026-05-07 and
-  // left it out of the index. The page was rewritten on 2026-12-04.
+  // No lastmod on unchanged routes: a build-time stamp would tell Google every
+  // URL changed on each deploy. Dates below are real content changes on 2026-12-04.
+  // /amenities was last crawled on 2026-05-07 and left out of the index.
   return [
-    { url: baseUrl },
+    { url: baseUrl, lastModified: '2026-12-04' },
     { url: `${baseUrl}/about` },
     { url: `${baseUrl}/amenities`, lastModified: '2026-12-04' },
     { url: `${baseUrl}/buying-guide` },
@@ -25,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/summerlin-west-market-snapshot` },
     { url: `${baseUrl}/summerlin-west-schools-commute-amenities` },
     { url: `${baseUrl}/summerlin-west-villages-comparison` },
-    { url: `${baseUrl}/transportation` },
-    { url: `${baseUrl}/villages` },
+    { url: `${baseUrl}/transportation`, lastModified: '2026-12-04' },
+    { url: `${baseUrl}/villages`, lastModified: '2026-12-04' },
   ];
 }

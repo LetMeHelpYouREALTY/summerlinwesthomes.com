@@ -217,9 +217,21 @@ export default function VillagesPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
             Geographic Orientation · West Las Vegas
           </p>
-          <h2 className="mt-2 mb-6 font-serif text-3xl text-[#0b1226] md:text-4xl">
+          <h2 className="mt-2 mb-3 font-serif text-3xl text-[#0b1226] md:text-4xl">
             Summerlin West Boundaries &amp; Master Plan Coverage
           </h2>
+          <p className="mx-auto mb-6 max-w-2xl text-sm text-[#475569] md:text-base">
+            Golf, dining, and Red Rock trails beside these villages are listed in
+            the{' '}
+            <Link
+              href="/amenities"
+              prefetch={false}
+              className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
+            >
+              Summerlin West amenities guide
+            </Link>
+            .
+          </p>
           <SectionImage
             imageId="section-red-rock"
             caption="Summerlin West rises between the 215 Beltway and Red Rock Canyon National Conservation Area."
