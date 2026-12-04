@@ -223,11 +223,16 @@ export function telHref(): string {
   return `tel:${BUSINESS.phoneTel}`;
 }
 
-export function directionsHref(): string {
-  const destination = encodeURIComponent(
-    `${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}`,
-  );
-  return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+export function officeDestination(): string {
+  return `${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}`;
+}
+
+export function directionsHref(origin?: string): string {
+  const destination = encodeURIComponent(officeDestination());
+  const originParam = origin
+    ? `&origin=${encodeURIComponent(origin)}`
+    : '';
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}${originParam}`;
 }
 
 export function mapsPlaceHref(): string {
@@ -236,6 +241,10 @@ export function mapsPlaceHref(): string {
 
 export function mapsEmbedSrc(): string {
   return `https://www.google.com/maps?cid=${BUSINESS.mapsCid}&output=embed`;
+}
+
+export function mapsDirectionsEmbedSrc(origin: string): string {
+  return `https://maps.google.com/maps?saddr=${encodeURIComponent(origin)}&daddr=${encodeURIComponent(officeDestination())}&output=embed`;
 }
 
 export function gbpProfileHref(): string {

@@ -1,4 +1,5 @@
 import { ExternalLink, MapPin, Navigation, Phone } from 'lucide-react';
+import OfficeLocator from '@/components/gbp/office-locator';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
@@ -7,8 +8,6 @@ import {
   directionsHref,
   formattedAddress,
   gbpProfileHref,
-  mapsEmbedSrc,
-  mapsPlaceHref,
   telHref,
 } from '@/lib/business';
 
@@ -50,31 +49,11 @@ export default function FindOurOfficePage() {
             Locate the West Twain Avenue Office
           </h2>
           <p className="mx-auto mt-3 mb-8 max-w-2xl text-center text-sm text-[#475569] md:text-base">
-            This map is the verified Google Business Profile pin for{' '}
-            {BUSINESS.gbpTitle}, at {formattedAddress()}.
+            Start from an address or your current location. The only pin is the
+            verified Google Business Profile for {BUSINESS.gbpTitle}, at{' '}
+            {formattedAddress()}.
           </p>
-          <div className="h-[70vh] min-h-[28rem] overflow-hidden rounded-2xl border border-[#c6a769]/40 bg-[#0b1226] shadow-md md:min-h-[640px]">
-            <iframe
-              src={mapsEmbedSrc()}
-              title={`Google Maps pin for ${BUSINESS.gbpTitle}, ${formattedAddress()}`}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-          <p className="mt-4 text-center text-sm">
-            <a
-              href={mapsPlaceHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4 hover:text-[#8f6c2e]"
-            >
-              Open this pin in Google Maps
-            </a>
-          </p>
+          <OfficeLocator />
         </div>
       </section>
 
