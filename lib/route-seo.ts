@@ -78,7 +78,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     aeoEyebrow: 'A short answer',
     aeoQuestion:
       'Who is the luxury real estate specialist for Summerlin West, Las Vegas?',
-    aeoAnswer: `${GBP_OFFICE_SUMMARY} is led by Dr. Jan Duffy, REALTOR®, with Berkshire Hathaway HomeServices Nevada Properties. Services span luxury residential sales, buyer representation, new construction, 55+ active adult communities, investment consulting, divorce and probate real estate, and relocation across ZIP codes 89134, 89135, 89138, 89144, and 89166.`,
+    aeoAnswer: `${GBP_OFFICE_SUMMARY} is led by Dr. Jan Duffy, REALTOR®. Services span luxury residential sales, buyer representation, new construction, 55+ active adult communities, investment consulting, divorce and probate real estate, and relocation across ZIP codes 89134, 89135, 89138, 89144, and 89166.`,
     serviceName: 'Summerlin West Luxury Real Estate Representation',
     serviceDescription: BUSINESS.description,
     faqs: [
@@ -116,20 +116,18 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'AboutPage',
     title: 'About Dr. Jan Duffy, REALTOR®',
     description:
-      'Meet Dr. Jan Duffy, REALTOR®, at Berkshire Hathaway HomeServices Nevada Properties. Summerlin West, Las Vegas. Open daily 8 AM–8 PM.',
+      'Meet Dr. Jan Duffy, REALTOR®, serving Summerlin West and Las Vegas. Open daily 8:00 AM–8:00 PM. Call (702) 842-0410.',
     keywords: [
       'Dr. Jan Duffy Summerlin',
       'Summerlin Real Estate agent',
-      'Berkshire Hathaway HomeServices Nevada Properties',
       'Summerlin West Las Vegas REALTOR',
     ],
     heroImageId: 'hero-about',
     faqImageId: 'service-private-client-office',
     geoFocus: ['Downtown Summerlin', 'Summerlin West', 'Las Vegas NV 89135'],
     aeoEyebrow: 'Verified Agent Profile',
-    aeoQuestion:
-      'Who leads Summerlin Real Estate, and which brokerage does she work with?',
-    aeoAnswer: `Dr. Jan Duffy is a Nevada REALTOR® with ${BUSINESS.brokerage} since September 2008, operating ${GBP_OFFICE_SUMMARY}. She has over 35 years of Las Vegas market experience, $127M+ in career sales volume, and 500+ clients served across Summerlin, Las Vegas, and Henderson.`,
+    aeoQuestion: 'Who leads Summerlin Real Estate?',
+    aeoAnswer: `Dr. Jan Duffy is a Nevada REALTOR® serving Summerlin West since September 2008, operating ${GBP_OFFICE_SUMMARY}. She has over 35 years of Las Vegas market experience, $127M+ in career sales volume, and 500+ clients served across Summerlin, Las Vegas, and Henderson.`,
     serviceName: 'Private Client Real Estate Advisory',
     serviceDescription:
       'Direct one-to-one representation by Dr. Jan Duffy across luxury resale, new construction, 55+ active adult, investment, relocation, divorce, and probate real estate in Clark County, Nevada.',
@@ -137,7 +135,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question:
           'Who is the lead agent for Summerlin Real Estate | Homes by Dr. Jan Duffy?',
-        answer: `Dr. Jan Duffy, REALTOR®, with ${BUSINESS.brokerage}, has served Las Vegas and Summerlin buyers and sellers since 2008 with 35 years in the Las Vegas valley.`,
+        answer: `Dr. Jan Duffy, REALTOR®, has served Las Vegas and Summerlin buyers and sellers since 2008 with 35 years in the Las Vegas valley.`,
       },
       {
         question:
@@ -479,13 +477,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     keywords: [
       'sell my Summerlin West home',
       'Summerlin luxury listing agent',
-      'Berkshire Hathaway HomeServices Summerlin',
       'The Ridges listing agent',
     ],
     heroImageId: 'hero-sell',
     faqImageId: 'service-luxury-selling',
     geoFocus: ['Summerlin West', 'The Ridges', 'Red Rock Country Club', 'Sun City', 'Las Vegas NV 89135'],
-    aeoEyebrow: 'Selling with Berkshire Hathaway Nevada Properties',
+    aeoEyebrow: 'Selling a Summerlin West Home',
     aeoQuestion:
       'What is the listing process for selling a luxury home in Summerlin West?',
     aeoAnswer: `${GBP_OFFICE_SUMMARY} leads every listing personally through six structured steps: on-site walkthrough and timeline, village pricing and positioning, prep and architectural media, posting the home on the listing sites, with lockbox showings, negotiation through closing, and coordinated next-home transition.`,
@@ -508,7 +505,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         name: 'Syndication & Private Showings',
-        text: 'Post the home on local listing sites, alert matching buyers, share it through Berkshire Hathaway, and show it with a secure lockbox.',
+        text: 'Post the home on local listing sites, alert matching buyers, and show it with a secure lockbox.',
       },
       {
         name: 'Negotiation Through Clean Closing',
@@ -523,7 +520,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question: 'What marketing tools are included when listing with Dr. Jan Duffy?',
         answer:
-          'Your home is posted on the local listing sites and through Berkshire Hathaway HomeServices Nevada Properties. Matching buyers get an alert. The home is photographed, and showings use a secure lockbox.',
+          'Your home is posted on the local listing sites. Matching buyers get an alert. The home is photographed, and showings use a secure lockbox.',
       },
       {
         question: 'Do I work directly with Dr. Jan Duffy or get handed off to a junior team?',
@@ -830,11 +827,10 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'ContactPage',
     title: 'Find Our Office in Las Vegas',
     description:
-      'Summerlin Real Estate | Homes by Dr. Jan Duffy, 10777 W Twain Ave #333, Las Vegas, NV 89135. Open daily 8:00 AM–8:00 PM. Call (702) 842-0410.',
+      'Find the Summerlin Real Estate office in Las Vegas. Open daily 8:00 AM–8:00 PM. Call (702) 842-0410.',
     keywords: [
       'Summerlin Real Estate office',
       'Dr. Jan Duffy office Las Vegas',
-      '10777 W Twain Ave #333',
       'directions to Summerlin realtor',
       'Las Vegas NV 89135 real estate office',
       'Google Maps Summerlin Real Estate',
@@ -882,7 +878,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         question: 'Who do I ask for at the Summerlin office?',
-        answer: `Ask for ${BUSINESS.agentName}, ${BUSINESS.agentCredentials}, with ${BUSINESS.brokerage}. Call ${BUSINESS.phoneDisplay}.`,
+        answer: `Ask for ${BUSINESS.agentName}, ${BUSINESS.agentCredentials}. Call ${BUSINESS.phoneDisplay}.`,
       },
     ],
   },
@@ -892,12 +888,11 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'WebPage',
     title: 'Summerlin West 3D Tour',
     description:
-      'Photorealistic 3D tour of Summerlin West from the office at 10777 W Twain Ave #333, Las Vegas, NV 89135, to Downtown and Red Rock Canyon.',
+      'Photorealistic 3D tour of Summerlin West from the Summerlin Real Estate office to Downtown Summerlin and Red Rock Canyon.',
     keywords: [
       'Summerlin West 3D map',
       'Downtown Summerlin map',
       'Red Rock Canyon Visitor Center',
-      '10777 W Twain Ave #333',
       'Summerlin Real Estate office',
       'photorealistic map Las Vegas',
     ],

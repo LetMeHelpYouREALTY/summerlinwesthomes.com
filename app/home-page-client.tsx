@@ -741,7 +741,7 @@ function AboutSection() {
         <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-2xl border-2 border-[#c6a769]/45 bg-[#0b1226] shadow-xl md:mx-0">
           <Image
             src="/images/portrait-dr-jan-duffy.jpg"
-            alt={`${BUSINESS.agentName}, ${BUSINESS.brokerage}`}
+            alt={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials}`}
             fill
             sizes="(max-width: 768px) 340px, 340px"
             className="object-cover object-top"
@@ -749,7 +749,7 @@ function AboutSection() {
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-            {BUSINESS.brokerage}
+            {BUSINESS.agentCredentials} · Summerlin West
           </p>
           <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
             Real Numbers, Street-Level Judgment

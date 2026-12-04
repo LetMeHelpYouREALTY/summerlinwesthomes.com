@@ -8,16 +8,14 @@
 - **Knowledge Panel Name:** Summerlin Real Estate
 - **Business Title:** Summerlin Real Estate | Homes by Dr. Jan Duffy
 - **Primary Category:** Real estate agent (Clark County, Nevada)
-- **Lead Agent:** Dr. Jan Duffy, REALTOR® (Nevada License S.0197614.LLC)
-- **Brokerage:** Berkshire Hathaway HomeServices Nevada Properties (since September 2008)
-- **Office Address:** 10777 W Twain Ave #333, Las Vegas, NV 89135
+- **Lead Agent:** Dr. Jan Duffy, REALTOR®
 - **Direct Phone:** (702) 842-0410
 - **Hours:** Daily 8:00 AM–8:00 PM (Pacific Time)
 - **Google Maps CID:** https://maps.google.com/maps?cid=14664415685960018187
 - **Google Place ID:** ChIJO3KBufO_yIARCylQ-F54gss
 - **Google Knowledge Graph ID:** /g/11kj8fn6_b
 - **Write a Google Review:** https://search.google.com/local/writereview?placeid=ChIJO3KBufO_yIARCylQ-F54gss
-- **Office map and directions:** https://www.summerlinwesthomes.com/find-our-office (10777 W Twain Ave #333, Las Vegas, NV 89135; 36.1234609, -115.3267013)
+- **Office map and directions:** https://www.summerlinwesthomes.com/find-our-office
 - **Photorealistic 3D tour:** https://www.summerlinwesthomes.com/summerlin-in-3d (office pin, Downtown Summerlin at 1980 Festival Plaza Dr, Red Rock Canyon Visitor Center at 1000 Scenic Loop Drive)
 - **Private Consultation Booking:** https://calendly.com/drjanduffy/buyer-consultation-30-min
 - **Private Showing Booking:** https://calendly.com/drjanduffy/showing

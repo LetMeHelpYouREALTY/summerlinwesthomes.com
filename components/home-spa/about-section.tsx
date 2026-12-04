@@ -31,7 +31,7 @@ export default function AboutSection() {
         imageId="hero-about"
         eyebrow="About Dr. Jan Duffy"
         title={`About ${BUSINESS.gbpTitle}`}
-        subtitle={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials} with ${BUSINESS.brokerage}. Serving Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.`}
+        subtitle={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials}. Serving Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.`}
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
@@ -61,7 +61,7 @@ export default function AboutSection() {
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-2xl border-2 border-[#c6a769]/50 bg-[#0b1226] shadow-xl">
             <Image
               src="/images/portrait-dr-jan-duffy.jpg"
-              alt={`${BUSINESS.agentName}, ${BUSINESS.brokerage}`}
+              alt={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials}`}
               fill
               sizes="340px"
               className="object-cover object-top"
@@ -89,7 +89,7 @@ export default function AboutSection() {
               </div>
               <div className="rounded-xl border border-[#c6a769]/35 bg-white p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]">
-                  Direct Line &amp; Brokerage
+                  Direct Line
                 </p>
                 <a
                   href={telHref()}
@@ -98,9 +98,6 @@ export default function AboutSection() {
                   <Phone className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
                   {BUSINESS.phoneDisplay}
                 </a>
-                <p className="mt-1 text-xs text-[#475569]">
-                  {BUSINESS.brokerage}
-                </p>
               </div>
             </div>
 

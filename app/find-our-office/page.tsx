@@ -154,10 +154,6 @@ export default function FindOurOfficePage() {
                 </dd>
               </div>
               <div className="grid gap-1 px-5 py-3 sm:grid-cols-[9rem_1fr]">
-                <dt className="font-semibold text-[#8f6c2e]">Brokerage</dt>
-                <dd>{BUSINESS.brokerage}</dd>
-              </div>
-              <div className="grid gap-1 px-5 py-3 sm:grid-cols-[9rem_1fr]">
                 <dt className="font-semibold text-[#8f6c2e]">Google pin</dt>
                 <dd>
                   <a
@@ -223,7 +219,7 @@ export default function FindOurOfficePage() {
       <ImageCta
         imageId="h3-twain-office"
         title="Meet at the Office or on a Private Tour"
-        subtitle={`${BUSINESS.gbpTitle} · ${BUSINESS.brokerage}`}
+        subtitle={`${BUSINESS.gbpTitle} · Open ${BUSINESS.hoursLabel}`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: directionsHref(),

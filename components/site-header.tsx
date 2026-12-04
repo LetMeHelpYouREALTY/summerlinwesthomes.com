@@ -212,8 +212,6 @@ export default function SiteHeader() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
           <div className="flex items-center gap-4">
             <span>{BUSINESS.hoursLabel}</span>
-            <span className="text-white/30">·</span>
-            <span>{BUSINESS.brokerage}</span>
           </div>
           <a
             href={gbpProfileHref()}

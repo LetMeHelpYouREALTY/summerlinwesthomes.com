@@ -58,7 +58,7 @@ export default function SellYourHomePage() {
         <section className="rounded-2xl border border-[#c6a769]/35 bg-white p-6 shadow-sm md:p-10">
           <div className="mb-8 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
-              Berkshire Hathaway HomeServices Nevada Properties
+              Summerlin West Listing Representation
             </p>
             <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
               Why Summerlin West Sellers Choose Dr. Jan Duffy
@@ -123,7 +123,7 @@ export default function SellYourHomePage() {
               {
                 imageId: 'h3-showing',
                 heading: '4. Syndication & Private Showings',
-                text: 'The home goes on Las Vegas listing sites, Berkshire Hathaway luxury sites, and buyer alerts, with lockbox showings.',
+                text: 'The home goes on Las Vegas listing sites and buyer alerts, with lockbox showings.',
               },
               {
                 imageId: 'h3-sold-home',

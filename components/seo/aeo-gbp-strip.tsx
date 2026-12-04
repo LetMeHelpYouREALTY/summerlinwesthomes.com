@@ -117,8 +117,7 @@ export default function AeoGbpStrip({ path }: AeoGbpStripProps) {
                 30-Min Consult
               </a>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-white/75">
-              <span>{BUSINESS.brokerage}</span>
+            <div className="mt-3 flex items-center justify-end border-t border-white/10 pt-2.5 text-[11px] text-white/75">
               <a
                 href={BUSINESS.newReviewUri}
                 target="_blank"

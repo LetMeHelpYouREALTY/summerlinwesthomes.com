@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: BUSINESS.agentName }],
   creator: BUSINESS.gbpTitle,
-  publisher: BUSINESS.brokerage,
+  publisher: BUSINESS.gbpTitle,
   formatDetection: {
     email: false,
     address: false,
