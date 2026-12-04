@@ -4,13 +4,14 @@ import { getSiteUrl } from '@/lib/site-url';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
 
-  // No lastmod: these pages have no stored content-change date, and build-time
-  // (or made-up "days ago") dates would tell Google every URL changed on each deploy.
-  // Only routes that have a matching app/.../page.tsx (no sitemap-only placeholders).
+  // No lastmod on unchanged routes: these pages have no stored content-change
+  // date, and a build-time stamp would tell Google every URL changed on each deploy.
+  // /amenities is the exception. Search Console last crawled it on 2026-05-07 and
+  // left it out of the index. The page was rewritten on 2026-12-04.
   return [
     { url: baseUrl },
     { url: `${baseUrl}/about` },
-    { url: `${baseUrl}/amenities` },
+    { url: `${baseUrl}/amenities`, lastModified: '2026-12-04' },
     { url: `${baseUrl}/buying-guide` },
     { url: `${baseUrl}/home-valuation` },
     { url: `${baseUrl}/listings` },

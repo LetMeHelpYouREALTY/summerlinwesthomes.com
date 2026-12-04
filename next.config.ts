@@ -34,6 +34,17 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Google crawled this manifest as a page and left it out of the index.
+        // Keep it available for browsers, and tell Google it is not a web page.
+        source: '/site.webmanifest',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex',
+          },
+        ],
+      },
     ];
   },
   async redirects() {
