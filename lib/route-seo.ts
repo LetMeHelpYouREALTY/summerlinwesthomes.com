@@ -14,6 +14,7 @@ export type RouteHowToStep = {
 export type RouteSchemaType =
   | 'WebPage'
   | 'AboutPage'
+  | 'ContactPage'
   | 'CollectionPage'
   | 'SearchResultsPage'
   | 'WebApplication';
@@ -37,6 +38,8 @@ export type RouteSeoConfig = {
   howToSteps?: RouteHowToStep[];
   itemListName?: string;
   itemListEntries?: string[];
+  /** Contact page for the verified office pin: Place + map links in JSON-LD. */
+  emphasizeOffice?: boolean;
   faqs: RouteFaqItem[];
 };
 
@@ -818,40 +821,62 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
   '/find-our-office': {
     path: '/find-our-office',
     breadcrumbLabel: 'Find Our Office',
-    schemaType: 'WebPage',
-    title: 'Find Our Summerlin Office | 10777 W Twain Ave #333, Las Vegas',
+    schemaType: 'ContactPage',
+    title: 'Summerlin Real Estate Office | 10777 W Twain Ave #333, Las Vegas',
     description:
-      'Find Summerlin Real Estate | Homes by Dr. Jan Duffy at 10777 W Twain Ave #333, Las Vegas, NV 89135. Open daily 8:00 AM–8:00 PM. Call (702) 842-0410 for directions.',
+      'Summerlin Real Estate | Homes by Dr. Jan Duffy is at 10777 W Twain Ave #333, Las Vegas, NV 89135 (36.1234609, -115.3267013). Open daily 8:00 AM–8:00 PM. Call (702) 842-0410.',
     keywords: [
       'Summerlin Real Estate office',
       'Dr. Jan Duffy office Las Vegas',
-      '10777 W Twain Ave',
-      'Summerlin West real estate office',
-      'Las Vegas NV 89135 realtor',
+      '10777 W Twain Ave #333',
+      'directions to Summerlin realtor',
+      'Las Vegas NV 89135 real estate office',
+      'Google Maps Summerlin Real Estate',
     ],
     heroImageId: 'h3-twain-office',
     faqImageId: 'h3-office',
     geoFocus: [
-      '10777 W Twain Ave #333',
-      'Las Vegas NV 89135',
+      '10777 W Twain Ave #333, Las Vegas, NV 89135',
       'Summerlin West',
       'Downtown Summerlin',
+      '215 Beltway',
     ],
-    aeoEyebrow: 'Verified Office Pin · Google Maps Locator',
+    aeoEyebrow: 'Direct Answer · Verified Office Pin',
     aeoQuestion: 'Where is the Summerlin Real Estate office, and when is it open?',
-    aeoAnswer: `${GBP_OFFICE_SUMMARY}. The verified Google Maps pin is on the Find Our Office page. Call ${BUSINESS.phoneDisplay} before you arrive, or open driving directions from the same page.`,
+    aeoAnswer: `${BUSINESS.gbpTitle} is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The verified map pin is ${BUSINESS.latitude}, ${BUSINESS.longitude}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
+    emphasizeOffice: true,
+    howToName: 'How to get driving directions to the Summerlin Real Estate office',
+    howToSteps: [
+      {
+        name: 'Open the office map',
+        text: 'Use the map on this page. The only pin is 10777 W Twain Ave #333, Las Vegas, NV 89135.',
+      },
+      {
+        name: 'Enter a starting point',
+        text: 'Type an address or ZIP, or choose Use my location.',
+      },
+      {
+        name: 'Follow the route or call',
+        text: `Show the route on the map, open Google Maps, or call ${BUSINESS.phoneDisplay}. The office is open ${BUSINESS.hoursLabel}.`,
+      },
+    ],
     faqs: [
       {
         question: 'Where is the Summerlin Real Estate office located?',
-        answer: `${BUSINESS.gbpTitle} is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The Google Maps locator on this page uses the verified Business Profile pin.`,
+        answer: `${BUSINESS.gbpTitle} is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The Google Maps coordinates are ${BUSINESS.latitude}, ${BUSINESS.longitude}. This is the same pin as the Google Business Profile at ${BUSINESS.gbpShareUrl}.`,
       },
       {
         question: 'What are the office hours?',
-        answer: `The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay} to confirm a private meeting before you drive over.`,
+        answer: `The office is open ${BUSINESS.hoursLabel}, Sunday through Saturday, 8:00 AM to 8:00 PM Pacific Time. Call ${BUSINESS.phoneDisplay} before you arrive.`,
       },
       {
-        question: 'How do I get driving directions to the office?',
-        answer: `Use the locator map on this page, or open Google Maps directions to ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The office is near Downtown Summerlin and the 215 Beltway.`,
+        question: 'How do I get driving directions to 10777 W Twain Ave #333?',
+        answer:
+          'Enter a starting address on this page and choose Show route, or open Google Maps directions. The office is on West Twain Avenue near Downtown Summerlin and the 215 Beltway.',
+      },
+      {
+        question: 'Who do I ask for at the Summerlin office?',
+        answer: `Ask for ${BUSINESS.agentName}, ${BUSINESS.agentCredentials}, Nevada license ${BUSINESS.license}, with ${BUSINESS.brokerage}. Call ${BUSINESS.phoneDisplay}.`,
       },
     ],
   },

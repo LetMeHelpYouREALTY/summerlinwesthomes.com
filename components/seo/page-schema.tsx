@@ -1,4 +1,4 @@
-import { BUSINESS } from '@/lib/business';
+import { BUSINESS, mapsPlaceHref, officeDestination } from '@/lib/business';
 import { imageMeta, imageSrc } from '@/lib/images';
 import { getRouteSeo } from '@/lib/route-seo';
 import { getSiteUrl } from '@/lib/site-url';
@@ -54,7 +54,11 @@ export default function PageSchema({ path }: PageSchemaProps) {
       description: seo.description,
       inLanguage: 'en-US',
       isPartOf: { '@id': `${siteUrl}/#website` },
-      about: { '@id': `${siteUrl}/#organization` },
+      about: {
+        '@id': seo.emphasizeOffice
+          ? `${canonicalUrl}#office-place`
+          : `${siteUrl}/#organization`,
+      },
       author: { '@id': `${siteUrl}/#agent` },
       publisher: { '@id': `${siteUrl}/#organization` },
       primaryImageOfPage: { '@id': `${canonicalUrl}#primaryimage` },
@@ -74,6 +78,17 @@ export default function PageSchema({ path }: PageSchemaProps) {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', '.aeo-direct-answer'],
       },
+      ...(seo.emphasizeOffice
+        ? {
+            mainEntity: { '@id': `${siteUrl}/#organization` },
+            hasMap: BUSINESS.mapsUri,
+            significantLink: [
+              BUSINESS.gbpShareUrl,
+              BUSINESS.mapsUri,
+              mapsPlaceHref(),
+            ],
+          }
+        : {}),
     },
     {
       '@type': 'ImageObject',
@@ -105,6 +120,47 @@ export default function PageSchema({ path }: PageSchemaProps) {
       })),
     },
   ];
+
+  if (seo.emphasizeOffice) {
+    nodes.push({
+      '@type': 'Place',
+      '@id': `${canonicalUrl}#office-place`,
+      name: `${BUSINESS.gbpTitle} office`,
+      description: `Verified office for ${BUSINESS.gbpTitle} at ${officeDestination()}.`,
+      telephone: BUSINESS.phoneTel,
+      url: canonicalUrl,
+      hasMap: [BUSINESS.mapsUri, mapsPlaceHref()],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: BUSINESS.streetAddress,
+        addressLocality: BUSINESS.addressLocality,
+        addressRegion: BUSINESS.addressRegion,
+        postalCode: BUSINESS.postalCode,
+        addressCountry: BUSINESS.addressCountry,
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: BUSINESS.latitude,
+        longitude: BUSINESS.longitude,
+      },
+      openingHoursSpecification: BUSINESS.hours.map((period) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: period.day,
+        opens: period.opens,
+        closes: period.closes,
+      })),
+      containedInPlace: {
+        '@type': 'City',
+        name: 'Las Vegas',
+        address: {
+          '@type': 'PostalAddress',
+          addressRegion: 'NV',
+          addressCountry: 'US',
+        },
+      },
+      sameAs: [BUSINESS.gbpShareUrl, BUSINESS.mapsUri, BUSINESS.kgUrl],
+    });
+  }
 
   if (seo.serviceName && seo.serviceDescription) {
     nodes.push({

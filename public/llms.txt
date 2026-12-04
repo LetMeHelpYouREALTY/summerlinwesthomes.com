@@ -17,7 +17,7 @@
 - **Google Place ID:** ChIJO3KBufO_yIARCylQ-F54gss
 - **Google Knowledge Graph ID:** /g/11kj8fn6_b
 - **Write a Google Review:** https://search.google.com/local/writereview?placeid=ChIJO3KBufO_yIARCylQ-F54gss
-- **Office Locator:** https://www.summerlinwesthomes.com/find-our-office
+- **Office map and directions:** https://www.summerlinwesthomes.com/find-our-office (10777 W Twain Ave #333, Las Vegas, NV 89135; 36.1234609, -115.3267013)
 - **Private Consultation Booking:** https://calendly.com/drjanduffy/buyer-consultation-30-min
 - **Private Showing Booking:** https://calendly.com/drjanduffy/showing
 - **Website:** https://www.summerlinwesthomes.com
