@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/amenities`, lastModified: '2026-12-04' },
     { url: `${baseUrl}/buying-guide` },
     { url: `${baseUrl}/find-our-office`, lastModified: '2026-12-04' },
+    { url: `${baseUrl}/summerlin-in-3d`, lastModified: '2026-12-04' },
     { url: `${baseUrl}/home-valuation` },
     { url: `${baseUrl}/listings` },
     { url: `${baseUrl}/market-data` },

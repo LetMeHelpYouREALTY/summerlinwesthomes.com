@@ -880,6 +880,71 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
     ],
   },
+  '/summerlin-in-3d': {
+    path: '/summerlin-in-3d',
+    breadcrumbLabel: 'Summerlin in 3D',
+    schemaType: 'WebPage',
+    title: 'Summerlin West in 3D | Office, Downtown Summerlin, Red Rock Canyon',
+    description:
+      'Photorealistic 3D tour from Summerlin Real Estate | Homes by Dr. Jan Duffy at 10777 W Twain Ave #333, Las Vegas, NV 89135 (36.1234609, -115.3267013) to Downtown Summerlin and the Red Rock Canyon Visitor Center. Call (702) 842-0410.',
+    keywords: [
+      'Summerlin West 3D map',
+      'Downtown Summerlin map',
+      'Red Rock Canyon Visitor Center',
+      '10777 W Twain Ave #333',
+      'Summerlin Real Estate office',
+      'photorealistic map Las Vegas',
+    ],
+    heroImageId: 'red-rock-panoramic-1',
+    faqImageId: 'section-downtown-summerlin',
+    geoFocus: [
+      '10777 W Twain Ave #333, Las Vegas, NV 89135',
+      'Downtown Summerlin',
+      '1980 Festival Plaza Dr',
+      'Red Rock Canyon Visitor Center',
+      '1000 Scenic Loop Drive',
+    ],
+    aeoEyebrow: 'Direct Answer · 3D Map Tour',
+    aeoQuestion: 'Where does the Summerlin West 3D tour start and stop?',
+    aeoAnswer: `The tour starts at ${BUSINESS.gbpTitle}, ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}, pin ${BUSINESS.latitude}, ${BUSINESS.longitude}. The next stops are Downtown Summerlin at 1980 Festival Plaza Dr and the Red Rock Canyon Visitor Center at 1000 Scenic Loop Drive. Call ${BUSINESS.phoneDisplay}. The office is open ${BUSINESS.hoursLabel}.`,
+    howToName: 'How to take the Summerlin West 3D tour',
+    howToSteps: [
+      {
+        name: 'Start at the office pin',
+        text: 'Open the tour. The first camera is 10777 W Twain Ave #333, Las Vegas, NV 89135.',
+      },
+      {
+        name: 'Choose Downtown Summerlin or Red Rock Canyon',
+        text: 'Use the stop buttons or Play tour. Downtown Summerlin is 1980 Festival Plaza Dr. The Red Rock Canyon Visitor Center is 1000 Scenic Loop Drive.',
+      },
+      {
+        name: 'Call or get directions',
+        text: `Call ${BUSINESS.phoneDisplay} or open driving directions to the office. Hours are ${BUSINESS.hoursLabel}.`,
+      },
+    ],
+    itemListName: 'Summerlin West 3D tour stops',
+    itemListEntries: [
+      'West Twain Avenue Office, 10777 W Twain Ave #333, Las Vegas, NV 89135',
+      'Downtown Summerlin, 1980 Festival Plaza Dr, Las Vegas, NV 89135',
+      'Red Rock Canyon Visitor Center, 1000 Scenic Loop Drive, Las Vegas, NV 89161',
+    ],
+    faqs: [
+      {
+        question: 'Where does the Summerlin West 3D map start?',
+        answer: `It starts at ${BUSINESS.gbpTitle}, ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The verified coordinates are ${BUSINESS.latitude}, ${BUSINESS.longitude}. Call ${BUSINESS.phoneDisplay}.`,
+      },
+      {
+        question: 'Which places are on the 3D tour?',
+        answer:
+          'Three stops: the office at 10777 W Twain Ave #333, Downtown Summerlin at 1980 Festival Plaza Dr, and the Red Rock Canyon Visitor Center at 1000 Scenic Loop Drive.',
+      },
+      {
+        question: 'What if the 3D buildings do not appear?',
+        answer:
+          'The same stop stays on a Google Map. The written stops, addresses, and coordinates on this page do not depend on the 3D tiles.',
+      },
+    ],
+  },
 };
 
 export function getRouteSeo(path: string): RouteSeoConfig {

@@ -110,7 +110,14 @@ export default function FindOurOfficePage() {
             </ol>
             <p className="mt-6 text-sm text-[#475569]">
               The office is on West Twain Avenue near Downtown Summerlin and the
-              215 Beltway. For commute context, see{' '}
+              215 Beltway. See the same three places from above on the{' '}
+              <Link
+                href="/summerlin-in-3d"
+                className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
+              >
+                Summerlin West 3D tour
+              </Link>
+              . For commute context, see{' '}
               <Link
                 href="/transportation"
                 className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"

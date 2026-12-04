@@ -56,6 +56,7 @@ const RESOURCES_NAV = [
   { href: '/mortgage-calculator', label: 'Mortgage Calculator' },
   { href: '/about', label: 'About Dr. Jan Duffy' },
   { href: '/find-our-office', label: 'Find Our Office' },
+  { href: '/summerlin-in-3d', label: 'Summerlin in 3D' },
 ] as const;
 
 function navItemActive(pathname: string, href: string) {

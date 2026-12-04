@@ -40,6 +40,7 @@ const AREA_LINKS = [
   },
   { href: '/about', label: 'About Dr. Jan Duffy' },
   { href: '/find-our-office', label: 'Find Our Summerlin Office' },
+  { href: '/summerlin-in-3d', label: 'Summerlin West in 3D' },
 ] as const;
 
 export default function SiteFooter() {
