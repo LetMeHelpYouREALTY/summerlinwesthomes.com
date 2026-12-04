@@ -50,7 +50,7 @@ export default function SummerlinWestVillagesComparisonPage() {
       <PageHero
         imageId="hero-villages-comparison"
         eyebrow={`Side-by-Side Matrix · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Villages Comparison Guide"
+        title="Summerlin West Villages Compared"
         subtitle="Compare The Ridges, Red Rock Country Club, The Paseos, The Crossing, Stonebridge, and Sun City / Del Webb by architecture, HOA structure, and commute."
       />
 

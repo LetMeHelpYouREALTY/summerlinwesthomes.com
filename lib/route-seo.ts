@@ -50,7 +50,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/',
     breadcrumbLabel: 'Summerlin West Homes',
     schemaType: 'WebPage',
-    title: 'Summerlin West Homes for Sale | Las Vegas',
+    title: 'Summerlin West Homes for Sale',
     description:
       'Summerlin West homes for sale from the 215 Beltway to Red Rock. Call (702) 842-0410 for The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
     keywords: [
@@ -157,9 +157,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/listings',
     breadcrumbLabel: 'Luxury Listings',
     schemaType: 'CollectionPage',
-    title: 'Summerlin West Homes for Sale',
+    title: 'Browse Summerlin West Listings',
     description:
-      'Live Summerlin West, The Ridges, and Red Rock Country Club homes for sale, updated throughout the day. Represented by Dr. Jan Duffy.',
+      'Browse today’s Summerlin West listings in The Ridges, Red Rock Country Club, Sun City, and Del Webb. Updated throughout the day.',
     keywords: [
       'Summerlin West homes for sale',
       'luxury homes for sale Summerlin',

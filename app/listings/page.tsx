@@ -13,7 +13,7 @@ export default function ListingsPage() {
       <PageHero
         imageId="hero-listings"
         eyebrow={`Homes for sale · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Homes for Sale"
+        title="Browse Summerlin West Listings"
         subtitle="Browse real-time residences across The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City, and Del Webb across ZIPs 89134–89144."
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">

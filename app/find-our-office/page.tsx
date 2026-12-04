@@ -18,7 +18,7 @@ export default function FindOurOfficePage() {
       <PageHero
         imageId="h3-twain-office"
         eyebrow={`Verified Office Pin · ${BUSINESS.gbpTitle}`}
-        title="Summerlin Real Estate Office"
+        title="Find Our Office in Las Vegas"
         subtitle={`${BUSINESS.gbpTitle} · ${BUSINESS.hoursLabel} · ${BUSINESS.phoneDisplay}`}
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">

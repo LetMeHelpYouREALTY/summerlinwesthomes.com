@@ -14,7 +14,7 @@ export default function SellYourHomePage() {
       <PageHero
         imageId="hero-sell"
         eyebrow={`Luxury Listing Representation · ${BUSINESS.gbpTitle}`}
-        title="Sell Your Summerlin West Home for Maximum Value"
+        title="Sell Your Summerlin West Home"
         subtitle="Pricing from recent sales, architectural photography, sharing the home on luxury listing sites, and a secure lockbox."
       />
 

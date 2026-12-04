@@ -208,7 +208,7 @@ export default function BuyingGuidePage() {
       <PageHero
         imageId="hero-buying"
         eyebrow={`Buyer Representation · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Luxury Home Buying Guide"
+        title="Summerlin West Home Buying Guide"
         subtitle="From pre-approval and new-construction builder representation to Nevada HOA review, a check of special tax bills, and disciplined offer negotiation."
       />
 

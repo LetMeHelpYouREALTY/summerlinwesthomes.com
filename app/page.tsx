@@ -3,14 +3,7 @@ import PageSchema from '@/components/seo/page-schema';
 import { segmentMetadata } from '@/lib/segment-metadata';
 import HomePageClient from './home-page-client';
 
-const baseMeta = segmentMetadata('/');
-
-export const metadata: Metadata = {
-  ...baseMeta,
-  title: {
-    absolute: 'Summerlin West Homes for Sale | Las Vegas',
-  },
-};
+export const metadata: Metadata = segmentMetadata('/');
 
 export default function Page() {
   return (

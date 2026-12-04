@@ -11,7 +11,7 @@ export default function SummerlinWestSchoolsCommuteAmenitiesPage() {
       <PageHero
         imageId="hero-schools-commute"
         eyebrow={`Relocation & Orientation Guide · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Schools, Commutes & Daily Amenities"
+        title="Summerlin West Relocation Guide"
         subtitle="Plan school zoning verification, 215 Beltway and Harry Reid Airport drive times, and Downtown Summerlin proximity before scheduling home tours."
       />
 

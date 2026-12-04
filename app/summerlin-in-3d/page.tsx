@@ -23,7 +23,7 @@ export default async function SummerlinIn3dPage({ searchParams }: SummerlinIn3dP
       <PageHero
         imageId="red-rock-panoramic-1"
         eyebrow="Photorealistic 3D Tiles · Google Maps"
-        title="Summerlin West in 3D"
+        title="Summerlin West 3D Tour"
         subtitle={`${BUSINESS.gbpTitle} · ${BUSINESS.phoneDisplay}`}
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">

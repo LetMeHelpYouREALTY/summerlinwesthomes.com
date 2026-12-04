@@ -136,7 +136,7 @@ export default function MortgageCalculatorPage() {
       <PageHero
         imageId="hero-mortgage"
         eyebrow={`Payment & Ownership Modeling · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Luxury Mortgage & HOA Calculator"
+        title="Summerlin Mortgage Calculator"
         subtitle="Estimate monthly principal, interest, Clark County property taxes, insurance, and Summerlin master/sub-HOA dues before you tour."
       />
 

@@ -30,7 +30,7 @@ export default function AboutSection() {
       <PageHero
         imageId="hero-about"
         eyebrow="About Dr. Jan Duffy"
-        title={`About ${BUSINESS.gbpTitle}`}
+        title="About Dr. Jan Duffy, REALTOR®"
         subtitle={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials}. Serving Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.`}
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">

@@ -13,7 +13,7 @@ export default function MarketDataPage() {
       <PageHero
         imageId="hero-market"
         eyebrow={`Homes for sale · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Real Estate Market Data & Pricing Advisory"
+        title="Summerlin West Market Data"
         subtitle="Skip stale national averages. See homes for sale in Las Vegas, and ask Dr. Jan Duffy for recent sales in your village."
       />
 

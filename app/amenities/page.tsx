@@ -204,7 +204,7 @@ export default function AmenitiesPage() {
       <PageHero
         imageId="hero-amenities"
         eyebrow={`Summerlin Lifestyle · ${BUSINESS.gbpTitle}`}
-        title="Golf, Dining, Trails & Amenities Near Summerlin West"
+        title="Summerlin West Amenities and Golf"
         subtitle="Championship golf courses, Red Rock Canyon trailheads, Downtown Summerlin dining, and medical centers minutes from your front door."
       />
 

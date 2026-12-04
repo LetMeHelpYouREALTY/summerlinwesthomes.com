@@ -104,7 +104,7 @@ export default function VillagesPage() {
       <PageHero
         imageId="hero-villages"
         eyebrow={`Village Advisory · ${BUSINESS.gbpTitle}`}
-        title="Luxury Villages of Summerlin & Summerlin West"
+        title="Summerlin West Villages Guide"
         subtitle="Compare guard-gated custom estates, championship golf clubs, new construction collections, and 55+ active adult communities between the 215 Beltway and Red Rock Canyon."
       >
         <div className="flex flex-wrap justify-center gap-3 text-xs font-semibold uppercase tracking-[0.14em]">

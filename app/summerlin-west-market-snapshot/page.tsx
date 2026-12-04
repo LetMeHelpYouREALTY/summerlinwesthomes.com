@@ -11,7 +11,7 @@ export default function SummerlinWestMarketSnapshotPage() {
       <PageHero
         imageId="market-luxury-sunset"
         eyebrow={`Subdivision Intelligence · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Luxury Market Snapshot"
+        title="Summerlin West Market Snapshot"
         subtitle="A village-by-village look at homes for sale, how fast they sell, and new-build versus resale prices across ZIPs 89135 and 89138."
       />
 
