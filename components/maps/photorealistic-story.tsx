@@ -15,11 +15,14 @@ type CesiumViewer = {
   scene: {
     primitives: { add: (tileset: unknown) => void };
     globe: { baseColor: unknown };
+    sampleHeightMostDetailed: (positions: CesiumCartographic[]) => Promise<{ height?: number }[]>;
   };
   resolutionScale: number;
   destroy: () => void;
   isDestroyed: () => boolean;
 };
+
+type CesiumCartographic = object;
 
 type CesiumApi = {
   Ion: { defaultAccessToken: string | null };
@@ -27,6 +30,9 @@ type CesiumApi = {
   Viewer: new (container: HTMLElement, options: Record<string, unknown>) => CesiumViewer;
   Cartesian3: {
     fromDegrees: (longitude: number, latitude: number, height?: number) => CesiumCartesian;
+  };
+  Cartographic: {
+    fromDegrees: (longitude: number, latitude: number) => CesiumCartographic;
   };
   Math: { toRadians: (degrees: number) => number };
   Cesium3DTileset: {
@@ -80,9 +86,22 @@ function loadCesium(): Promise<CesiumApi> {
   return cesiumLoad;
 }
 
-function cameraOptions(cesium: CesiumApi, stop: StoryStop) {
+async function cameraOptions(viewer: CesiumViewer, cesium: CesiumApi, stop: StoryStop) {
+  let groundMeters = 0;
+  try {
+    const [sampled] = await viewer.scene.sampleHeightMostDetailed([
+      cesium.Cartographic.fromDegrees(stop.lng, stop.lat),
+    ]);
+    groundMeters = sampled?.height ?? 0;
+  } catch {
+    groundMeters = 0;
+  }
   return {
-    destination: cesium.Cartesian3.fromDegrees(stop.lng, stop.lat, stop.heightMeters),
+    destination: cesium.Cartesian3.fromDegrees(
+      stop.lng,
+      stop.lat,
+      groundMeters + stop.heightMeters,
+    ),
     orientation: {
       heading: cesium.Math.toRadians(stop.headingDegrees),
       pitch: cesium.Math.toRadians(-35),
@@ -91,8 +110,10 @@ function cameraOptions(cesium: CesiumApi, stop: StoryStop) {
   };
 }
 
-function moveCamera(viewer: CesiumViewer, cesium: CesiumApi, stop: StoryStop) {
-  const options = cameraOptions(cesium, stop);
+function moveCamera(
+  viewer: CesiumViewer,
+  options: Record<string, unknown>,
+) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) {
     viewer.camera.setView(options);
@@ -110,21 +131,16 @@ export default function PhotorealisticStory({
   stops,
   initialStopId,
 }: PhotorealisticStoryProps) {
+  const stopIds = new Set(stops.map((stop) => stop.id));
+  const startStopId = stopIds.has(initialStopId) ? initialStopId : stops[0]?.id ?? initialStopId;
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<CesiumViewer | null>(null);
   const cesiumRef = useRef<CesiumApi | null>(null);
   const hasTilesKey = Boolean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY);
-  const [activeId, setActiveId] = useState(initialStopId);
+  const [activeId, setActiveId] = useState(startStopId);
   const [mode, setMode] = useState<ViewMode>(hasTilesKey ? 'loading' : 'map');
   const [playing, setPlaying] = useState(false);
   const activeStop = stops.find((stop) => stop.id === activeId) ?? stops[0];
-
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('chapter');
-    if (requested && stops.some((stop) => stop.id === requested)) {
-      setActiveId(requested);
-    }
-  }, [stops]);
 
   useEffect(() => {
     const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
@@ -137,11 +153,12 @@ export default function PhotorealisticStory({
     let cancelled = false;
 
     async function start(key: string) {
+      let viewer: CesiumViewer | null = null;
       try {
         const cesium = await loadCesium();
         if (cancelled) return;
         cesium.Ion.defaultAccessToken = null;
-        const viewer = new cesium.Viewer(container, {
+        viewer = new cesium.Viewer(container, {
           baseLayer: false,
           baseLayerPicker: false,
           animation: false,
@@ -168,6 +185,7 @@ export default function PhotorealisticStory({
         cesiumRef.current = cesium;
         setMode('tiles');
       } catch {
+        if (viewer && !viewer.isDestroyed()) viewer.destroy();
         if (!cancelled) setMode('map');
       }
     }
@@ -187,7 +205,14 @@ export default function PhotorealisticStory({
     const viewer = viewerRef.current;
     const cesium = cesiumRef.current;
     if (mode !== 'tiles' || !viewer || !cesium || !activeStop) return;
-    moveCamera(viewer, cesium, activeStop);
+    let cancelled = false;
+    void cameraOptions(viewer, cesium, activeStop).then((options) => {
+      if (cancelled || viewer.isDestroyed()) return;
+      moveCamera(viewer, options);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [activeStop, mode]);
 
   useEffect(() => {
@@ -206,7 +231,11 @@ export default function PhotorealisticStory({
     const url = new URL(window.location.href);
     if (url.searchParams.get('chapter') === activeId) return;
     url.searchParams.set('chapter', activeId);
-    window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `${url.pathname}${url.search}${url.hash}`,
+    );
   }, [activeId]);
 
   function chooseStop(id: string) {

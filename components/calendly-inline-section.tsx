@@ -52,7 +52,7 @@ export default function CalendlyInlineSection({
         </p>
         <SectionImage
           imageId="service-private-client-office"
-          caption={`Private consultations in person or by phone at ${BUSINESS.phoneDisplay}.`}
+          caption={`Private consultations by phone at ${BUSINESS.phoneDisplay}, or in person at the Summerlin office.`}
           className="mb-6"
         />
         <div ref={parentRef} className="min-h-[680px] w-full" />

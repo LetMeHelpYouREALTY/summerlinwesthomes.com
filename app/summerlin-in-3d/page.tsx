@@ -7,7 +7,17 @@ import ImageCta from '@/components/media/image-cta';
 import { BUSINESS, directionsHref, telHref } from '@/lib/business';
 import { SUMMERLIN_STORY } from '@/lib/summerlin-story';
 
-export default function SummerlinIn3dPage() {
+type SummerlinIn3dPageProps = {
+  searchParams: Promise<{ chapter?: string | string[] }>;
+};
+
+export default async function SummerlinIn3dPage({ searchParams }: SummerlinIn3dPageProps) {
+  const { chapter } = await searchParams;
+  const requestedChapter = Array.isArray(chapter) ? chapter[0] : chapter;
+  const initialStopId =
+    SUMMERLIN_STORY.stops.find((stop) => stop.id === requestedChapter)?.id ??
+    SUMMERLIN_STORY.stops[0].id;
+
   return (
     <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
@@ -49,7 +59,7 @@ export default function SummerlinIn3dPage() {
           </p>
           <PhotorealisticStory
             stops={SUMMERLIN_STORY.stops}
-            initialStopId={SUMMERLIN_STORY.stops[0].id}
+            initialStopId={initialStopId}
           />
         </div>
       </section>

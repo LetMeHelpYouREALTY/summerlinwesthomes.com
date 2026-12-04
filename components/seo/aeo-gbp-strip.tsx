@@ -3,8 +3,8 @@
 import { usePathname } from 'next/navigation';
 import {
   CalendarDays,
+  Clock,
   ExternalLink,
-  MapPin,
   Navigation,
   Phone,
   Star,
@@ -71,7 +71,7 @@ export default function AeoGbpStrip({ path }: AeoGbpStripProps) {
               {BUSINESS.gbpTitle}
             </p>
             <p className="mt-2 flex items-start gap-2 text-xs text-white/80">
-              <MapPin
+              <Clock
                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d8c58e]"
                 aria-hidden
               />

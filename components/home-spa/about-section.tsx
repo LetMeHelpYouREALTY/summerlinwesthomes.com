@@ -81,7 +81,7 @@ export default function AboutSection() {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-[#c6a769]/35 bg-white p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]">
-                  Verified Office Location
+                  Office Hours
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#0b1226]">
                   {BUSINESS.hoursLabel}
