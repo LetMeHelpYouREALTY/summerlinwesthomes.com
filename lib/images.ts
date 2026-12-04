@@ -12,6 +12,7 @@ import uploadedCloudflareIds from '@/lib/cloudflare-image-ids.json';
 
 export type SiteImageId =
   | 'hero-home'
+  | 'luxury-hero-estate'
   | 'hero-about'
   | 'hero-villages'
   | 'hero-listings'
@@ -26,6 +27,22 @@ export type SiteImageId =
   | 'hero-transportation'
   | 'hero-villages-comparison'
   | 'hero-schools-commute'
+  | 'village-the-ridges'
+  | 'village-the-paseos'
+  | 'village-the-crossing'
+  | 'village-red-rock-cc'
+  | 'village-sun-city-del-webb'
+  | 'service-luxury-buying'
+  | 'service-luxury-selling'
+  | 'service-new-construction'
+  | 'service-relocation-valley'
+  | 'service-investment-advisory'
+  | 'service-private-client-office'
+  | 'amenity-summit-club'
+  | 'school-private-campus'
+  | 'market-luxury-sunset'
+  | 'red-rock-panoramic-1'
+  | 'red-rock-panoramic-2'
   | 'section-red-rock'
   | 'section-golf'
   | 'section-downtown-summerlin'
@@ -82,87 +99,95 @@ export const CLOUDFLARE_IMAGE_IDS: Partial<Record<SiteImageId, string>> =
 export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'hero-home': {
     id: 'hero-home',
-    heading: 'Your Summerlin legacy. Summerlin homes for sale in Las Vegas.',
-    alt: 'Luxury Summerlin West Las Vegas home at sunset with Red Rock Canyon mountains behind it',
+    heading: 'Summerlin Real Estate | Homes by Dr. Jan Duffy',
+    alt: 'Luxury Summerlin West Las Vegas desert estate at golden hour with Red Rock Canyon mountains behind it',
     localPath: '/images/hero-home.jpg',
     width: 1280,
     height: 720,
   },
+  'luxury-hero-estate': {
+    id: 'luxury-hero-estate',
+    heading: 'Summerlin West Luxury Estates Near Red Rock Canyon',
+    alt: 'Cantilevered luxury desert-modern estate with infinity pool in Summerlin West Las Vegas framed by sunset Red Rock Canyon cliffs',
+    localPath: '/images/luxury-hero-estate.jpg',
+    width: 1408,
+    height: 768,
+  },
   'hero-about': {
     id: 'hero-about',
-    heading: 'Summerlin West real estate listings and local expertise',
-    alt: 'Downtown Summerlin Las Vegas mixed-use buildings near West Twain Avenue',
+    heading: 'About Summerlin Real Estate | Homes by Dr. Jan Duffy',
+    alt: 'Downtown Summerlin Las Vegas mixed-use office corridor near 10777 West Twain Avenue',
     localPath: '/images/hero-about.jpg',
     width: 1280,
     height: 720,
   },
   'hero-villages': {
     id: 'hero-villages',
-    heading: 'Homes for sale in Las Vegas Summerlin — village guide',
-    alt: 'Aerial view of a Summerlin West master-planned village with desert landscaping and mountain views',
+    heading: 'Luxury Villages of Summerlin West Las Vegas',
+    alt: 'Aerial view of a Summerlin West master-planned luxury village with desert landscaping and Red Rock Canyon views',
     localPath: '/images/hero-villages.jpg',
     width: 1280,
     height: 720,
   },
   'hero-listings': {
     id: 'hero-listings',
-    heading: 'Summerlin homes for sale | real estate listings in Las Vegas',
-    alt: 'Modern luxury home exterior listed in Summerlin West Las Vegas',
+    heading: 'Summerlin Homes for Sale | Live MLS Real Estate Listings',
+    alt: 'Modern luxury home exterior listed for sale in Summerlin West Las Vegas NV 89135',
     localPath: '/images/hero-listings.jpg',
     width: 1280,
     height: 720,
   },
   'hero-search': {
     id: 'hero-search',
-    heading: 'Search homes for sale in Summerlin West Las Vegas',
-    alt: 'Luxury kitchen and patio in a Summerlin West home with mountain light',
+    heading: 'Search Homes for Sale in Summerlin West Las Vegas',
+    alt: 'Luxury indoor-outdoor kitchen and travertine patio in a Summerlin West home with Red Rock mountain light',
     localPath: '/images/hero-search.jpg',
     width: 1280,
     height: 720,
   },
   'hero-market': {
     id: 'hero-market',
-    heading: 'Summerlin West market snapshot and listing trends',
-    alt: 'Quiet luxury neighborhood street in Summerlin West Las Vegas',
+    heading: 'Summerlin West Real Estate Market Data & Trends',
+    alt: 'Luxury residential enclave in Summerlin West Las Vegas with desert landscaping and mountain backdrop',
     localPath: '/images/hero-market.jpg',
     width: 1280,
     height: 720,
   },
   'hero-valuation': {
     id: 'hero-valuation',
-    heading: 'Las Vegas homes — Summerlin West value and pricing',
-    alt: 'Luxury desert home at dusk in Summerlin West Las Vegas',
+    heading: 'Summerlin West Home Valuation & Equity Advisory',
+    alt: 'Custom luxury desert residence at dusk in Summerlin West Las Vegas NV 89135',
     localPath: '/images/hero-valuation.jpg',
     width: 1280,
     height: 720,
   },
   'hero-sell': {
     id: 'hero-sell',
-    heading: 'Sell your Summerlin West home',
-    alt: 'Staged luxury living room in Summerlin West looking out to a pool and mountains',
+    heading: 'Sell Your Summerlin West Luxury Home',
+    alt: 'Professionally staged luxury living room in Summerlin West opening to a desert pool and mountain skyline',
     localPath: '/images/hero-sell.jpg',
     width: 1280,
     height: 720,
   },
   'hero-buying': {
     id: 'hero-buying',
-    heading: 'Houses for sale in Summerlin Las Vegas buyer guide',
-    alt: 'Buyer approaching a modern Summerlin West Las Vegas home for a showing',
+    heading: 'Summerlin West Las Vegas Luxury Home Buying Guide',
+    alt: 'Prospective buyer approaching a modern luxury residence in Summerlin West Las Vegas for a private showing',
     localPath: '/images/hero-buying.jpg',
     width: 1280,
     height: 720,
   },
   'hero-mortgage': {
     id: 'hero-mortgage',
-    heading: 'Mortgage payment calculator for Summerlin West homes',
-    alt: 'Contemporary luxury home facade in west Las Vegas with desert landscaping',
+    heading: 'Summerlin West Luxury Mortgage & Payment Calculator',
+    alt: 'Contemporary desert luxury home facade in west Las Vegas with architectural stonework',
     localPath: '/images/hero-mortgage.jpg',
     width: 1280,
     height: 720,
   },
   'hero-schools': {
     id: 'hero-schools',
-    heading: 'Schools serving Summerlin West Las Vegas',
+    heading: 'Schools Serving Summerlin West Las Vegas',
     alt: 'Modern school campus architecture in west Las Vegas with desert landscaping',
     localPath: '/images/hero-schools.jpg',
     width: 1280,
@@ -170,35 +195,163 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   },
   'hero-amenities': {
     id: 'hero-amenities',
-    heading: 'Las Vegas homes near Summerlin West amenities',
-    alt: 'Golf course fairway in west Las Vegas with Red Rock Canyon mountains',
+    heading: 'Golf, Dining & Recreation in Summerlin West',
+    alt: 'Championship golf course fairway in Summerlin West Las Vegas framed by Red Rock Canyon',
     localPath: '/images/hero-amenities.jpg',
     width: 1280,
     height: 720,
   },
   'hero-transportation': {
     id: 'hero-transportation',
-    heading: 'Transportation and Las Vegas access from Summerlin West',
-    alt: 'West Las Vegas beltway curving toward Red Rock Canyon at golden hour',
+    heading: 'Commute Corridors & Airport Access from Summerlin West',
+    alt: 'West Las Vegas 215 Beltway curving toward Red Rock Canyon at golden hour',
     localPath: '/images/hero-transportation.jpg',
     width: 1280,
     height: 720,
   },
   'hero-villages-comparison': {
     id: 'hero-villages-comparison',
-    heading: 'Compare Summerlin West villages',
-    alt: 'Two Summerlin West village streetscapes with golf-course and newer desert homes',
+    heading: 'Compare Summerlin West Villages Side by Side',
+    alt: 'Summerlin West village streetscapes contrasting golf-course estates and newer desert-modern neighborhoods',
     localPath: '/images/hero-villages-comparison.jpg',
     width: 1280,
     height: 720,
   },
   'hero-schools-commute': {
     id: 'hero-schools-commute',
-    heading: 'Schools, commute, and amenities planning guide',
-    alt: 'Desert trail and park near Red Rock Canyon used by Summerlin West residents',
+    heading: 'Summerlin West Schools, Commute & Amenities Planning Guide',
+    alt: 'Landscaped desert trail and park near Red Rock Canyon connecting Summerlin West villages',
     localPath: '/images/hero-schools-commute.jpg',
     width: 1280,
     height: 720,
+  },
+  'village-the-ridges': {
+    id: 'village-the-ridges',
+    heading: 'The Ridges — Custom Guard-Gated Luxury Estates',
+    alt: 'Custom guard-gated modern desert estate in The Ridges Summerlin West Las Vegas with circular motor court and Red Rock Canyon backdrop',
+    localPath: '/images/village-the-ridges.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'village-the-paseos': {
+    id: 'village-the-paseos',
+    heading: 'The Paseos — Trails, Parks & Contemporary Luxury Homes',
+    alt: 'Contemporary desert-modern homes bordering a manicured walking trail and park in The Paseos Summerlin West Las Vegas',
+    localPath: '/images/village-the-paseos.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'village-the-crossing': {
+    id: 'village-the-crossing',
+    heading: 'The Crossing — Established Summerlin Residences & Parkways',
+    alt: 'Refined residences along a tree-lined parkway in The Crossing Summerlin Las Vegas with Spring Mountain views',
+    localPath: '/images/village-the-crossing.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'village-red-rock-cc': {
+    id: 'village-red-rock-cc',
+    heading: 'Red Rock Country Club — Guard-Gated Golf Estates',
+    alt: 'Guard-gated luxury golf course estate in Red Rock Country Club Summerlin overlooking emerald fairways and Red Rock Canyon cliffs',
+    localPath: '/images/village-red-rock-cc.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'village-sun-city-del-webb': {
+    id: 'village-sun-city-del-webb',
+    heading: 'Sun City & Del Webb — 55+ Active Adult Luxury Living',
+    alt: 'Single-story luxury desert home and shaded stone courtyard in a 55+ active adult Summerlin Las Vegas community',
+    localPath: '/images/village-sun-city-del-webb.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'service-luxury-buying': {
+    id: 'service-luxury-buying',
+    heading: 'Private Buyer Representation in Summerlin West',
+    alt: 'Luxury open-concept Summerlin West great room with floor-to-ceiling glass opening to a desert terrace at sunset',
+    localPath: '/images/service-luxury-buying.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'service-luxury-selling': {
+    id: 'service-luxury-selling',
+    heading: 'Luxury Listing & Seller Representation in Summerlin West',
+    alt: 'Staged Summerlin West luxury residence photographed at twilight with warm interior glow, reflecting pool, and desert mountain silhouette',
+    localPath: '/images/service-luxury-selling.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'service-new-construction': {
+    id: 'service-new-construction',
+    heading: 'New Construction Representation in Summerlin West',
+    alt: 'Newly constructed contemporary desert-modern luxury residences in Stonebridge and Grand Park Summerlin West Las Vegas',
+    localPath: '/images/service-new-construction.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'service-relocation-valley': {
+    id: 'service-relocation-valley',
+    heading: 'West Las Vegas & Summerlin Relocation Advisory',
+    alt: 'Elevated golden-hour panorama overlooking Summerlin West luxury rooftops and fairways toward Red Rock Canyon National Conservation Area',
+    localPath: '/images/service-relocation-valley.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'service-investment-advisory': {
+    id: 'service-investment-advisory',
+    heading: 'Summerlin & Las Vegas Investment Property Consulting',
+    alt: 'Contemporary travertine and architectural concrete luxury residence with desert courtyard landscaping in Summerlin Las Vegas',
+    localPath: '/images/service-investment-advisory.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'service-private-client-office': {
+    id: 'service-private-client-office',
+    heading: 'Private Client Advisory — Divorce, Probate & Consultations',
+    alt: 'Private luxury real estate advisory suite in Downtown Summerlin Las Vegas with walnut conference table and desert mountain views',
+    localPath: '/images/service-private-client-office.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'amenity-summit-club': {
+    id: 'amenity-summit-club',
+    heading: 'Private Club Dining & Social Life in Summerlin',
+    alt: 'Private desert country club dining terrace in Summerlin Las Vegas at twilight overlooking golf greens and Red Rock peaks',
+    localPath: '/images/amenity-summit-club.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'school-private-campus': {
+    id: 'school-private-campus',
+    heading: 'Private & Preparatory Academies Near Summerlin West',
+    alt: 'Modern sandstone and glass private preparatory school campus in west Las Vegas framed by desert landscaping and mountain views',
+    localPath: '/images/school-private-campus.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'market-luxury-sunset': {
+    id: 'market-luxury-sunset',
+    heading: 'Summerlin West Luxury Market Intelligence',
+    alt: 'Twilight aerial view of a luxury Summerlin West enclave of custom desert estates with illuminated pools against a Red Rock sunset',
+    localPath: '/images/market-luxury-sunset.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'red-rock-panoramic-1': {
+    id: 'red-rock-panoramic-1',
+    heading: 'Red Rock Canyon National Conservation Area Escarpment',
+    alt: 'Golden-hour crimson Aztec sandstone escarpment of Red Rock Canyon National Conservation Area west of Summerlin Las Vegas',
+    localPath: '/images/red-rock-panoramic-1.jpg',
+    width: 1408,
+    height: 768,
+  },
+  'red-rock-panoramic-2': {
+    id: 'red-rock-panoramic-2',
+    heading: 'Summerlin West Trail System Toward Red Rock Canyon',
+    alt: 'Landscaped Summerlin West walking and cycling trail winding through desert flora toward sunlit Red Rock Canyon cliffs',
+    localPath: '/images/red-rock-panoramic-2.jpg',
+    width: 1408,
+    height: 768,
   },
   'section-red-rock': {
     id: 'section-red-rock',
@@ -250,8 +403,8 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   },
   'h3-airport': {
     id: 'h3-airport',
-    heading: 'Airport access from Summerlin West',
-    alt: 'Desert airport terminal exterior in Las Vegas at golden hour',
+    heading: 'Harry Reid International Airport access from Summerlin West',
+    alt: 'Harry Reid International Airport exterior in Las Vegas at golden hour',
     localPath: '/images/h3-airport.jpg',
     width: 1280,
     height: 720,
@@ -275,7 +428,7 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'h3-office': {
     id: 'h3-office',
     heading: 'Google Business Profile office on West Twain Avenue',
-    alt: 'Mixed-use office plaza in Downtown Summerlin at evening',
+    alt: 'Mixed-use office plaza in Downtown Summerlin at evening near 10777 West Twain Avenue',
     localPath: '/images/h3-office.jpg',
     width: 1280,
     height: 720,
@@ -291,15 +444,15 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'h3-hospital': {
     id: 'h3-hospital',
     heading: 'Healthcare access from Summerlin West',
-    alt: 'Desert hospital campus in west Las Vegas with mountain views',
+    alt: 'Summerlin Hospital medical campus in west Las Vegas with mountain views',
     localPath: '/images/h3-hospital.jpg',
     width: 1280,
     height: 720,
   },
   'h3-casino': {
     id: 'h3-casino',
-    heading: 'Red Rock resort and entertainment near Summerlin West',
-    alt: 'Desert casino-resort hotel exterior in west Las Vegas at dusk',
+    heading: 'Red Rock Casino Resort and entertainment near Summerlin West',
+    alt: 'Desert luxury resort and entertainment destination in west Las Vegas at dusk',
     localPath: '/images/h3-casino.jpg',
     width: 1280,
     height: 720,
@@ -435,7 +588,7 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'h3-twain-office': {
     id: 'h3-twain-office',
     heading: 'Google Business Profile office on West Twain Avenue',
-    alt: 'Downtown Summerlin mixed-use office plaza on West Twain Avenue at evening',
+    alt: 'Downtown Summerlin mixed-use office plaza at 10777 West Twain Avenue #333 at evening',
     localPath: '/images/h3-twain-office.jpg',
     width: 1280,
     height: 720,
@@ -451,10 +604,10 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'og-default': {
     id: 'og-default',
     heading: 'Summerlin Real Estate | Homes by Dr. Jan Duffy',
-    alt: 'Luxury Summerlin West homes against Red Rock Canyon at sunset',
-    localPath: '/images/og-image-summerlin-west-homes.jpg',
-    width: 1200,
-    height: 630,
+    alt: 'Luxury Summerlin West homes against Red Rock Canyon at sunset — Summerlin Real Estate | Homes by Dr. Jan Duffy',
+    localPath: '/images/luxury-hero-estate.jpg',
+    width: 1408,
+    height: 768,
   },
 };
 

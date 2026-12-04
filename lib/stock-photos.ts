@@ -1,41 +1,38 @@
+import { imageMeta, imageSrc } from '@/lib/images';
+
 /**
- * Stock photos used on the home page (added 2026-11-23, preview branch).
- * All are from Pexels under the Pexels License (https://www.pexels.com/license/):
- * free for website use, attribution not required, no people, text or logos.
- * Checked by eye on 2026-11-23. Replace with Dr. Jan's own Summerlin photos when available.
+ * Bespoke self-hosted luxury Summerlin West & Red Rock Canyon photographs.
+ * Replaced external Pexels stock placeholders so every home-page visual is
+ * self-hosted, brand-cohesive, and optimized via Next/Image.
  */
 export type StockPhoto = {
   src: string;
   alt: string;
   width: number;
   height: number;
-  source: string;
-  photographer: string;
 };
+
+const heroEstate = imageMeta('luxury-hero-estate');
+const redRockEscarpment = imageMeta('red-rock-panoramic-1');
+const redRockTrail = imageMeta('red-rock-panoramic-2');
 
 export const STOCK_PHOTOS = {
   heroRedRock: {
-    src: 'https://images.pexels.com/photos/35553913/pexels-photo-35553913.jpeg',
-    alt: 'Red Rock Canyon sandstone peak above a desert trail west of Las Vegas',
-    width: 4080,
-    height: 3072,
-    source: 'https://www.pexels.com/photo/rugged-landscape-of-red-rock-canyon-35553913/',
-    photographer: 'Annalise Tingler',
+    src: imageSrc('luxury-hero-estate'),
+    alt: heroEstate.alt,
+    width: heroEstate.width,
+    height: heroEstate.height,
   },
   redRockClouds: {
-    src: 'https://images.pexels.com/photos/35553909/pexels-photo-35553909.jpeg',
-    alt: 'Clouds over the Red Rock Canyon escarpment with desert plants in front',
-    width: 4080,
-    height: 3072,
-    source: 'https://www.pexels.com/photo/35553909/',
-    photographer: 'Annalise Tingler',
+    src: imageSrc('red-rock-panoramic-1'),
+    alt: redRockEscarpment.alt,
+    width: redRockEscarpment.width,
+    height: redRockEscarpment.height,
   },
   redRockTrail: {
-    src: 'https://images.pexels.com/photos/36559824/pexels-photo-36559824.jpeg',
-    alt: 'Red sandstone outcrop and desert valley in Red Rock Canyon under a clear sky',
-    width: 4284,
-    height: 5712,
-    source: 'https://www.pexels.com/photo/stunning-red-rock-canyon-landscape-in-nevada-36559824/',
-    photographer: 'Petra Nesti',
+    src: imageSrc('red-rock-panoramic-2'),
+    alt: redRockTrail.alt,
+    width: redRockTrail.width,
+    height: redRockTrail.height,
   },
 } satisfies Record<string, StockPhoto>;
