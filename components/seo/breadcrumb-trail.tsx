@@ -2,76 +2,66 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BUSINESS } from '@/lib/business';
-import { getSiteUrl } from '@/lib/site-url';
+import { ExternalLink } from 'lucide-react';
+import { BUSINESS, gbpProfileHref } from '@/lib/business';
+import { getRouteSeo } from '@/lib/route-seo';
 
-const LABELS: Record<string, string> = {
-  '/': 'Summerlin West Homes',
-  '/about': 'About',
-  '/amenities': 'Amenities',
-  '/buying-guide': 'Buying guide',
-  '/home-valuation': 'Home value',
-  '/listings': 'Listings',
-  '/market-data': 'Market data',
-  '/mortgage-calculator': 'Mortgage calculator',
-  '/properties/search': 'Search homes',
-  '/schools': 'Schools',
-  '/sell-your-home': 'Sell your home',
-  '/summerlin-west-market-snapshot': 'Market snapshot',
-  '/summerlin-west-schools-commute-amenities': 'Schools & commute',
-  '/summerlin-west-villages-comparison': 'Villages comparison',
-  '/transportation': 'Transportation',
-  '/villages': 'Villages',
-};
-
+/**
+ * Visible luxury breadcrumb trail paired with SSR BreadcrumbList JSON-LD
+ * emitted by <PageSchema /> (avoiding duplicate BreadcrumbList scripts).
+ */
 export default function BreadcrumbTrail() {
   const pathname = usePathname() || '/';
-  const siteUrl = getSiteUrl();
+  const seo = getRouteSeo(pathname);
+
   const crumbs =
     pathname === '/'
-      ? [{ href: '/', label: LABELS['/'] }]
+      ? [{ href: '/', label: seo.breadcrumbLabel }]
       : [
-          { href: '/', label: LABELS['/'] },
-          { href: pathname, label: LABELS[pathname] ?? pathname.replace(/\//g, ' ').trim() },
+          { href: '/', label: 'Summerlin West Homes' },
+          { href: pathname, label: seo.breadcrumbLabel },
         ];
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((crumb, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: crumb.label,
-      item: `${siteUrl}${crumb.href === '/' ? '' : crumb.href}`,
-    })),
-  };
 
   return (
     <nav
       aria-label="Breadcrumb"
-      className="border-b border-[#d8c58e]/25 bg-[#f8f7f4] px-4 py-2 text-xs text-gray-600"
+      className="border-b border-[#c6a769]/25 bg-[#faf8f4] px-4 py-2 text-xs text-[#475569]"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-        }}
-      />
-      <ol className="mx-auto flex max-w-6xl flex-wrap items-center gap-1">
+      <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5">
         {crumbs.map((crumb, index) => (
-          <li key={crumb.href} className="flex items-center gap-1">
-            {index > 0 ? <span aria-hidden="true">/</span> : null}
+          <li key={crumb.href} className="flex items-center gap-1.5">
+            {index > 0 ? (
+              <span aria-hidden="true" className="text-[#8f6c2e]">
+                /
+              </span>
+            ) : null}
             {index === crumbs.length - 1 ? (
-              <span className="font-semibold text-[#0b1231]">{crumb.label}</span>
+              <span className="font-semibold text-[#0b1226]">{crumb.label}</span>
             ) : (
-              <Link href={crumb.href} prefetch={false} className="hover:underline">
+              <Link
+                href={crumb.href}
+                prefetch={false}
+                className="transition hover:text-[#0b1226] hover:underline"
+              >
                 {crumb.label}
               </Link>
             )}
           </li>
         ))}
-        <li className="ml-auto hidden sm:block">
-          {BUSINESS.phoneDisplay} · {BUSINESS.streetAddress}
+        <li className="ml-auto hidden items-center gap-3 sm:flex">
+          <span>
+            {BUSINESS.phoneDisplay} · {BUSINESS.streetAddress}, NV{' '}
+            {BUSINESS.postalCode}
+          </span>
+          <a
+            href={gbpProfileHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-[#8f6c2e] hover:underline"
+          >
+            <span>Google Profile</span>
+            <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
         </li>
       </ol>
     </nav>
