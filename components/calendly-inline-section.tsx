@@ -15,7 +15,7 @@ type CalendlyInlineSectionProps = {
 
 export default function CalendlyInlineSection({
   title = 'Schedule a Private Consultation',
-  description = `Book a one-on-one strategy call with ${BUSINESS.agentName} (${BUSINESS.license}).`,
+  description = `Book a one-on-one strategy call with ${BUSINESS.agentName}.`,
   intent,
 }: CalendlyInlineSectionProps) {
   const pathname = usePathname() || '/';
@@ -52,7 +52,7 @@ export default function CalendlyInlineSection({
         </p>
         <SectionImage
           imageId="service-private-client-office"
-          caption={`Private consultations in person at ${BUSINESS.streetAddress} or by phone at ${BUSINESS.phoneDisplay}.`}
+          caption={`Private consultations in person or by phone at ${BUSINESS.phoneDisplay}.`}
           className="mb-6"
         />
         <div ref={parentRef} className="min-h-[680px] w-full" />

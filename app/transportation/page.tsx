@@ -74,7 +74,7 @@ const OPTIONS: TransitOption[] = [
     features: [
       'Direct corridor into Red Rock Canyon Scenic Drive',
       'Dedicated bike lanes & landscaped medians',
-      'Immediate access to Downtown Summerlin & 10777 W Twain Ave',
+      'Immediate access to Downtown Summerlin and the Summerlin office',
     ],
     tips: 'Westbound morning light into Red Rock Canyon makes early-morning drives especially smooth.',
   },
@@ -126,7 +126,7 @@ const OPTIONS: TransitOption[] = [
     features: [
       'RTC Route 206 & west-side express connections',
       'Air-conditioned coaches with bike racks & mobile ticketing',
-      'Adjacent to 1980 Festival Plaza Dr & West Twain Ave',
+      'Adjacent to 1980 Festival Plaza Dr and the Summerlin office',
     ],
     phone: '(702) 228-7433',
     website: 'https://www.rtcsnv.com',
@@ -199,7 +199,7 @@ export default function TransportationPage() {
               {
                 imageId: 'section-downtown-summerlin',
                 heading: '3–8 Min · Downtown Summerlin',
-                text: 'Dining, retail, Las Vegas Ballpark, and our West Twain office sit minutes from every Summerlin West village.',
+                text: 'Dining, retail, Las Vegas Ballpark, and the Summerlin office sit minutes from every Summerlin West village.',
               },
             ]}
           />
@@ -337,7 +337,7 @@ export default function TransportationPage() {
       <ImageCta
         imageId="service-relocation-valley"
         title="Plan Your Showing Route Around Real Commute Times"
-        subtitle={`Call ${BUSINESS.phoneDisplay} or open directions to ${BUSINESS.streetAddress}, Las Vegas, NV ${BUSINESS.postalCode}.`}
+        subtitle={`Call ${BUSINESS.phoneDisplay} or open directions to the Summerlin office.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: directionsHref(),

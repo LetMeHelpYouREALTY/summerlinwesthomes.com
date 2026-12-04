@@ -50,8 +50,7 @@ export default function BreadcrumbTrail() {
         ))}
         <li className="ml-auto hidden items-center gap-3 sm:flex">
           <span>
-            {BUSINESS.phoneDisplay} · {BUSINESS.streetAddress}, NV{' '}
-            {BUSINESS.postalCode}
+            {BUSINESS.phoneDisplay}
           </span>
           <a
             href={gbpProfileHref()}

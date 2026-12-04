@@ -242,7 +242,7 @@ export default function AmenitiesPage() {
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="mb-10 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-            Minutes From 10777 W Twain Ave #333 · ZIP 89135
+            Summerlin West · ZIP 89135
           </p>
           <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
             {filteredAmenities.length} Curated Summerlin Destinations

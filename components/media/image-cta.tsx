@@ -54,8 +54,6 @@ export default function ImageCta({
           {secondary ? <CtaAnchor link={secondary} variant="outline" /> : null}
         </div>
         <p className="mt-6 text-xs text-white/75">
-          {BUSINESS.streetAddress}, {BUSINESS.addressLocality},{' '}
-          {BUSINESS.addressRegion} {BUSINESS.postalCode} ·{' '}
           <a
             href={gbpProfileHref()}
             target="_blank"

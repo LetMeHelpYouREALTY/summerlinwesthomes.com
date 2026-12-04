@@ -82,7 +82,7 @@ export default function SummerlinWestSchoolsCommuteAmenitiesPage() {
           <p className="mb-6 text-sm text-[#475569] md:text-base">
             Dive deeper into each category below, or call {BUSINESS.agentName}{' '}
             at {BUSINESS.phoneDisplay} to plan a custom relocation orientation
-            tour from our {BUSINESS.streetAddress} office.
+            tour from the Summerlin office.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

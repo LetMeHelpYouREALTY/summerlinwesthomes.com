@@ -4,12 +4,7 @@ import PhotorealisticStory from '@/components/maps/photorealistic-story';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
-import {
-  BUSINESS,
-  directionsHref,
-  formattedAddress,
-  telHref,
-} from '@/lib/business';
+import { BUSINESS, directionsHref, telHref } from '@/lib/business';
 import { SUMMERLIN_STORY } from '@/lib/summerlin-story';
 
 export default function SummerlinIn3dPage() {
@@ -18,8 +13,8 @@ export default function SummerlinIn3dPage() {
       <PageHero
         imageId="red-rock-panoramic-1"
         eyebrow="Photorealistic 3D Tiles · Google Maps"
-        title="Summerlin West in 3D from 10777 W Twain Ave #333"
-        subtitle={`${BUSINESS.gbpTitle} · ${formattedAddress()} · ${BUSINESS.phoneDisplay}`}
+        title="Summerlin West in 3D"
+        subtitle={`${BUSINESS.gbpTitle} · ${BUSINESS.phoneDisplay}`}
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
@@ -47,7 +42,7 @@ export default function SummerlinIn3dPage() {
             Fly the office, Downtown Summerlin, and Red Rock Canyon
           </h2>
           <p className="aeo-direct-answer mx-auto mt-3 mb-8 max-w-3xl text-center text-sm text-[#334155] md:text-base">
-            The tour starts at {formattedAddress()}, pin {BUSINESS.latitude},{' '}
+            The tour starts at the office pin, {BUSINESS.latitude},{' '}
             {BUSINESS.longitude}. Stop two is Downtown Summerlin at 1980 Festival Plaza
             Dr. Stop three is the Red Rock Canyon Visitor Center at 1000 Scenic Loop
             Drive. The office is open {BUSINESS.hoursLabel}. Call {BUSINESS.phoneDisplay}.
@@ -102,7 +97,7 @@ export default function SummerlinIn3dPage() {
             </li>
             <li>
               <span className="font-semibold text-[#0b1226]">3. Come to the office.</span>{' '}
-              Call {BUSINESS.phoneDisplay} or open driving directions to {formattedAddress()}.
+              Call {BUSINESS.phoneDisplay} or open driving directions to the office.
               Hours are {BUSINESS.hoursLabel}.
             </li>
           </ol>
@@ -129,7 +124,7 @@ export default function SummerlinIn3dPage() {
       <ImageCta
         imageId="h3-twain-office"
         title="Meet at the Office or Book a Showing"
-        subtitle={`${BUSINESS.gbpTitle} · ${formattedAddress()} · ${BUSINESS.phoneDisplay}`}
+        subtitle={`${BUSINESS.gbpTitle} · ${BUSINESS.phoneDisplay}`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: directionsHref(),

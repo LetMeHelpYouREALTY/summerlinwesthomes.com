@@ -8,18 +8,12 @@ import {
   ChevronDown,
   ExternalLink,
   Home,
-  MapPin,
   Menu,
   Phone,
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import {
-  BUSINESS,
-  formattedAddress,
-  gbpProfileHref,
-  telHref,
-} from '@/lib/business';
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
 const brand = {
   navy: '#0b1226',
@@ -217,11 +211,6 @@ export default function SiteHeader() {
       <div className="hidden border-b border-white/10 bg-[#070c1a] text-[12px] text-white/80 lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
           <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#d8c58e]" aria-hidden />
-              {formattedAddress()}
-            </span>
-            <span className="text-white/30">·</span>
             <span>{BUSINESS.hoursLabel}</span>
             <span className="text-white/30">·</span>
             <span>{BUSINESS.brokerage}</span>
@@ -450,8 +439,7 @@ export default function SiteHeader() {
               <p className="font-semibold text-[#d8c58e]">
                 {BUSINESS.gbpTitle}
               </p>
-              <p className="mt-1">{formattedAddress()}</p>
-              <p className="mt-0.5">{BUSINESS.hoursLabel}</p>
+              <p className="mt-1">{BUSINESS.hoursLabel}</p>
               <a
                 href={gbpProfileHref()}
                 target="_blank"

@@ -89,7 +89,7 @@ export default function SummerlinWestMarketSnapshotPage() {
           </h2>
           <p className="mb-6 text-sm text-[#475569] md:text-base">
             Pair this snapshot with real-time listings or call{' '}
-            {BUSINESS.agentName} ({BUSINESS.license}) at{' '}
+            {BUSINESS.agentName} at{' '}
             {BUSINESS.phoneDisplay} for current village comps.
           </p>
           <div className="flex flex-wrap gap-3">

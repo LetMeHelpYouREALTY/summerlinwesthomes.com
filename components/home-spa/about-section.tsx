@@ -6,7 +6,6 @@ import {
   ArrowRight,
   CalendarDays,
   ExternalLink,
-  MapPin,
   Navigation,
   Phone,
   ShieldCheck,
@@ -20,7 +19,6 @@ import {
   GBP_PRODUCTS,
   GBP_SERVICES,
   directionsHref,
-  formattedAddress,
   gbpProfileHref,
   telHref,
 } from '@/lib/business';
@@ -31,9 +29,9 @@ export default function AboutSection() {
     <div className="bg-[#faf8f4]">
       <PageHero
         imageId="hero-about"
-        eyebrow={`Verified Google Business Profile · NV License ${BUSINESS.license}`}
+        eyebrow="Verified Google Business Profile"
         title={`About ${BUSINESS.gbpTitle}`}
-        subtitle={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials} with ${BUSINESS.brokerage}. Serving Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb from ${formattedAddress()}.`}
+        subtitle={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials} with ${BUSINESS.brokerage}. Serving Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.`}
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
@@ -85,11 +83,7 @@ export default function AboutSection() {
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]">
                   Verified Office Location
                 </p>
-                <p className="mt-1 flex items-start gap-2 text-sm font-medium text-[#0b1226]">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8f6c2e]" aria-hidden />
-                  {formattedAddress()}
-                </p>
-                <p className="mt-1 text-xs text-[#475569]">
+                <p className="mt-1 text-sm font-medium text-[#0b1226]">
                   {BUSINESS.hoursLabel}
                 </p>
               </div>
@@ -105,7 +99,7 @@ export default function AboutSection() {
                   {BUSINESS.phoneDisplay}
                 </a>
                 <p className="mt-1 text-xs text-[#475569]">
-                  {BUSINESS.brokerage} · {BUSINESS.license}
+                  {BUSINESS.brokerage}
                 </p>
               </div>
             </div>
@@ -137,7 +131,7 @@ export default function AboutSection() {
       <section className="border-t border-[#c6a769]/25 bg-white py-16">
         <div className="mx-auto max-w-6xl px-4">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-            West Twain Avenue Office · ZIPs {BUSINESS.serviceZipCodes.join(' · ')}
+            Summerlin Office · ZIPs {BUSINESS.serviceZipCodes.join(' · ')}
           </p>
           <h2 className="mt-2 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
             Three Pillars of Our Summerlin Practice
@@ -147,8 +141,8 @@ export default function AboutSection() {
               items={[
                 {
                   imageId: 'h3-office',
-                  heading: 'West Twain Avenue Advisory Office',
-                  text: `Meet privately at ${formattedAddress()}, minutes from Downtown Summerlin and the 215 Beltway.`,
+                  heading: 'Private Summerlin Advisory Office',
+                  text: 'Meet privately, minutes from Downtown Summerlin and the 215 Beltway.',
                 },
                 {
                   imageId: 'section-downtown-summerlin',
@@ -235,8 +229,8 @@ export default function AboutSection() {
 
       <ImageCta
         imageId="h3-twain-office"
-        title="Schedule a Private Meeting at Our West Twain Office"
-        subtitle={`${BUSINESS.gbpTitle} · ${formattedAddress()} · Open ${BUSINESS.hoursLabel}.`}
+        title="Schedule a Private Meeting"
+        subtitle={`${BUSINESS.gbpTitle} · Open ${BUSINESS.hoursLabel}.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),

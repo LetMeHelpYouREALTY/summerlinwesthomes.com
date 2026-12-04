@@ -116,7 +116,7 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'hero-about': {
     id: 'hero-about',
     heading: 'About Summerlin Real Estate | Homes by Dr. Jan Duffy',
-    alt: 'Downtown Summerlin Las Vegas mixed-use office corridor near 10777 West Twain Avenue',
+    alt: 'Downtown Summerlin Las Vegas mixed-use office corridor',
     localPath: '/images/hero-about.jpg',
     width: 1280,
     height: 720,
@@ -428,7 +428,7 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'h3-office': {
     id: 'h3-office',
     heading: 'Google Business Profile office on West Twain Avenue',
-    alt: 'Mixed-use office plaza in Downtown Summerlin at evening near 10777 West Twain Avenue',
+    alt: 'Mixed-use office plaza in Downtown Summerlin at evening',
     localPath: '/images/h3-office.jpg',
     width: 1280,
     height: 720,
@@ -588,7 +588,7 @@ export const SITE_IMAGES: Record<SiteImageId, SiteImageMeta> = {
   'h3-twain-office': {
     id: 'h3-twain-office',
     heading: 'Google Business Profile office on West Twain Avenue',
-    alt: 'Downtown Summerlin mixed-use office plaza at 10777 West Twain Avenue #333 at evening',
+    alt: 'Downtown Summerlin mixed-use office plaza at evening',
     localPath: '/images/h3-twain-office.jpg',
     width: 1280,
     height: 720,

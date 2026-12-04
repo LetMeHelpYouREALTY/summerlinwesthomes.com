@@ -43,7 +43,7 @@ export type RouteSeoConfig = {
   faqs: RouteFaqItem[];
 };
 
-const GBP_OFFICE_SUMMARY = `${BUSINESS.gbpTitle} (${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}; ${BUSINESS.phoneDisplay}; ${BUSINESS.hoursLabel})`;
+const GBP_OFFICE_SUMMARY = `${BUSINESS.gbpTitle} (${BUSINESS.phoneDisplay}; ${BUSINESS.hoursLabel})`;
 
 export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
   '/': {
@@ -78,14 +78,14 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     aeoEyebrow: 'Direct Answer · Verified Google Business Profile',
     aeoQuestion:
       'Who is the luxury real estate specialist for Summerlin West, Las Vegas?',
-    aeoAnswer: `${GBP_OFFICE_SUMMARY} is led by Dr. Jan Duffy, REALTOR® (NV License ${BUSINESS.license}) with Berkshire Hathaway HomeServices Nevada Properties. Services span luxury residential sales, buyer representation, new construction, 55+ active adult communities, investment consulting, divorce and probate real estate, and relocation across ZIP codes 89134, 89135, 89138, 89144, and 89166.`,
+    aeoAnswer: `${GBP_OFFICE_SUMMARY} is led by Dr. Jan Duffy, REALTOR®, with Berkshire Hathaway HomeServices Nevada Properties. Services span luxury residential sales, buyer representation, new construction, 55+ active adult communities, investment consulting, divorce and probate real estate, and relocation across ZIP codes 89134, 89135, 89138, 89144, and 89166.`,
     serviceName: 'Summerlin West Luxury Real Estate Representation',
     serviceDescription: BUSINESS.description,
     faqs: [
       {
         question:
           'Where is the office for Summerlin Real Estate | Homes by Dr. Jan Duffy?',
-        answer: `The verified Google Business Profile office is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. Hours are ${BUSINESS.hoursLabel}, and the direct line is ${BUSINESS.phoneDisplay}.`,
+        answer: `The verified Google Business Profile is ${BUSINESS.gbpTitle}. Hours are ${BUSINESS.hoursLabel}, and the direct line is ${BUSINESS.phoneDisplay}.`,
       },
       {
         question:
@@ -112,21 +112,20 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'AboutPage',
     title: 'About Dr. Jan Duffy | Summerlin Real Estate in Las Vegas NV 89135',
     description:
-      'Meet Dr. Jan Duffy, REALTOR® (S.0197614.LLC) at Berkshire Hathaway HomeServices Nevada Properties. Office at 10777 W Twain Ave #333, Las Vegas, NV 89135. Open daily 8 AM–8 PM.',
+      'Meet Dr. Jan Duffy, REALTOR®, at Berkshire Hathaway HomeServices Nevada Properties. Summerlin West, Las Vegas. Open daily 8 AM–8 PM.',
     keywords: [
       'Dr. Jan Duffy Summerlin',
       'Summerlin Real Estate agent',
       'Berkshire Hathaway HomeServices Nevada Properties',
-      '10777 W Twain Ave #333 Las Vegas',
-      'S.0197614.LLC',
+      'Summerlin West Las Vegas REALTOR',
     ],
     heroImageId: 'hero-about',
     faqImageId: 'service-private-client-office',
-    geoFocus: ['Downtown Summerlin', '10777 W Twain Ave #333', 'Las Vegas NV 89135'],
-    aeoEyebrow: 'Verified Agent Profile · License S.0197614.LLC',
+    geoFocus: ['Downtown Summerlin', 'Summerlin West', 'Las Vegas NV 89135'],
+    aeoEyebrow: 'Verified Agent Profile',
     aeoQuestion:
-      'What are Dr. Jan Duffy’s credentials, office address, and brokerage?',
-    aeoAnswer: `Dr. Jan Duffy is a licensed Nevada REALTOR® (${BUSINESS.license}) with ${BUSINESS.brokerage} since September 2008, operating ${GBP_OFFICE_SUMMARY}. She has over 35 years of Las Vegas market experience, $127M+ in career sales volume, and 500+ clients served across Summerlin, Las Vegas, and Henderson.`,
+      'Who leads Summerlin Real Estate, and which brokerage does she work with?',
+    aeoAnswer: `Dr. Jan Duffy is a Nevada REALTOR® with ${BUSINESS.brokerage} since September 2008, operating ${GBP_OFFICE_SUMMARY}. She has over 35 years of Las Vegas market experience, $127M+ in career sales volume, and 500+ clients served across Summerlin, Las Vegas, and Henderson.`,
     serviceName: 'Private Client Real Estate Advisory',
     serviceDescription:
       'Direct one-to-one representation by Dr. Jan Duffy across luxury resale, new construction, 55+ active adult, investment, relocation, divorce, and probate real estate in Clark County, Nevada.',
@@ -134,12 +133,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question:
           'Who is the lead agent for Summerlin Real Estate | Homes by Dr. Jan Duffy?',
-        answer: `Dr. Jan Duffy, REALTOR® (NV License ${BUSINESS.license}) with ${BUSINESS.brokerage}, has served Las Vegas and Summerlin buyers and sellers since 2008 with 35 years in the Las Vegas valley.`,
+        answer: `Dr. Jan Duffy, REALTOR®, with ${BUSINESS.brokerage}, has served Las Vegas and Summerlin buyers and sellers since 2008 with 35 years in the Las Vegas valley.`,
       },
       {
         question:
           'How do I verify Dr. Jan Duffy’s Google Business Profile and office location?',
-        answer: `Visit the verified Google Business Profile at ${BUSINESS.gbpShareUrl}. The office is located at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}, open ${BUSINESS.hoursLabel}.`,
+        answer: `Visit the verified Google Business Profile at ${BUSINESS.gbpShareUrl}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
       },
       {
         question: 'Does Dr. Jan Duffy handle divorce, probate, and relocation sales?',
@@ -710,7 +709,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     aeoEyebrow: 'Master-Planned Lifestyle · Parks, Golf, Dining & Trails',
     aeoQuestion:
       'What recreation, golf, dining, and outdoor amenities surround Summerlin West?',
-    aeoAnswer: `Summerlin West residents live minutes from Red Rock Canyon National Conservation Area, 200+ miles of interconnected trails, championship golf at Bear’s Best, TPC Summerlin, and Red Rock Country Club, plus 125+ shops and restaurants at Downtown Summerlin, Las Vegas Ballpark, and City National Arena. ${GBP_OFFICE_SUMMARY} is located right off West Twain Avenue near Downtown Summerlin.`,
+    aeoAnswer: `Summerlin West residents live minutes from Red Rock Canyon National Conservation Area, 200+ miles of interconnected trails, championship golf at Bear’s Best, TPC Summerlin, and Red Rock Country Club, plus 125+ shops and restaurants at Downtown Summerlin, Las Vegas Ballpark, and City National Arena. ${GBP_OFFICE_SUMMARY} serves that same west-valley area.`,
     itemListName: 'Signature Summerlin West & Summerlin Amenities',
     itemListEntries: [
       'Red Rock Canyon National Conservation Area',
@@ -822,7 +821,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/find-our-office',
     breadcrumbLabel: 'Find Our Office',
     schemaType: 'ContactPage',
-    title: 'Summerlin Real Estate Office | 10777 W Twain Ave #333, Las Vegas',
+    title: 'Summerlin Real Estate Office | Las Vegas',
     description:
       'Summerlin Real Estate | Homes by Dr. Jan Duffy is at 10777 W Twain Ave #333, Las Vegas, NV 89135 (36.1234609, -115.3267013). Open daily 8:00 AM–8:00 PM. Call (702) 842-0410.',
     keywords: [
@@ -836,20 +835,20 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'h3-twain-office',
     faqImageId: 'h3-office',
     geoFocus: [
-      '10777 W Twain Ave #333, Las Vegas, NV 89135',
       'Summerlin West',
       'Downtown Summerlin',
       '215 Beltway',
+      'Las Vegas',
     ],
     aeoEyebrow: 'Direct Answer · Verified Office Pin',
     aeoQuestion: 'Where is the Summerlin Real Estate office, and when is it open?',
-    aeoAnswer: `${BUSINESS.gbpTitle} is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The verified map pin is ${BUSINESS.latitude}, ${BUSINESS.longitude}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
+    aeoAnswer: `The verified map pin for ${BUSINESS.gbpTitle} is ${BUSINESS.latitude}, ${BUSINESS.longitude}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
     emphasizeOffice: true,
     howToName: 'How to get driving directions to the Summerlin Real Estate office',
     howToSteps: [
       {
         name: 'Open the office map',
-        text: 'Use the map on this page. The only pin is 10777 W Twain Ave #333, Las Vegas, NV 89135.',
+        text: 'Use the map on this page. The only pin is the Summerlin Real Estate office.',
       },
       {
         name: 'Enter a starting point',
@@ -863,20 +862,20 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     faqs: [
       {
         question: 'Where is the Summerlin Real Estate office located?',
-        answer: `${BUSINESS.gbpTitle} is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The Google Maps coordinates are ${BUSINESS.latitude}, ${BUSINESS.longitude}. This is the same pin as the Google Business Profile at ${BUSINESS.gbpShareUrl}.`,
+        answer: `The Google Maps coordinates for ${BUSINESS.gbpTitle} are ${BUSINESS.latitude}, ${BUSINESS.longitude}. This is the same pin as the Google Business Profile at ${BUSINESS.gbpShareUrl}.`,
       },
       {
         question: 'What are the office hours?',
         answer: `The office is open ${BUSINESS.hoursLabel}, Sunday through Saturday, 8:00 AM to 8:00 PM Pacific Time. Call ${BUSINESS.phoneDisplay} before you arrive.`,
       },
       {
-        question: 'How do I get driving directions to 10777 W Twain Ave #333?',
+        question: 'How do I get driving directions to the Summerlin office?',
         answer:
-          'Enter a starting address on this page and choose Show route, or open Google Maps directions. The office is on West Twain Avenue near Downtown Summerlin and the 215 Beltway.',
+          'Enter a starting address on this page and choose Show route, or open Google Maps directions. The office pin is near Downtown Summerlin and the 215 Beltway.',
       },
       {
         question: 'Who do I ask for at the Summerlin office?',
-        answer: `Ask for ${BUSINESS.agentName}, ${BUSINESS.agentCredentials}, Nevada license ${BUSINESS.license}, with ${BUSINESS.brokerage}. Call ${BUSINESS.phoneDisplay}.`,
+        answer: `Ask for ${BUSINESS.agentName}, ${BUSINESS.agentCredentials}, with ${BUSINESS.brokerage}. Call ${BUSINESS.phoneDisplay}.`,
       },
     ],
   },
@@ -898,7 +897,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'red-rock-panoramic-1',
     faqImageId: 'section-downtown-summerlin',
     geoFocus: [
-      '10777 W Twain Ave #333, Las Vegas, NV 89135',
+      'Summerlin office',
       'Downtown Summerlin',
       '1980 Festival Plaza Dr',
       'Red Rock Canyon Visitor Center',
@@ -906,12 +905,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     ],
     aeoEyebrow: 'Direct Answer · 3D Map Tour',
     aeoQuestion: 'Where does the Summerlin West 3D tour start and stop?',
-    aeoAnswer: `The tour starts at ${BUSINESS.gbpTitle}, ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}, pin ${BUSINESS.latitude}, ${BUSINESS.longitude}. The next stops are Downtown Summerlin at 1980 Festival Plaza Dr and the Red Rock Canyon Visitor Center at 1000 Scenic Loop Drive. Call ${BUSINESS.phoneDisplay}. The office is open ${BUSINESS.hoursLabel}.`,
+    aeoAnswer: `The tour starts at the ${BUSINESS.gbpTitle} office pin, ${BUSINESS.latitude}, ${BUSINESS.longitude}. The next stops are Downtown Summerlin at 1980 Festival Plaza Dr and the Red Rock Canyon Visitor Center at 1000 Scenic Loop Drive. Call ${BUSINESS.phoneDisplay}. The office is open ${BUSINESS.hoursLabel}.`,
     howToName: 'How to take the Summerlin West 3D tour',
     howToSteps: [
       {
         name: 'Start at the office pin',
-        text: 'Open the tour. The first camera is 10777 W Twain Ave #333, Las Vegas, NV 89135.',
+        text: 'Open the tour. The first camera is the Summerlin office.',
       },
       {
         name: 'Choose Downtown Summerlin or Red Rock Canyon',
@@ -924,19 +923,19 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     ],
     itemListName: 'Summerlin West 3D tour stops',
     itemListEntries: [
-      'West Twain Avenue Office, 10777 W Twain Ave #333, Las Vegas, NV 89135',
+      'Summerlin office, Las Vegas',
       'Downtown Summerlin, 1980 Festival Plaza Dr, Las Vegas, NV 89135',
       'Red Rock Canyon Visitor Center, 1000 Scenic Loop Drive, Las Vegas, NV 89161',
     ],
     faqs: [
       {
         question: 'Where does the Summerlin West 3D map start?',
-        answer: `It starts at ${BUSINESS.gbpTitle}, ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The verified coordinates are ${BUSINESS.latitude}, ${BUSINESS.longitude}. Call ${BUSINESS.phoneDisplay}.`,
+        answer: `It starts at the ${BUSINESS.gbpTitle} office. The verified coordinates are ${BUSINESS.latitude}, ${BUSINESS.longitude}. Call ${BUSINESS.phoneDisplay}.`,
       },
       {
         question: 'Which places are on the 3D tour?',
         answer:
-          'Three stops: the office at 10777 W Twain Ave #333, Downtown Summerlin at 1980 Festival Plaza Dr, and the Red Rock Canyon Visitor Center at 1000 Scenic Loop Drive.',
+          'Three stops: the Summerlin office, Downtown Summerlin at 1980 Festival Plaza Dr, and the Red Rock Canyon Visitor Center at 1000 Scenic Loop Drive.',
       },
       {
         question: 'What if the 3D buildings do not appear?',

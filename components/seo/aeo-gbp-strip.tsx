@@ -12,7 +12,6 @@ import {
 import {
   BUSINESS,
   directionsHref,
-  formattedAddress,
   gbpProfileHref,
   telHref,
 } from '@/lib/business';
@@ -50,14 +49,17 @@ export default function AeoGbpStrip({ path }: AeoGbpStripProps) {
               {seo.aeoAnswer}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {seo.geoFocus.slice(0, 5).map((area) => (
-                <span
-                  key={area}
-                  className="inline-flex items-center rounded-full border border-[#c6a769]/35 bg-[#faf8f4] px-3 py-1 text-xs font-medium text-[#0b1226]"
-                >
-                  {area}
-                </span>
-              ))}
+              {seo.geoFocus
+                .filter((area) => !/10777|twain ave/i.test(area))
+                .slice(0, 5)
+                .map((area) => (
+                  <span
+                    key={area}
+                    className="inline-flex items-center rounded-full border border-[#c6a769]/35 bg-[#faf8f4] px-3 py-1 text-xs font-medium text-[#0b1226]"
+                  >
+                    {area}
+                  </span>
+                ))}
             </div>
           </div>
 
@@ -73,9 +75,7 @@ export default function AeoGbpStrip({ path }: AeoGbpStripProps) {
                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d8c58e]"
                 aria-hidden
               />
-              <span>
-                {formattedAddress()} · {BUSINESS.hoursLabel}
-              </span>
+              <span>{BUSINESS.hoursLabel}</span>
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold">
               <a
@@ -118,7 +118,7 @@ export default function AeoGbpStrip({ path }: AeoGbpStripProps) {
               </a>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-white/75">
-              <span>NV License {BUSINESS.license}</span>
+              <span>{BUSINESS.brokerage}</span>
               <a
                 href={BUSINESS.newReviewUri}
                 target="_blank"

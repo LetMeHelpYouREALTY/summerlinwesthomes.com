@@ -152,9 +152,8 @@ export default function SellYourHomePage() {
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#e2e8f0]">
                 From SentriGuard Lockbox showing logs to direct communication
-                with {BUSINESS.agentName} ({BUSINESS.license}) seven days
-                a week, every detail of your sale is managed personally from our{' '}
-                {BUSINESS.streetAddress} office.
+                with {BUSINESS.agentName} seven days a week, every detail of
+                your sale is managed personally from the Summerlin office.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

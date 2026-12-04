@@ -1,4 +1,4 @@
-import { BUSINESS, GBP_SERVICES, formattedAddress } from '@/lib/business';
+import { BUSINESS, GBP_SERVICES } from '@/lib/business';
 import { getSiteUrl } from '@/lib/site-url';
 import { imageSrc } from '@/lib/images';
 
@@ -224,8 +224,8 @@ export default function LocalBusinessJsonLd() {
         }}
       />
       <span className="sr-only">
-        {BUSINESS.gbpTitle} ({BUSINESS.gbpShareUrl}), {formattedAddress()},{' '}
-        {BUSINESS.phoneDisplay}, {BUSINESS.hoursLabel}
+        {BUSINESS.gbpTitle} ({BUSINESS.gbpShareUrl}), {BUSINESS.phoneDisplay},{' '}
+        {BUSINESS.hoursLabel}
       </span>
     </>
   );

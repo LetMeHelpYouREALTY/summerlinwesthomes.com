@@ -263,9 +263,8 @@ export default function VillagesPage() {
                   22,500-acre Summerlin master-planned community
                 </li>
                 <li>
-                  <strong className="text-[#0b1226]">Office Location:</strong>{' '}
-                  {BUSINESS.streetAddress}, {BUSINESS.addressLocality},{' '}
-                  {BUSINESS.addressRegion} {BUSINESS.postalCode}
+                  <strong className="text-[#0b1226]">Service Area:</strong>{' '}
+                  Summerlin West, Las Vegas, Henderson, and Clark County
                 </li>
               </ul>
             </div>

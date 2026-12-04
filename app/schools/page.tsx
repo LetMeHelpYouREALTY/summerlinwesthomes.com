@@ -155,7 +155,7 @@ const SCHOOLS: SchoolItem[] = [
     phone: '(702) 949-3600',
     website: 'https://www.adsrm.org',
     description:
-      'Independent EC–8 campus located in ZIP 89135 near our West Twain Avenue office. Confirm admissions and current curriculum directly.',
+      'Independent EC–8 campus located in ZIP 89135 near the Summerlin office. Confirm admissions and current curriculum directly.',
   },
 ];
 

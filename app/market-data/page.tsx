@@ -116,7 +116,7 @@ export default function MarketDataPage() {
               {
                 imageId: 'h3-charleston',
                 heading: 'Central Axis: W Charleston & Twain',
-                text: `Anchors Downtown Summerlin and our office at ${BUSINESS.streetAddress}.`,
+                text: 'Anchors Downtown Summerlin and the Summerlin office.',
               },
               {
                 imageId: 'red-rock-panoramic-1',

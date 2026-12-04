@@ -1,7 +1,6 @@
 import {
   CalendarDays,
   ExternalLink,
-  MapPin,
   Navigation,
   Phone,
   Star,
@@ -10,7 +9,6 @@ import SectionImage from '@/components/media/section-image';
 import {
   BUSINESS,
   directionsHref,
-  formattedAddress,
   gbpProfileHref,
   mapsPlaceHref,
   telHref,
@@ -33,19 +31,11 @@ export default function GbpEngagement() {
           <div className="mt-5 overflow-hidden rounded-2xl border border-[#d8c58e]/30">
             <SectionImage
               imageId="h3-twain-office"
-              caption={`${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode} · ${BUSINESS.hoursLabel}`}
+              caption={`${BUSINESS.hoursLabel} · ${BUSINESS.brokerage}`}
             />
           </div>
-          <p className="mt-5 flex items-start gap-2.5 text-sm text-white/90 md:text-base">
-            <MapPin
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#d8c58e]"
-              aria-hidden
-            />
-            <span>{formattedAddress()}</span>
-          </p>
-          <p className="mt-1.5 text-sm text-white/80">
-            Open {BUSINESS.hoursLabel} · {BUSINESS.brokerage} · NV License{' '}
-            {BUSINESS.license}
+          <p className="mt-5 text-sm text-white/80">
+            Open {BUSINESS.hoursLabel} · {BUSINESS.brokerage}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a

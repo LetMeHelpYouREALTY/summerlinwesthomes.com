@@ -8,7 +8,6 @@ import {
   ArrowRight,
   CalendarDays,
   ExternalLink,
-  MapPin,
   Navigation,
   Phone,
   Search,
@@ -19,7 +18,6 @@ import {
   GBP_SERVICES,
   GBP_UPDATES,
   directionsHref,
-  formattedAddress,
   gbpProfileHref,
   telHref,
 } from '@/lib/business';
@@ -131,14 +129,7 @@ function HeroSection() {
             {BUSINESS.phoneDisplay}
           </a>
           <span className="text-white/30">·</span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-4 w-4 text-[#d8c58e]" aria-hidden />
-            {formattedAddress()}
-          </span>
-          <span className="text-white/30">·</span>
           <span>{BUSINESS.hoursLabel}</span>
-          <span className="text-white/30">·</span>
-          <span>NV License {BUSINESS.license}</span>
         </div>
       </div>
     </section>
@@ -150,7 +141,7 @@ function TrackRecord() {
     { value: '$127M+', label: 'Career Las Vegas & Summerlin Sales' },
     { value: '500+', label: 'Buyers, Sellers & Investors Represented' },
     { value: '35 Years', label: 'Las Vegas & West Valley Market Insight' },
-    { value: 'Daily 8–8', label: 'Direct Access · 10777 W Twain Ave #333' },
+    { value: 'Daily 8–8', label: 'Direct Access · Summerlin Office' },
   ];
   return (
     <section
@@ -761,7 +752,7 @@ function AboutSection() {
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-            {BUSINESS.brokerage} · NV License {BUSINESS.license}
+            {BUSINESS.brokerage}
           </p>
           <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
             Real Numbers, Street-Level Judgment
@@ -879,7 +870,7 @@ function ContactSection() {
             Speak Directly With {BUSINESS.agentName}
           </h2>
           <p className="text-sm leading-relaxed text-white/80 md:text-base">
-            Call, visit our West Twain Avenue office, or send a confidential
+            Call, visit the Summerlin office, or send a confidential
             note regarding buying, selling, new construction, investment,
             relocation, or estate advisory.
           </p>
@@ -902,7 +893,6 @@ function ContactSection() {
             >
               {BUSINESS.phoneDisplay}
             </a>
-            <span>{formattedAddress()}</span>
             <span>Open {BUSINESS.hoursLabel}</span>
             <div className="mt-2 flex flex-wrap gap-4 text-xs font-semibold">
               <a

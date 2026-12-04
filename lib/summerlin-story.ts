@@ -62,18 +62,18 @@ const redRockMiles = milesBetween(OFFICE, RED_ROCK_VISITOR_CENTER);
 
 export const SUMMERLIN_STORY = {
   title: 'Summerlin West in 3D',
-  description: `A three-stop photorealistic tour from the ${BUSINESS.gbpTitle} office at ${BUSINESS.streetAddress}.`,
+  description: `A three-stop photorealistic tour from the ${BUSINESS.gbpTitle} office.`,
   stops: [
     {
       id: 'office',
-      title: 'West Twain Avenue Office',
-      address: `${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}`,
+      title: 'Summerlin Office',
+      address: 'Summerlin West, Las Vegas',
       lat: OFFICE.lat,
       lng: OFFICE.lng,
       heightMeters: 480,
       headingDegrees: 300,
       imageId: 'h3-twain-office',
-      body: `${BUSINESS.gbpTitle} is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The verified pin is ${BUSINESS.latitude}, ${BUSINESS.longitude}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
+      body: `The ${BUSINESS.gbpTitle} office pin is ${BUSINESS.latitude}, ${BUSINESS.longitude}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
     },
     {
       id: 'downtown-summerlin',

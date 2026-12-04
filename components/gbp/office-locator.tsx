@@ -1,11 +1,10 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { ExternalLink, LocateFixed, MapPin, Navigation, Phone } from 'lucide-react';
+import { ExternalLink, LocateFixed, Navigation, Phone } from 'lucide-react';
 import {
   BUSINESS,
   directionsHref,
-  formattedAddress,
   gbpProfileHref,
   mapsDirectionsEmbedSrc,
   mapsEmbedSrc,
@@ -105,13 +104,7 @@ export default function OfficeLocator() {
             1 office
           </p>
           <h3 className="mt-1 font-serif text-xl text-white">{BUSINESS.gbpTitle}</h3>
-          <p className="mt-2 flex items-start gap-2 text-sm text-white/85">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#d8c58e]" aria-hidden />
-            <span>
-              {formattedAddress()}
-              <span className="mt-1 block text-white/70">{BUSINESS.hoursLabel}</span>
-            </span>
-          </p>
+          <p className="mt-2 text-sm text-white/70">{BUSINESS.hoursLabel}</p>
           <div className="mt-4 flex flex-col gap-2 text-sm font-semibold">
             <a href={telHref()} className="inline-flex items-center gap-2 text-[#d8c58e] hover:underline">
               <Phone className="h-4 w-4" aria-hidden />
@@ -154,8 +147,8 @@ export default function OfficeLocator() {
           src={mapSrc}
           title={
             appliedOrigin
-              ? `Driving directions to ${BUSINESS.gbpTitle}, ${formattedAddress()}`
-              : `Google Maps pin for ${BUSINESS.gbpTitle}, ${formattedAddress()}`
+              ? `Driving directions to ${BUSINESS.gbpTitle}`
+              : `Google Maps pin for ${BUSINESS.gbpTitle}`
           }
           width="100%"
           height="100%"

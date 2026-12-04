@@ -27,8 +27,7 @@ export default function GlobalRouteFaq() {
           Frequently Asked Questions — {seo.breadcrumbLabel}
         </h2>
         <p className="mx-auto mt-3 mb-8 max-w-2xl text-center text-sm text-[#475569] md:text-base">
-          Verified local guidance from {BUSINESS.gbpTitle} ({BUSINESS.streetAddress},{' '}
-          {BUSINESS.addressLocality}, {BUSINESS.addressRegion} {BUSINESS.postalCode}).
+          Verified local guidance from {BUSINESS.gbpTitle}. Call {BUSINESS.phoneDisplay}.
         </p>
 
         <SectionImage

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ExternalLink, MapPin, Navigation, Phone } from 'lucide-react';
+import { ExternalLink, Navigation, Phone } from 'lucide-react';
 import OfficeLocator from '@/components/gbp/office-locator';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
@@ -7,7 +7,6 @@ import ImageCta from '@/components/media/image-cta';
 import {
   BUSINESS,
   directionsHref,
-  formattedAddress,
   gbpProfileHref,
   mapsPlaceHref,
   telHref,
@@ -19,8 +18,8 @@ export default function FindOurOfficePage() {
       <PageHero
         imageId="h3-twain-office"
         eyebrow={`Verified Office Pin · ${BUSINESS.gbpTitle}`}
-        title="Summerlin Real Estate Office at 10777 W Twain Ave #333"
-        subtitle={`${BUSINESS.gbpTitle} · ${formattedAddress()} · ${BUSINESS.hoursLabel} · ${BUSINESS.phoneDisplay}`}
+        title="Summerlin Real Estate Office"
+        subtitle={`${BUSINESS.gbpTitle} · ${BUSINESS.hoursLabel} · ${BUSINESS.phoneDisplay}`}
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
@@ -48,18 +47,16 @@ export default function FindOurOfficePage() {
             Verified Google Maps Pin · {BUSINESS.gbpName}
           </p>
           <h2 className="mt-2 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
-            Locate the West Twain Avenue Office
+            Locate the Summerlin Office
           </h2>
           <p className="aeo-direct-answer mx-auto mt-3 mb-8 max-w-3xl text-center text-sm text-[#334155] md:text-base">
-            {BUSINESS.gbpTitle} is at {formattedAddress()}. The verified map
-            pin is {BUSINESS.latitude}, {BUSINESS.longitude}. The office is open{' '}
-            {BUSINESS.hoursLabel}. Call {BUSINESS.phoneDisplay}.
+            The verified map pin for {BUSINESS.gbpTitle} is {BUSINESS.latitude},{' '}
+            {BUSINESS.longitude}. The office is open {BUSINESS.hoursLabel}. Call{' '}
+            {BUSINESS.phoneDisplay}.
           </p>
           <OfficeLocator />
-          <address className="mx-auto mt-6 max-w-3xl text-center text-sm not-italic text-[#475569]">
+          <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-[#475569]">
             {BUSINESS.gbpTitle}
-            <br />
-            {formattedAddress()}
             <br />
             <a href={telHref()} className="font-semibold text-[#0b1226] hover:text-[#8f6c2e]">
               {BUSINESS.phoneDisplay}
@@ -75,7 +72,7 @@ export default function FindOurOfficePage() {
             >
               Google Business Profile
             </a>
-          </address>
+          </p>
         </div>
       </section>
 
@@ -83,12 +80,12 @@ export default function FindOurOfficePage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
           <div>
             <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
-              How to Reach 10777 W Twain Ave #333
+              How to Reach the Office
             </h2>
             <ol className="mt-6 space-y-4 text-sm leading-relaxed text-[#334155]">
               <li>
                 <span className="font-semibold text-[#0b1226]">1. Open the map.</span>{' '}
-                The only pin is {formattedAddress()}.
+                The only pin is the Summerlin Real Estate office.
               </li>
               <li>
                 <span className="font-semibold text-[#0b1226]">2. Set a start point.</span>{' '}
@@ -109,8 +106,8 @@ export default function FindOurOfficePage() {
               </li>
             </ol>
             <p className="mt-6 text-sm text-[#475569]">
-              The office is on West Twain Avenue near Downtown Summerlin and the
-              215 Beltway. See the same three places from above on the{' '}
+              The office pin is near Downtown Summerlin and the 215 Beltway. See
+              the same three places from above on the{' '}
               <Link
                 href="/summerlin-in-3d"
                 className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
@@ -133,10 +130,6 @@ export default function FindOurOfficePage() {
             </h2>
             <dl className="mt-6 divide-y divide-[#c6a769]/30 rounded-2xl border border-[#c6a769]/35 bg-[#faf8f4] text-sm">
               <div className="grid gap-1 px-5 py-3 sm:grid-cols-[9rem_1fr]">
-                <dt className="font-semibold text-[#8f6c2e]">Address</dt>
-                <dd>{formattedAddress()}</dd>
-              </div>
-              <div className="grid gap-1 px-5 py-3 sm:grid-cols-[9rem_1fr]">
                 <dt className="font-semibold text-[#8f6c2e]">Coordinates</dt>
                 <dd>
                   {BUSINESS.latitude}, {BUSINESS.longitude}
@@ -157,8 +150,7 @@ export default function FindOurOfficePage() {
               <div className="grid gap-1 px-5 py-3 sm:grid-cols-[9rem_1fr]">
                 <dt className="font-semibold text-[#8f6c2e]">Agent</dt>
                 <dd>
-                  {BUSINESS.agentName}, {BUSINESS.agentCredentials}, NV{' '}
-                  {BUSINESS.license}
+                  {BUSINESS.agentName}, {BUSINESS.agentCredentials}
                 </dd>
               </div>
               <div className="grid gap-1 px-5 py-3 sm:grid-cols-[9rem_1fr]">
@@ -187,22 +179,14 @@ export default function FindOurOfficePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
           <SectionImage
             imageId="h3-office"
-            caption="Private meetings at 10777 W Twain Ave #333, Las Vegas, NV 89135."
+            caption="Private meetings at the Summerlin office."
           />
           <div>
             <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
               Visit, Call, or Open the Business Profile
             </h2>
             <ul className="mt-6 space-y-4 text-sm text-[#334155]">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8f6c2e]" aria-hidden />
-                <span>
-                  {formattedAddress()}
-                  <span className="mt-1 block text-[#475569]">
-                    {BUSINESS.hoursLabel}
-                  </span>
-                </span>
-              </li>
+              <li className="text-[#475569]">{BUSINESS.hoursLabel}</li>
               <li>
                 <a
                   href={telHref()}
@@ -228,7 +212,7 @@ export default function FindOurOfficePage() {
                   href="/about"
                   className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4 hover:text-[#8f6c2e]"
                 >
-                  About Dr. Jan Duffy at the West Twain office
+                  About Dr. Jan Duffy
                 </Link>
               </li>
             </ul>
@@ -239,7 +223,7 @@ export default function FindOurOfficePage() {
       <ImageCta
         imageId="h3-twain-office"
         title="Meet at the Office or on a Private Tour"
-        subtitle={`${BUSINESS.gbpTitle} · NV License ${BUSINESS.license} · ${BUSINESS.brokerage}`}
+        subtitle={`${BUSINESS.gbpTitle} · ${BUSINESS.brokerage}`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: directionsHref(),
