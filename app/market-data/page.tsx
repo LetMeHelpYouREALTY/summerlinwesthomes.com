@@ -1,316 +1,221 @@
 'use client';
 
-import React from 'react';
 import { MapPin } from 'lucide-react';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
 export default function MarketDataPage() {
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-market"
-        title="Las Vegas Homes & Summerlin West Market Data"
-        subtitle="Use the live home search for current inventory. Call for a price review based on recent sales. This page does not publish invented averages."
-      >
-        <div className="flex flex-wrap justify-center gap-4 text-sm">
-          <span className="rounded-full bg-white/20 px-4 py-2">Live MLS search</span>
-          <span className="rounded-full bg-white/20 px-4 py-2">Ask for a price review</span>
-        </div>
-      </PageHero>
-      <p className="mx-auto max-w-4xl px-4 py-4 text-center text-sm text-amber-900">
-        Use the live home search and a price review from Dr. Jan Duffy. This page does not
-        publish sample averages, invented prices, or fabricated closings.
-      </p>
+        eyebrow={`Live MLS Intelligence · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Real Estate Market Data & Pricing Advisory"
+        subtitle="Never rely on stale national portal averages. Track live Las Vegas REALTORS® MLS inventory and request village-specific closed comps from Dr. Jan Duffy."
+      />
 
-      {/* RealScout Home Value Widget Section */}
-      <section className="bg-[#f6f4ef] py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Las Vegas Homes: Your Summerlin West Market Value
+      <div className="border-b border-[#c6a769]/25 bg-[#0b1226] px-4 py-3 text-center text-xs text-[#e2e8f0]">
+        Data Integrity Standard: This page connects directly to live MLS feeds
+        and never publishes fabricated averages, stale ratios, or invented sales
+        records.
+      </div>
+
+      {/* Live Valuation & Competition Analysis */}
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
+            <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
+              Instant Address Equity Check
             </h2>
             <SectionImage
               imageId="h3-cma-review"
-              caption="Ask for a price review based on recent sales in your village. Do not use a website average to price an offer."
-              className="mb-8"
+              caption="Pair automated estimates with closed 90-day comps before pricing an offer or listing."
+              className="mb-6"
             />
-            <p className="text-lg text-gray-600 mb-8">
-              Get an instant home value estimate
-            </p>
-          </div>
-          
-          {/* RealScout Home Value Widget */}
-          <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-6">
             <div
               dangerouslySetInnerHTML={{
-                __html: '<realscout-home-value agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-home-value>'
+                __html: `<realscout-home-value agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-home-value>`,
               }}
             />
           </div>
-        </div>
-        
-        {/* RealScout Advanced Search Widget */}
-        <div className="mt-12 text-center">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6">
-            Real Estate Listings in Las Vegas — Advanced Search
-          </h3>
-          <SectionImage
-            imageId="hero-search"
-            caption="Pair live Summerlin West listings with a price review before you tour."
-            className="mx-auto mb-8 max-w-4xl"
-          />
-          <p className="text-lg text-gray-600 mb-8">
-            Pair homes for sale in Las Vegas with a price review based on recent sales in your village.
-          </p>
-          <div className="flex justify-center">
+
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
+            <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
+              Filter Live Active MLS Inventory
+            </h2>
+            <SectionImage
+              imageId="service-investment-advisory"
+              caption="Inspect real-time asking prices, days on market, and price reductions by village."
+              className="mb-6"
+            />
             <div
               dangerouslySetInnerHTML={{
-                __html: '<realscout-advanced-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-advanced-search>'
+                __html: `<realscout-advanced-search agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-advanced-search>`,
               }}
             />
           </div>
-        </div>
-        
-        {/* RealScout Simple Search Widget */}
-        <div className="mt-12 text-center">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6">
-            Homes for Sale in Summerlin — Quick Search
-          </h3>
-          <SectionImage
-            imageId="h3-sold-home"
-            caption="Jump into live MLS — not sample figures — then call (702) 842-0410."
-            className="mx-auto mb-8 max-w-4xl"
-          />
-          <p className="text-lg text-gray-600 mb-8">
-            Jump into Las Vegas homes for sale while market signals are fresh.
-          </p>
-          <div className="flex justify-center">
-            <div
-              dangerouslySetInnerHTML={{
-                __html: '<realscout-simple-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-simple-search>'
-              }}
-            />
-          </div>
-          
-                        {/* Functional Search Buttons */}
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                >
-                  Search by Price Range
-                </button>
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                >
-                  Search by Bedrooms
-                </button>
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-                >
-                  Search by Location
-                </button>
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors"
-                >
-                  Search by Property Type
-                </button>
-              </div>
         </div>
       </section>
 
-      {/* Market Overview */}
-      <section className="bg-white py-12">
-        <div className="container mx-auto px-4">
-          <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">
-            How to Read Summerlin West Market Data
-          </h2>
+      {/* Four Metrics That Matter */}
+      <section className="border-t border-[#c6a769]/25 bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mb-10 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              Subdivision-Level Analysis
+            </p>
+            <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
+              How We Analyze Summerlin West Market Conditions
+            </h2>
+          </div>
+
           <HeadingPhotoGrid
             columns={2}
             items={[
               {
-                imageId: 'h3-sold-home',
-                heading: 'Active inventory',
-                text: 'Count live listings by village. Website averages are not official sales statistics.',
+                imageId: 'market-luxury-sunset',
+                heading: 'Active vs. Pending Absorption by Village',
+                text: 'Luxury inventory in The Ridges moves differently than new builds in Stonebridge or single-story homes in Sun City. We measure absorption street by street.',
               },
               {
-                imageId: 'h3-cma-review',
-                heading: 'Price from comps',
-                text: 'Ask Dr. Jan Duffy for a price review. Call (702) 842-0410 before you price an offer or a listing.',
+                imageId: 'h3-sold-home',
+                heading: '90-Day Closed Comp Verification',
+                text: 'List-to-sale ratios, seller concessions, and price-per-square-foot comps are pulled live from Las Vegas REALTORS® MLS on request.',
+              },
+              {
+                imageId: 'service-new-construction',
+                heading: 'New-Build Incentive Tracking',
+                text: 'Track builder rate buydowns, closing credits, and quick-move-in spec releases across Summerlin West’s western expansion.',
               },
               {
                 imageId: 'h3-showing',
-                heading: 'Days on market',
-                text: 'Watch listing freshness on the live feed. Timing shifts by village and by week.',
-              },
-              {
-                imageId: 'h3-bedroom',
-                heading: 'Price per square foot',
-                text: 'Compare similar square footage and finishes on the listing sheet, not a blended village number.',
+                heading: 'Investment & Rental Yield Consulting',
+                text: 'Verified on our Google Business Profile: Dr. Jan Duffy advises investors on long-term equity corridors, HOA lease rules, and resale liquidity.',
               },
             ]}
           />
         </div>
       </section>
 
-      {/* Recent Sales */}
-      <section className="bg-gray-50 py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="mb-8 text-center text-3xl font-bold">
-            Recent Sales in Summerlin West
-          </h2>
-          <HeadingPhotoGrid
-            items={[
-              {
-                imageId: 'h3-sold-home',
-                heading: 'Closed inventory',
-                text: 'Recent closes live in MLS. This page does not invent addresses, prices, or sold dates.',
-              },
-              {
-                imageId: 'hero-market',
-                heading: 'Village-level comps',
-                text: 'The Ridges, The Paseos, and The Crossing each close on different terms. Confirm with a price review.',
-              },
-              {
-                imageId: 'h3-consultation',
-                heading: 'Ask for a price review',
-                text: 'Call (702) 842-0410 for current sold comps tied to the village you want to tour.',
-              },
-            ]}
-          />
-        </div>
-      </section>
-
-      {/* Geographic Focus */}
-      <section className="bg-gray-50 py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="mb-8 text-center text-3xl font-bold">
-            Summerlin West Geographic Focus
+      {/* Geographic Coverage */}
+      <section className="border-t border-[#c6a769]/25 bg-[#f2efe9] py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="mb-8 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
+            Verified Geographic Coverage &amp; Corridors
           </h2>
           <HeadingPhotoGrid
             items={[
               {
                 imageId: 'h3-beltway',
-                heading: 'East: 215 Beltway',
-                text: 'Summerlin West sits west of the Beltway toward Red Rock Canyon.',
+                heading: 'East Spine: 215 Beltway',
+                text: 'Connects Summerlin West directly to Harry Reid Airport, the Strip, and Henderson.',
               },
               {
                 imageId: 'h3-charleston',
-                heading: 'South: Charleston Boulevard',
-                text: 'Charleston (SR 159) is the west corridor toward Red Rock Canyon.',
+                heading: 'Central Axis: W Charleston & Twain',
+                text: `Anchors Downtown Summerlin and our office at ${BUSINESS.streetAddress}.`,
               },
               {
-                imageId: 'section-red-rock',
-                heading: 'West: Red Rock Canyon',
-                text: 'Primary coverage is ZIP 89135, with 89138 portions only.',
+                imageId: 'red-rock-panoramic-1',
+                heading: 'Western Rim: Red Rock Canyon',
+                text: 'Protected federal conservation boundary capping western supply and supporting long-term scarcity.',
               },
             ]}
           />
 
-          <div className="mx-auto max-w-4xl">
-            <div className="rounded-xl bg-white p-8 shadow-lg">
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                <div>
-                  <h3 className="mb-4 text-xl font-bold text-amber-600">
-                    Boundaries
-                  </h3>
-                  <ul className="space-y-2 text-gray-700">
-                    <li className="flex items-center space-x-2">
-                      <MapPin className="h-4 w-4 text-amber-500" />
-                      <span>
-                        <strong>North:</strong> Sahara Avenue
-                      </span>
-                    </li>
-                    <li className="flex items-center space-x-2">
-                      <MapPin className="h-4 w-4 text-amber-500" />
-                      <span>
-                        <strong>South:</strong> Charleston Boulevard
-                      </span>
-                    </li>
-                    <li className="flex items-center space-x-2">
-                      <MapPin className="h-4 w-4 text-amber-500" />
-                      <span>
-                        <strong>East:</strong> 215 Beltway
-                      </span>
-                    </li>
-                    <li className="flex items-center space-x-2">
-                      <MapPin className="h-4 w-4 text-amber-500" />
-                      <span>
-                        <strong>West:</strong> Red Rock Canyon
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="mb-4 text-xl font-bold text-amber-600">
-                    Coverage
-                  </h3>
-                  <ul className="space-y-2 text-gray-700">
-                    <li>
-                      <strong>Primary Zip:</strong> 89135
-                    </li>
-                    <li>
-                      <strong>Partial Zip:</strong> 89138 (Summerlin West
-                      portions only)
-                    </li>
-                    <li>
-                      <strong>Part of:</strong> 22,500-acre Summerlin
-                    </li>
-                    <li>
-                      <strong>Excluded:</strong> Spanish Trail, Queensridge,
-                      Tournament Hills
-                    </li>
-                  </ul>
-                </div>
+          <div className="mx-auto mt-10 max-w-4xl rounded-2xl border border-[#c6a769]/40 bg-white p-8 shadow-sm">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="mb-3 font-serif text-xl text-[#0b1226]">
+                  Primary Boundaries
+                </h3>
+                <ul className="space-y-2 text-sm text-[#334155]">
+                  <li className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
+                    <span>
+                      <strong>North:</strong> Summerlin Parkway / Far Hills
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
+                    <span>
+                      <strong>South:</strong> Charleston Blvd &amp; Flamingo
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
+                    <span>
+                      <strong>East:</strong> Bruce Woodbury 215 Beltway
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
+                    <span>
+                      <strong>West:</strong> Red Rock Canyon NCA
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="mb-3 font-serif text-xl text-[#0b1226]">
+                  Verified GBP ZIP Codes &amp; Communities
+                </h3>
+                <ul className="space-y-2 text-sm text-[#334155]">
+                  <li>
+                    <strong>Core ZIPs:</strong>{' '}
+                    {BUSINESS.serviceZipCodes.join(', ')}
+                  </li>
+                  <li>
+                    <strong>Luxury Enclaves:</strong> The Ridges, Red Rock
+                    Country Club, The Paseos, The Crossing, Stonebridge
+                  </li>
+                  <li>
+                    <strong>55+ Active Adult:</strong> Sun City Summerlin &amp;
+                    Del Webb
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <ImageCta
-        imageId="hero-market"
-        title="Need a price review for your Summerlin West village?"
-        subtitle="Call (702) 842-0410 for a current comparative market analysis tied to live MLS."
-        primary={{ href: '/properties/search', label: 'Search live listings' }}
-      />
-
-      {/* RealScout Listings Section */}
-      <section className="bg-gray-50 py-16">
-        <div className="container mx-auto px-4">
+      {/* Live Luxury Feed */}
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4">
           <div className="mb-8 text-center">
-            <h3 className="mb-4 text-3xl font-bold">
-              Current Summerlin West Market Listings
-            </h3>
-            <SectionImage
-              imageId="hero-listings"
-              caption="Live listings, not sample figures."
-              className="mx-auto mb-6 max-w-4xl"
-            />
-            <p className="mx-auto max-w-2xl text-gray-600">
-              Explore active properties that reflect current market conditions
-              and pricing trends
+            <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
+              Live Summerlin West Luxury Market Feed
+            </h2>
+            <p className="mt-2 text-sm text-[#475569]">
+              Active single-family and luxury inventory pulled directly from
+              RealScout MLS.
             </p>
           </div>
-          <div className="mx-auto max-w-6xl rounded-xl bg-white p-8 shadow-xl">
-            {React.createElement('realscout-office-listings', {
-              'agent-encoded-id': 'QWdlbnQtMjI1MDUw',
-              'sort-order': 'NEWEST',
-              'listing-status': 'For Sale',
-              'property-types': 'SFR,MF,TC',
-              'price-min': '620000',
-              'price-max': '780000',
-            })}
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-[#faf8f4] p-6 shadow-md">
+            <div
+              dangerouslySetInnerHTML={{
+                __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="500000" price-max="5000000"></realscout-office-listings>`,
+              }}
+            />
           </div>
         </div>
       </section>
+
+      <ImageCta
+        imageId="hero-market"
+        title="Request a Village-Specific MLS Comp Packet"
+        subtitle={`Call ${BUSINESS.phoneDisplay} for current closed sales and active pricing in your exact Summerlin neighborhood.`}
+        primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
+        secondary={{
+          href: gbpProfileHref(),
+          label: 'Google Business Profile',
+          external: true,
+        }}
+      />
     </div>
   );
 }

@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import PageSchema from '@/components/seo/page-schema';
 import { segmentMetadata } from '@/lib/segment-metadata';
 
-export const metadata: Metadata = segmentMetadata(
-  '/buying-guide',
-  'Houses for Sale in Summerlin Las Vegas | Buyer Guide',
-  'Buy a home in Vegas for sale within Summerlin West: pre-approval, Las Vegas listings search, inspections, appraisals, and closing.',
-);
+export const metadata: Metadata = segmentMetadata('/buying-guide');
 
 export default function BuyingGuideLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <PageSchema path="/buying-guide" />
+      {children}
+    </>
+  );
 }

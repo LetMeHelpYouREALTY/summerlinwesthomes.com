@@ -5,193 +5,124 @@ import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
 export default function HomeValuationPage() {
   return (
-    <div className="min-h-screen bg-[#f6f4ef]">
+    <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-valuation"
-        title="Las Vegas Homes — Summerlin West Value & Pricing"
-        subtitle="Professional valuation context before you list or buy. Live estimates plus a price review from Dr. Jan Duffy."
+        eyebrow={`Equity & CMA Advisory · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Home Valuation & Precision CMA"
+        subtitle="Pair an instant RealScout baseline estimate with a street-level Comparative Market Analysis from Dr. Jan Duffy—accounting for views, upgrades, and closed village comps."
       />
 
-      {/* RealScout Home Value Widget Section */}
-      <div className="bg-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto mb-12 max-w-4xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
-              Summerlin Homes for Sale — Instant Value Estimate
+      {/* Valuation Widget + Strategy Split */}
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              Instant RealScout Estimate
+            </p>
+            <h2 className="mt-1 mb-3 font-serif text-3xl text-[#0b1226]">
+              Check Your Current Home Value
             </h2>
+            <p className="mb-6 text-sm text-[#475569]">
+              Enter your Summerlin or Las Vegas address to see automated value
+              benchmarks, then request Dr. Jan’s custom CMA for true sale-ready
+              accuracy.
+            </p>
             <SectionImage
               imageId="h3-cma-review"
-              caption="Pair the live estimate with a price review from Dr. Jan Duffy before you list or buy."
-              className="mb-8"
+              caption="Automated estimates miss custom upgrades, lot premiums, and Red Rock view corridors."
+              className="mb-6"
             />
-            <p className="mb-8 text-lg text-gray-600">
-              Get an accurate, data-driven estimate of your home&apos;s current
-              market value
+            <div
+              dangerouslySetInnerHTML={{
+                __html: `<realscout-home-value agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-home-value>`,
+              }}
+            />
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-[#c6a769]/40 bg-white shadow-md">
+            <CalendlyInlineSection
+              intent="seller"
+              title="Request a Street-Level Luxury CMA"
+              description={`Include your property address when booking so ${BUSINESS.agentName} prepares 90-day closed village comps, price-per-square-foot benchmarks, and a seller net sheet before your call.`}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* What Drives Valuation in Summerlin West */}
+      <section className="border-t border-[#c6a769]/25 bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              Beyond Automated Algorithms
             </p>
+            <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
+              What Actually Moves Value in Summerlin West
+            </h2>
           </div>
 
-          {/* RealScout Home Value Widget */}
-          <div className="mx-auto max-w-2xl rounded-lg bg-white p-6 shadow-lg">
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  '<realscout-home-value agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-home-value>',
-              }}
-            />
-          </div>
-        </div>
-
-        {/* RealScout Advanced Search Widget */}
-        <div className="mt-12 text-center">
-          <h3 className="mb-6 text-2xl font-bold text-gray-900">
-            Real Estate Listings in Las Vegas — Advanced Search
-          </h3>
-          <SectionImage
-            imageId="hero-search"
-            caption="Search live listings while you review a Summerlin West value estimate."
-            className="mb-6"
+          <HeadingPhotoGrid
+            items={[
+              {
+                imageId: 'market-luxury-sunset',
+                heading: 'View Corridor & Lot Orientation',
+                text: 'Unobstructed Red Rock Canyon sightlines, golf frontage, and shaded afternoon backyards command distinct premiums that online algorithms miss.',
+              },
+              {
+                imageId: 'service-luxury-selling',
+                heading: 'Architectural Upgrades & Condition',
+                text: 'Pocketing glass sliders, renovated culinary kitchens, resort pools, and single-story layouts shift buyer demand dramatically by village.',
+              },
+              {
+                imageId: 'service-private-client-office',
+                heading: 'Probate, Divorce & Estate Valuations',
+                text: `Verified on our Google Business Profile: confidential, defensible market valuations prepared for attorneys, estates, and relocating owners.`,
+              },
+            ]}
           />
-          <p className="mb-8 text-lg text-gray-600">
-            Search for properties while you check your home&apos;s value
-          </p>
-          <div className="flex justify-center">
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  '<realscout-advanced-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-advanced-search>',
-              }}
-            />
-          </div>
         </div>
+      </section>
 
-        {/* RealScout Simple Search Widget */}
-        <div className="mt-12 text-center">
-          <h3 className="mb-6 text-2xl font-bold text-gray-900">
-            Homes for Sale in Summerlin — Quick Search
-          </h3>
+      {/* Compare Active Competition */}
+      <section className="border-t border-[#c6a769]/25 bg-[#f2efe9] py-16">
+        <div className="mx-auto max-w-4xl px-4 text-center">
+          <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
+            Compare Active Listings Competing With Your Home
+          </h2>
+          <p className="mt-2 mb-8 text-sm text-[#475569] md:text-base">
+            Buyers evaluate your home against every active listing in your
+            village. Search live MLS competition below.
+          </p>
           <SectionImage
-            imageId="h3-sold-home"
-            caption="Start with live MLS, then call (702) 842-0410 to schedule a walkthrough."
-            className="mb-6"
+            imageId="h3-pool-patio"
+            caption="Review active luxury competition before finalizing your pricing and prep timeline."
+            className="mb-8"
           />
-          <p className="mb-8 text-lg text-gray-600">
-            Start your search with our simple and intuitive search tool
-          </p>
-          <div className="flex justify-center">
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
             <div
               dangerouslySetInnerHTML={{
-                __html:
-                  '<realscout-simple-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-simple-search>',
+                __html: `<realscout-advanced-search agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-advanced-search>`,
               }}
             />
           </div>
-
-          {/* Functional Search Buttons */}
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-blue-600 px-6 py-3 text-white transition-colors hover:bg-blue-700"
-            >
-              Search by Price Range
-            </button>
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-green-600 px-6 py-3 text-white transition-colors hover:bg-green-700"
-            >
-              Search by Bedrooms
-            </button>
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-purple-600 px-6 py-3 text-white transition-colors hover:bg-purple-700"
-            >
-              Search by Location
-            </button>
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-orange-600 px-6 py-3 text-white transition-colors hover:bg-orange-700"
-            >
-              Search by Property Type
-            </button>
-          </div>
         </div>
-      </div>
-
-      {/* Valuation review: Calendly listing consultation (replaces the CMA request form) */}
-      <CalendlyInlineSection
-        intent="seller"
-        title="Need a Detailed Professional Valuation?"
-        description="Book a 30-minute listing consultation. Add your address when you book so Dr. Jan Duffy can pull Summerlin West comps before the call."
-      />
-
-      {/* Why Choose Us Section */}
-      <div className="bg-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-12 text-center">
-              <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
-                Why Choose Summerlin West Homes for Your Valuation?
-              </h2>
-              <p className="text-lg text-gray-600">
-                Expert local knowledge combined with cutting-edge technology for
-                accurate market insights
-              </p>
-            </div>
-
-            <HeadingPhotoGrid
-              items={[
-                {
-                  imageId: 'h3-office',
-                  heading: 'Market expertise',
-                  text: 'Village-level pricing notes for Summerlin West, tied to live MLS — not a website average.',
-                },
-                {
-                  imageId: 'hero-market',
-                  heading: 'Current listing context',
-                  text: 'Pair the live estimate with a price review from Dr. Jan Duffy before you price a sale or offer.',
-                },
-                {
-                  imageId: 'h3-entry',
-                  heading: 'On-site walkthrough',
-                  text: 'Call (702) 842-0410 to schedule a property walkthrough and valuation review.',
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </div>
+      </section>
 
       <ImageCta
         imageId="hero-valuation"
-        title="Ready to review your Summerlin West home value?"
-        subtitle="Book a listing consultation above or call (702) 842-0410."
-        primary={{ href: 'tel:+17028420410', label: 'Call (702) 842-0410' }}
+        title="Ready for an Exact Number on Your Summerlin Property?"
+        subtitle={`Call ${BUSINESS.phoneDisplay} daily 8:00 AM–8:00 PM or visit our verified Google Business Profile.`}
+        primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
+        secondary={{
+          href: gbpProfileHref(),
+          label: 'Google Business Profile',
+          external: true,
+        }}
       />
     </div>
   );

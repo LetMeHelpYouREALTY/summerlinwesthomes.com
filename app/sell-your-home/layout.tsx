@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import PageSchema from '@/components/seo/page-schema';
 import { segmentMetadata } from '@/lib/segment-metadata';
 
-export const metadata: Metadata = segmentMetadata(
-  '/sell-your-home',
-  'Homes for Sale in Las Vegas | List Your Summerlin West Home',
-  'Position your listing among Las Vegas real estate listings: Summerlin West pricing, presentation, timing, disclosures, and buyer expectations.',
-);
+export const metadata: Metadata = segmentMetadata('/sell-your-home');
 
 export default function SellYourHomeLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <PageSchema path="/sell-your-home" />
+      {children}
+    </>
+  );
 }

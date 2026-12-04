@@ -1,215 +1,150 @@
 'use client';
 
-import React from 'react';
-import { Home, Filter } from 'lucide-react';
+import { ExternalLink, Filter, Home, Search } from 'lucide-react';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
 export default function ListingsPage() {
-  const agentId = 'QWdlbnQtMjI1MDUw';
-
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-listings"
-        title="Summerlin Homes for Sale | Real Estate Listings in Las Vegas"
-        subtitle="Browse homes for sale in Summerlin and wider Las Vegas MLS inventory. Compare live listings before you tour."
-      />
-      <div className="container mx-auto px-4 py-8">
+        eyebrow={`Las Vegas REALTORS® MLS · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Luxury Homes & Live MLS Listings"
+        subtitle="Browse real-time residences across The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City, and Del Webb across ZIPs 89134–89144."
+      >
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <a
+            href={BUSINESS.realScoutMapSearchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#d8c58e] px-6 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#ebdcb2]"
+          >
+            <Search className="h-4 w-4" aria-hidden />
+            Open Full Interactive Map
+          </a>
+          <a
+            href={BUSINESS.realScoutOnboardingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b1226]"
+          >
+            <ExternalLink className="h-4 w-4" aria-hidden />
+            Set Up Instant Listing Alerts
+          </a>
+        </div>
+      </PageHero>
 
-        {/* RealScout Home Value Widget Section */}
-        <div className="mb-12">
-          <div className="max-w-4xl mx-auto text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Las Vegas Homes: Summerlin West Value Check
+      <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
+        {/* Live Luxury Office Inventory */}
+        <section className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
+          <div className="mb-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              Live MLS Feed · Updated Continuously
+            </p>
+            <h2 className="mt-1 flex items-center gap-2 font-serif text-3xl text-[#0b1226]">
+              <Home className="h-6 w-6 text-[#8f6c2e]" aria-hidden />
+              Active Summerlin West &amp; Luxury Residences
             </h2>
-            <SectionImage
-              imageId="section-luxury-interior"
-              caption="Pair live listings with a village-level value check before you write an offer."
-              className="mb-8"
-            />
-            <p className="text-lg text-gray-600 mb-8">
-              Get instant property value estimates while browsing our listings
+            <p className="mt-1 text-sm text-[#475569]">
+              Filter active single-family estates, townhomes, and luxury homes
+              from $500,000 to $5,000,000+.
             </p>
           </div>
-          
-          {/* RealScout Home Value Widget */}
-          <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-6">
-            <div
-              dangerouslySetInnerHTML={{
-                __html: '<realscout-home-value agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-home-value>'
-              }}
-            />
-          </div>
-        </div>
-        
-        {/* RealScout Advanced Search Widget */}
-        <div className="mb-12">
-          <div className="max-w-4xl mx-auto text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Real Estate Listings in Las Vegas — Advanced Filters
+          <SectionImage
+            imageId="service-luxury-buying"
+            caption="Shortlist residences online, then schedule private showings directly with Dr. Jan Duffy."
+            className="mb-8"
+          />
+          <div
+            dangerouslySetInnerHTML={{
+              __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="500000" price-max="5000000" show-filters="true" show-sort="true" show-pagination="true"></realscout-office-listings>`,
+            }}
+          />
+        </section>
+
+        {/* Search & Valuation Dual Panel */}
+        <section className="grid gap-8 lg:grid-cols-2">
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
+            <h2 className="mb-3 flex items-center gap-2 font-serif text-2xl text-[#0b1226]">
+              <Filter className="h-5 w-5 text-[#8f6c2e]" aria-hidden />
+              Custom MLS Property Filters
             </h2>
             <SectionImage
               imageId="hero-search"
-              caption="Filter Summerlin West inventory by price, beds, and village before you tour."
-              className="mb-8"
+              caption="Narrow active homes by village, square footage, garage bays, and price."
+              className="mb-6"
             />
-            <p className="text-lg text-gray-600 mb-8">
-              Use our powerful search tools to find specific properties
-            </p>
-          </div>
-          
-          {/* RealScout Advanced Search Widget */}
-          <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-6">
             <div
               dangerouslySetInnerHTML={{
-                __html: '<realscout-advanced-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-advanced-search>'
+                __html: `<realscout-advanced-search agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-advanced-search>`,
               }}
             />
           </div>
-        </div>
-        
-        {/* RealScout Simple Search Widget */}
-        <div className="mb-12">
-          <div className="max-w-4xl mx-auto text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Homes for Sale in Summerlin — Quick Search
+
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
+            <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
+              Check Your Current Home’s Equity Before You Buy
             </h2>
-            <SectionImage
-              imageId="h3-sold-home"
-              caption="Start with live MLS, then call (702) 842-0410 to schedule showings."
-              className="mb-8"
-            />
-            <p className="text-lg text-gray-600 mb-8">
-              Start your search with our simple and intuitive search tool
-            </p>
-          </div>
-          
-          {/* RealScout Simple Search Widget */}
-          <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-6">
-            <div
-              dangerouslySetInnerHTML={{
-                __html: '<realscout-simple-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-simple-search>'
-              }}
-            />
-          </div>
-          
-                        {/* Functional Search Buttons */}
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                >
-                  Search by Price Range
-                </button>
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                >
-                  Search by Bedrooms
-                </button>
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-                >
-                  Search by Location
-                </button>
-                <button 
-                  onClick={() => window.open('https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy', '_blank', 'noopener,noreferrer')}
-                  className="px-6 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors"
-                >
-                  Search by Property Type
-                </button>
-              </div>
-        </div>
-
-        {/* RealScout Widget */}
-        <div className="rounded-lg bg-white p-6 shadow-lg">
-          <div className="mb-6">
-            <h2 className="mb-2 text-2xl font-semibold text-gray-900">
-              <Home className="mr-2 inline-block h-6 w-6 text-amber-600" />
-              Las Vegas Homes for Sale — Live Inventory
-            </h2>
-            <p className="text-gray-600">
-              Live listings showing real-time property
-              data
-            </p>
-          </div>
-
-          {/* RealScout Office Listings Widget */}
-          {React.createElement('realscout-office-listings', {
-            'agent-encoded-id': agentId,
-            'sort-order': 'NEWEST',
-            'listing-status': 'For Sale',
-            'property-types': 'SFR,MF,TC',
-            'price-min': '560000',
-            'price-max': '720000',
-            'show-filters': 'true',
-            'show-sort': 'true',
-            'show-pagination': 'true'
-          })}
-        </div>
-
-        {/* Additional Widget */}
-        <div className="mt-8">
-          <div className="rounded-lg bg-white p-6 shadow-lg">
-            <h3 className="mb-4 text-xl font-semibold text-gray-900">
-              <Filter className="mr-2 inline-block h-5 w-5 text-amber-600" />
-              Compare Homes for Sale in Las Vegas
-            </h3>
             <SectionImage
               imageId="h3-bedroom"
-              caption="Compare live MLS homes side by side before you tour."
-              className="mb-4"
+              caption="Coordinate selling your current residence with purchasing in Summerlin West."
+              className="mb-6"
             />
-            {React.createElement('realscout-property-search', {
-              'agent-encoded-id': agentId,
-              'show-filters': 'true',
-              'show-sort': 'true',
-              theme: 'light',
-              placeholder: 'Search Summerlin West properties...'
-            })}
+            <div
+              dangerouslySetInnerHTML={{
+                __html: `<realscout-home-value agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-home-value>`,
+              }}
+            />
           </div>
-        </div>
+        </section>
 
-        <section className="mt-8 rounded-lg bg-white p-6 shadow-lg">
-          <h2 className="mb-3 text-2xl font-semibold text-gray-900">
-            How to Read Summerlin Real Estate Listings Like a Pro
+        {/* Buyer Insights */}
+        <section className="rounded-2xl border border-[#c6a769]/35 bg-white p-6 shadow-sm md:p-8">
+          <h2 className="mb-3 font-serif text-3xl text-[#0b1226]">
+            How to Evaluate Summerlin Luxury Listings With Discipline
           </h2>
-          <p className="mb-4 text-gray-700">
-            Active inventory can shift quickly across Summerlin West villages. Use
-            this page to compare price bands, days on market, and home features
-            before scheduling tours. Focusing on live data helps buyers avoid stale
-            assumptions and spot stronger opportunities earlier.
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-[#475569] md:text-base">
+            Asking prices only tell part of the story in Summerlin West. Before
+            touring or writing an offer, {BUSINESS.agentName} compares every
+            listing against closed 90-day village comps, lot orientation, and
+            full HOA / SID-LID schedules.
           </p>
           <HeadingPhotoGrid
             items={[
               {
-                imageId: 'hero-market',
-                heading: 'Las Vegas home price positioning',
-                text: 'Compare active asking prices with recent closes to understand where negotiation room may exist.',
+                imageId: 'market-luxury-sunset',
+                heading: 'Closed-Sale Price Positioning',
+                text: 'Benchmark asking prices against actual closed square-footage comps in the same subdivision to identify genuine value.',
               },
               {
-                imageId: 'hero-villages',
-                heading: 'Village fit for homes in Summerlin',
-                text: 'Filter by location and home type to narrow inventory to villages that match your commute.',
+                imageId: 'village-the-ridges',
+                heading: 'Lot Orientation & View Protection',
+                text: 'Inspect western sun exposure, backing privacy, and unobstructed Red Rock Canyon sightlines on site.',
               },
               {
                 imageId: 'h3-entry',
-                heading: 'Offer timing on Las Vegas listings',
-                text: 'Watch listing freshness and activity before you tour or write an offer.',
+                heading: 'HOA, Guard Gate & SID/LID Clarity',
+                text: 'Confirm master association dues, sub-HOA reserves, and remaining SID/LID balances prior to offer submission.',
               },
             ]}
           />
         </section>
       </div>
+
       <ImageCta
-        imageId="hero-listings"
-        title="Tour a Summerlin West listing this week"
-        subtitle="Call (702) 842-0410 after you shortlist live MLS homes. Directions and Google reviews are in the footer."
-        primary={{ href: '/properties/search', label: 'Open live search' }}
+        imageId="h3-sold-home"
+        title="Ready to Tour Shortlisted Summerlin West Homes?"
+        subtitle={`Call ${BUSINESS.phoneDisplay} daily 8:00 AM–8:00 PM or connect via our verified Google Business Profile.`}
+        primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
+        secondary={{
+          href: gbpProfileHref(),
+          label: 'Google Business Profile',
+          external: true,
+        }}
       />
     </div>
   );

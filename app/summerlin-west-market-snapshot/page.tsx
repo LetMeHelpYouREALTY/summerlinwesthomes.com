@@ -3,57 +3,22 @@ import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
-
-const faqItems = [
-  {
-    question: 'How often does Summerlin West market data change?',
-    answer:
-      'New listings, pending activity, and price adjustments can shift daily. Reviewing weekly trends gives buyers and sellers a practical read on current conditions.',
-  },
-  {
-    question: 'Where can I find homes for sale in Summerlin West Las Vegas?',
-    answer:
-      'Start with live Summerlin West listings filtered by village and budget, then compare days on market and recent closes before choosing tour targets.',
-  },
-  {
-    question: 'Are new homes in Summerlin West different from resale inventory?',
-    answer:
-      'Yes. New construction may offer builder incentives and modern plans, while resale homes can offer mature landscaping, built-out streets, and broader price variation.',
-  },
-];
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
 export default function SummerlinWestMarketSnapshotPage() {
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-[#faf8f4]">
       <PageHero
-        imageId="hero-market"
-        title="Las Vegas Homes for Sale — Summerlin West Market Snapshot"
-        subtitle="A practical local snapshot tied to live listing behavior. Call for a current price review — do not treat sample figures as MLS statistics."
+        imageId="market-luxury-sunset"
+        eyebrow={`Subdivision Intelligence · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Luxury Market Snapshot"
+        subtitle="A village-level guide to reading live Las Vegas REALTORS® MLS inventory, absorption velocity, and new-build vs. resale pricing across ZIPs 89135 and 89138."
       />
-      <section className="container mx-auto px-4 py-12">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
-          }}
-        />
+
+      <section className="mx-auto max-w-6xl space-y-12 px-4 py-14">
         <SectionImage
-          imageId="section-luxury-interior"
-          caption="Use live listings and a price review from Dr. Jan Duffy before you price an offer."
-          className="mb-10"
+          imageId="service-investment-advisory"
+          caption="Anchor every Summerlin West offer or listing price in live closed MLS comps—never portal averages."
         />
 
         <HeadingPhotoGrid
@@ -61,107 +26,103 @@ export default function SummerlinWestMarketSnapshotPage() {
           items={[
             {
               imageId: 'hero-listings',
-              heading: 'Inventory direction for Las Vegas homes',
-              text: 'Track whether fresh listings are rising or tightening by village before you tour. Use live MLS, not sample figures.',
+              heading: 'Village-by-Village Inventory Velocity',
+              text: 'Guard-gated enclaves like The Ridges and Red Rock CC operate on distinct supply curves compared with newer phases in Stonebridge and Grand Park.',
             },
             {
               imageId: 'h3-buyer-keys',
-              heading: 'Buyer competition on Summerlin listings',
-              text: 'Watch showing activity and offer speed. Call (702) 842-0410 for a current read on the village you want.',
+              heading: 'Showing Activity & Negotiation Leverage',
+              text: 'Freshly staged homes priced accurately against 90-day closed comps attract strong offers, while overpriced listings accumulate days on market.',
             },
             {
               imageId: 'h3-kitchen',
-              heading: 'Pricing pressure on homes for sale in Summerlin',
-              text: 'Compare list-price movement and recent closes. Ask for a price review before you price an offer.',
+              heading: 'Upgrade & Lot-Orientation Premiums',
+              text: 'Turnkey kitchens, pocketing glass walls, pools, and unobstructed Red Rock views create wide per-square-foot spreads within the same street.',
             },
             {
               imageId: 'h3-village-street',
-              heading: 'Timing strategy for Las Vegas listings',
-              text: 'Use local launch patterns to pick better weeks to list or make offers. Confirm with current inventory.',
+              heading: 'Seasonal Timing & Launch Strategy',
+              text: 'Relocation demand and winter/spring buyer traffic in Las Vegas shift absorption cadence—align launch timing with current village inventory.',
             },
           ]}
         />
 
-        <div className="mt-10 rounded-xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-3 text-2xl font-semibold text-gray-900">
-            Summerlin West Las Vegas Houses for Sale: Reading the Signals
+        <div className="rounded-2xl border border-[#c6a769]/35 bg-white p-6 shadow-sm md:p-8">
+          <h2 className="mb-3 font-serif text-3xl text-[#0b1226]">
+            Reading Live Summerlin West Pricing Signals
           </h2>
           <SectionImage
-            imageId="hero-market"
-            caption="Use live listings and a price review — not website sample stats — to read Summerlin West pricing."
-            className="mb-4"
+            imageId="h3-cma-review"
+            caption="Dr. Jan Duffy prepares street-level MLS comp packets prior to every tour or listing."
+            className="mb-5"
           />
-          <p className="text-gray-700">
-            Track active inventory, median list-to-close spread, and contract speed
-            by village. These three indicators usually reveal whether buyers should
-            move quickly or negotiate harder in the current Summerlin West cycle.
+          <p className="text-sm leading-relaxed text-[#334155] md:text-base">
+            Track three live indicators before writing an offer or setting a
+            list price: active competing supply in your exact village, 90-day
+            closed list-to-sale ratios, and seller concession trends. Together
+            they show where buyers hold leverage and where speed wins.
           </p>
         </div>
 
-        <div className="mt-8 rounded-xl border border-gray-200 bg-gray-50 p-6">
-          <h2 className="mb-3 text-2xl font-semibold text-gray-900">
-            New Homes in Summerlin West Las Vegas vs Existing Homes
+        <div className="rounded-2xl border border-[#c6a769]/35 bg-[#f2efe9] p-6 shadow-sm md:p-8">
+          <h2 className="mb-3 font-serif text-3xl text-[#0b1226]">
+            New Construction vs. Resale Luxury Homes in Summerlin West
           </h2>
           <SectionImage
-            imageId="section-new-construction"
-            caption="Compare newer villages with built-out resale streets before you tour."
-            className="mb-4"
+            imageId="service-new-construction"
+            caption="Compare base prices, lot premiums, design-center upgrades, and SID/LID balances side by side."
+            className="mb-5"
           />
-          <p className="text-gray-700">
-            Compare base pricing, lot premiums, HOA structure, and total monthly
-            carrying cost. This gives a clearer apples-to-apples view between new
-            homes in Summerlin West Las Vegas and resale options.
+          <p className="text-sm leading-relaxed text-[#334155] md:text-base">
+            New homes in Stonebridge, Grand Park, and Red Point offer modern
+            elevations, warranties, and builder financing incentives—while
+            resale homes in The Ridges, Red Rock CC, and The Paseos often
+            deliver completed backyard pools, mature landscaping, and immediate
+            occupancy. Always compare total carrying cost including master HOA,
+            sub-HOA, and any SID/LID assessment.
           </p>
         </div>
 
-        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-            Summerlin West Market FAQ
+        <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-sm md:p-8">
+          <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
+            Validate With Live MLS &amp; Verified GBP Advisory
           </h2>
-          <div className="space-y-4">
-            {faqItems.map((faq) => (
-              <article key={faq.question}>
-                <h3 className="text-lg font-semibold text-gray-900">{faq.question}</h3>
-                <p className="mt-1 text-gray-700">{faq.answer}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-10 rounded-xl bg-gray-50 p-6">
-          <h2 className="mb-3 text-2xl font-semibold text-gray-900">
-            Validate With Live Listings
-          </h2>
-          <SectionImage
-            imageId="hero-listings"
-            caption="Pair this snapshot with live listings before you tour."
-            className="mb-4"
-          />
-          <p className="mb-5 text-gray-600">
-            Pair this snapshot with live listings to confirm pricing
-            and inventory conditions before choosing next steps.
+          <p className="mb-6 text-sm text-[#475569] md:text-base">
+            Pair this snapshot with real-time listings or call{' '}
+            {BUSINESS.agentName} ({BUSINESS.license}) at{' '}
+            {BUSINESS.phoneDisplay} for current village comps.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/market-data"
-              className="rounded-lg bg-amber-600 px-5 py-3 font-semibold text-white hover:bg-amber-700"
+              className="rounded-lg bg-[#0b1226] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#131e3a]"
             >
-              Open Market Data
+              Open Live Market Data
             </Link>
             <Link
               href="/properties/search"
-              className="rounded-lg border border-amber-600 px-5 py-3 font-semibold text-amber-700 hover:bg-amber-50"
+              className="rounded-lg border border-[#c6a769]/60 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#faf8f4]"
             >
-              Search Listings
+              Search Live Listings
             </Link>
+            <a
+              href={gbpProfileHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-[#0b1226]/30 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#0b1226] hover:text-white"
+            >
+              Google Business Profile
+            </a>
           </div>
         </div>
       </section>
+
       <ImageCta
         imageId="hero-market"
-        title="Get a current Summerlin West price review"
-        subtitle="This snapshot is a planning guide. Call (702) 842-0410 for live pricing tied to MLS."
-        primary={{ href: '/properties/search', label: 'Search listings' }}
+        title="Request a Current Summerlin West Comp Packet"
+        subtitle={`Call ${BUSINESS.phoneDisplay} for live closed comps in your target village.`}
+        primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
+        secondary={{ href: '/home-valuation', label: 'Estimate Home Value' }}
       />
     </main>
   );

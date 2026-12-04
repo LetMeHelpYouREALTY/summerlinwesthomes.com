@@ -1,280 +1,233 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
-  Car,
   Bus,
+  Car,
+  Globe,
+  Info,
+  MapPin,
+  Navigation,
+  Phone,
   Plane,
   Train,
-  MapPin,
-  Clock,
-  Phone,
-  Globe,
-  Navigation,
-  Car as Parking,
-  Fuel as GasPump,
-  Wifi,
-  CreditCard,
-  Info,
 } from 'lucide-react';
 import PageHero from '@/components/media/page-hero';
-import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
 import HeadingCardPhoto from '@/components/media/heading-card-photo';
-import { BUSINESS, directionsHref, telHref } from '@/lib/business';
+import {
+  BUSINESS,
+  directionsHref,
+  gbpProfileHref,
+  telHref,
+} from '@/lib/business';
 import type { SiteImageId } from '@/lib/images';
+
+type TransitOption = {
+  name: string;
+  category: string;
+  type: string;
+  imageId: SiteImageId;
+  description: string;
+  travelTime?: Record<string, string>;
+  features?: string[];
+  tips?: string;
+  phone?: string;
+  website?: string;
+};
+
+const OPTIONS: TransitOption[] = [
+  {
+    name: '215 Beltway (Bruce Woodbury Beltway)',
+    category: 'highway',
+    type: 'Primary Orbital Freeway',
+    imageId: 'h3-beltway',
+    description:
+      'High-capacity beltway forming the eastern spine of Summerlin West with fast links south to the Strip, Harry Reid International Airport, and Henderson.',
+    travelTime: {
+      'Downtown Summerlin': '3–6 minutes',
+      'Las Vegas Strip': '15–22 minutes',
+      'Harry Reid International Airport (LAS)': '20–28 minutes',
+      'Red Rock Canyon Scenic Loop': '8–12 minutes',
+    },
+    features: [
+      'Direct access via Charleston, Sahara, Far Hills & Town Center',
+      'Non-stop orbital route avoiding Strip surface congestion',
+      'Rapid connection to I-15 South and Henderson executive corridors',
+    ],
+    tips: 'Allow an extra 10 minutes during weekday 7:30–9:00 AM and 4:30–6:00 PM peak windows.',
+  },
+  {
+    name: 'West Charleston Boulevard (SR 159)',
+    category: 'arterial',
+    type: 'Scenic & Commercial Arterial',
+    imageId: 'h3-charleston',
+    description:
+      'Direct east-west boulevard connecting Downtown Summerlin, Red Rock Casino Resort, and the Red Rock Canyon National Conservation Area.',
+    travelTime: {
+      'Red Rock Canyon Entrance': '6–10 minutes',
+      'Downtown Summerlin': '3–5 minutes',
+      'Summerlin Hospital': '6–9 minutes',
+      'Downtown Las Vegas Arts District': '20–26 minutes',
+    },
+    features: [
+      'Direct corridor into Red Rock Canyon Scenic Drive',
+      'Dedicated bike lanes & landscaped medians',
+      'Immediate access to Downtown Summerlin & 10777 W Twain Ave',
+    ],
+    tips: 'Westbound morning light into Red Rock Canyon makes early-morning drives especially smooth.',
+  },
+  {
+    name: 'Summerlin Parkway & Hualapai Way',
+    category: 'arterial',
+    type: 'West-Valley Commuter Corridors',
+    imageId: 'village-the-crossing',
+    description:
+      'Key connectors linking northern and central Summerlin villages—including The Crossing, The Paseos, and Sun City—to US-95/I-11.',
+    travelTime: {
+      'The Crossing to US-95': '7–10 minutes',
+      'The Paseos to Downtown Summerlin': '4–6 minutes',
+      'Downtown Las Vegas via US-95': '16–22 minutes',
+    },
+    features: [
+      'Fast diagonal link to Downtown Las Vegas & Medical District',
+      'Direct village access across north-south Summerlin corridors',
+      'Integrated multi-use trail overpasses',
+    ],
+    tips: 'Test both the 215 Beltway and Summerlin Parkway during your target commute window before selecting a village.',
+  },
+  {
+    name: 'Harry Reid International Airport (LAS)',
+    category: 'airport',
+    type: 'Commercial & Private Aviation',
+    imageId: 'h3-airport',
+    description:
+      'Las Vegas’s primary international airport offering nonstop flights to 150+ domestic and international destinations plus private FBO terminals.',
+    travelTime: {
+      'From Summerlin West via 215 Beltway': '20–28 minutes (off-peak)',
+      'Private FBO Terminals (Atlantic / Signature)': '20–25 minutes',
+    },
+    features: [
+      'Direct beltway route from Charleston / Sahara / Flamingo ramps',
+      'Terminals 1 & 3 plus private aviation FBO ramps',
+      'Executive car service and rideshare staging',
+    ],
+    phone: '(702) 261-5211',
+    website: 'https://www.harryreidairport.com',
+  },
+  {
+    name: 'Downtown Summerlin & RTC Transit Access',
+    category: 'public',
+    type: 'Regional Public Transit',
+    imageId: 'h3-transit',
+    description:
+      'Regional Transportation Commission bus connections and park-and-ride facilities serving Downtown Summerlin and east-west corridors.',
+    features: [
+      'RTC Route 206 & west-side express connections',
+      'Air-conditioned coaches with bike racks & mobile ticketing',
+      'Adjacent to 1980 Festival Plaza Dr & West Twain Ave',
+    ],
+    phone: '(702) 228-7433',
+    website: 'https://www.rtcsnv.com',
+  },
+  {
+    name: 'Summerlin 200+ Mile Trail Network & Red Rock Loop',
+    category: 'scenic',
+    type: 'Cycling, Walking & Scenic Drive',
+    imageId: 'red-rock-panoramic-2',
+    description:
+      'Interconnected paved multi-use trails linking Summerlin West villages to parks, Downtown Summerlin, and Red Rock Canyon cycling corridors.',
+    features: [
+      '200+ miles of landscaped paved village trails',
+      'Direct cycling access toward the 13-mile Red Rock Scenic Loop',
+      'Grade-separated underpasses along major boulevards',
+    ],
+    tips: 'Check Red Rock Canyon timed-entry reservation windows seasonally at recreation.gov.',
+  },
+];
+
+const CATEGORIES = [
+  { id: 'all', name: 'All Corridors', icon: Navigation },
+  { id: 'highway', name: '215 Beltway', icon: Car },
+  { id: 'arterial', name: 'Boulevards', icon: MapPin },
+  { id: 'airport', name: 'Harry Reid Airport', icon: Plane },
+  { id: 'public', name: 'RTC Transit', icon: Bus },
+  { id: 'scenic', name: 'Trails & Scenic', icon: Train },
+] as const;
 
 export default function TransportationPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  const transportationOptions = [
-    {
-      name: '215 Beltway (Bruce Woodbury Beltway)',
-      category: 'highway',
-      type: 'Major Highway',
-      imageId: 'h3-beltway' as SiteImageId,
-      description:
-        'Primary east-west corridor connecting Summerlin West to the entire Las Vegas Valley',
-      access: 'Multiple on/off ramps throughout Summerlin West',
-      travelTime: {
-        'Downtown Las Vegas': '15-20 minutes',
-        'Las Vegas Strip': '25-30 minutes',
-        'McCarran Airport': '35-40 minutes',
-        'Red Rock Canyon': '5-10 minutes',
-      },
-      features: [
-        '6-8 lanes',
-        'HOV lanes available',
-        'Electronic toll collection',
-        'Emergency services',
-        'Rest areas',
-      ],
-      tips: 'Best travel times: 6-8 AM and 4-6 PM. Avoid 12-2 PM for fastest travel.',
-    },
-    {
-      name: 'Charleston Boulevard (SR 159)',
-      category: 'arterial',
-      type: 'Major Arterial',
-      imageId: 'h3-charleston' as SiteImageId,
-      description:
-        'Historic route connecting Summerlin West to downtown and Red Rock Canyon',
-      access: 'Primary east-west route through Summerlin West',
-      travelTime: {
-        'Downtown Las Vegas': '20-25 minutes',
-        'Red Rock Canyon': '10-15 minutes',
-        'Summerlin Hospital': '5-8 minutes',
-        'Downtown Summerlin': '3-5 minutes',
-      },
-      features: [
-        '4-6 lanes',
-        'Bike lanes',
-        'Bus routes',
-        'Traffic signals',
-        'Pedestrian crossings',
-      ],
-      tips: 'Heavy traffic during peak hours. Consider alternate routes during events.',
-    },
-    {
-      name: 'Hualapai Way',
-      category: 'arterial',
-      type: 'Major Arterial',
-      imageId: 'h3-village-street' as SiteImageId,
-      description: 'North-south corridor connecting Summerlin West communities',
-      access: 'Connects all major Summerlin West villages',
-      travelTime: {
-        'The Ridges': '3-5 minutes',
-        'The Summit': '5-8 minutes',
-        'Red Rock Country Club': '8-10 minutes',
-        'Downtown Summerlin': '2-3 minutes',
-      },
-      features: [
-        '4-6 lanes',
-        'Bike lanes',
-        'Bus routes',
-        'Traffic signals',
-        'School zones',
-      ],
-      tips: 'Watch for school zone speed limits during school hours.',
-    },
-    {
-      name: 'RTC Transit - Route 206',
-      category: 'public',
-      type: 'Public Bus',
-      imageId: 'h3-transit' as SiteImageId,
-      description:
-        'Regional Transportation Commission bus service through Summerlin West',
-      route: 'Downtown Summerlin ↔ Downtown Las Vegas',
-      schedule: 'Every 15-20 minutes, 6:00 AM - 10:00 PM',
-      fare: '$2.00 single ride, $5.00 day pass',
-      stops: [
-        'Downtown Summerlin Transit Center',
-        'Summerlin Hospital',
-        'Charleston & Hualapai',
-        'Downtown Las Vegas',
-      ],
-      features: [
-        'Air-conditioned buses',
-        'Bike racks',
-        'Wheelchair accessible',
-        'Real-time tracking',
-        'Mobile ticketing',
-      ],
-      phone: '(702) 228-7433',
-      website: 'https://www.rtcsnv.com',
-    },
-    {
-      name: 'McCarran International Airport (LAS)',
-      category: 'airport',
-      type: 'International Airport',
-      imageId: 'h3-airport' as SiteImageId,
-      description:
-        'Primary airport serving Las Vegas and the surrounding region',
-      distance: '25 miles from Summerlin West',
-      travelTime: '35-45 minutes via 215 Beltway',
-      airlines: 'Major carriers including Southwest, American, Delta, United',
-      destinations: 'Direct flights to 100+ domestic and international cities',
-      services: [
-        'Car rentals',
-        'Ground transportation',
-        'Parking (short and long-term)',
-        'Dining and shopping',
-        'Business services',
-      ],
-      phone: '(702) 261-5211',
-      website: 'https://www.mccarran.com',
-    },
-    {
-      name: 'Downtown Summerlin Transit Center',
-      category: 'hub',
-      type: 'Transit Hub',
-      imageId: 'section-downtown-summerlin' as SiteImageId,
-      description: 'Central transportation hub for Summerlin West area',
-      location: '1980 Festival Plaza Dr, Las Vegas, NV 89135',
-      services: [
-        'RTC bus connections',
-        'Park and ride facility',
-        'Bike parking',
-        'Real-time arrival displays',
-        'Customer service',
-      ],
-      hours: '6:00 AM - 10:00 PM daily',
-      parking: 'Free parking available',
-      phone: '(702) 228-7433',
-    },
-    {
-      name: 'Red Rock Canyon Scenic Drive',
-      category: 'scenic',
-      type: 'Scenic Route',
-      imageId: 'h3-trail' as SiteImageId,
-      description:
-        '13-mile scenic drive through Red Rock Canyon National Conservation Area',
-      access: 'Via Charleston Boulevard (SR 159)',
-      distance: '2.3 miles from Summerlin West',
-      travelTime: '5-10 minutes from Summerlin West',
-      features: [
-        'Scenic overlooks',
-        'Hiking trail access',
-        'Rock climbing areas',
-        'Wildlife viewing',
-        'Visitor center',
-      ],
-      hours: '6:00 AM - 8:00 PM (varies by season)',
-      fee: '$15 per vehicle (7-day pass)',
-      tips: 'Best times: Early morning or late afternoon. Avoid midday heat.',
-    },
-  ];
-
-  const categories = [
-    { id: 'all', name: 'All Options', icon: Navigation },
-    { id: 'highway', name: 'Highways', icon: Car },
-    { id: 'arterial', name: 'Major Roads', icon: MapPin },
-    { id: 'public', name: 'Public Transit', icon: Bus },
-    { id: 'airport', name: 'Airport', icon: Plane },
-    { id: 'hub', name: 'Transit Hubs', icon: Train },
-    { id: 'scenic', name: 'Scenic Routes', icon: Navigation },
-  ];
-
-  const filteredOptions = transportationOptions.filter((option) => {
-    if (selectedCategory === 'all') return true;
-    return option.category === selectedCategory;
-  });
+  const filteredOptions = OPTIONS.filter((option) =>
+    selectedCategory === 'all' ? true : option.category === selectedCategory,
+  );
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-transportation"
-        title="Summerlin West Commutes & Las Vegas Corridor Access"
-        subtitle="Drive times, beltway access, and airport routes from Summerlin West"
-      >
-        <div className="flex flex-wrap justify-center gap-4 text-sm">
-          <span className="rounded-full bg-white/20 px-4 py-2">215 Beltway</span>
-          <span className="rounded-full bg-white/20 px-4 py-2">Harry Reid Airport</span>
-          <span className="rounded-full bg-white/20 px-4 py-2">Red Rock access</span>
-        </div>
-      </PageHero>
+        eyebrow={`Commute & Access Guide · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Transportation, Commutes & Airport Access"
+        subtitle="Beltway drive times, Harry Reid International Airport (LAS) routes, Summerlin Parkway corridors, and Red Rock trail connections."
+      />
 
-      {/* Quick Access Info */}
-      <section className="bg-white py-12">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="mb-8 text-center text-3xl font-bold">
-              Las Vegas Homes: Quick Commute Reference
-            </h2>
-            <HeadingPhotoGrid
-              columns={4}
-              items={[
-                {
-                  imageId: 'h3-downtown-skyline',
-                  heading: 'To Downtown',
-                  text: 'Plan 15–20 minutes via the 215 Beltway. Confirm the window before you tour.',
-                },
-                {
-                  imageId: 'h3-airport',
-                  heading: 'To Airport',
-                  text: 'Harry Reid International Airport is typically 35–45 minutes via the 215 Beltway.',
-                },
-                {
-                  imageId: 'h3-trail',
-                  heading: 'To Red Rock',
-                  text: 'Scenic Loop Drive is often 5–10 minutes west via Charleston Boulevard.',
-                },
-                {
-                  imageId: 'h3-transit',
-                  heading: 'Public transit',
-                  text: 'RTC service runs through Downtown Summerlin. Verify current routes on rtcsnv.com.',
-                },
-              ]}
-            />
-          </div>
+      {/* Quick Commute Benchmarks */}
+      <section className="border-b border-[#c6a769]/25 bg-white py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="mb-8 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
+            Typical Off-Peak Drive Times From Summerlin West
+          </h2>
+          <HeadingPhotoGrid
+            columns={4}
+            items={[
+              {
+                imageId: 'h3-downtown-skyline',
+                heading: '18–25 Min · Downtown & Strip',
+                text: 'Direct access via the 215 Beltway or Summerlin Parkway to Strip resorts, Arts District, and courthouse corridors.',
+              },
+              {
+                imageId: 'h3-airport',
+                heading: '20–28 Min · Harry Reid Airport',
+                text: 'Uninterrupted freeway travel along the 215 Beltway to Terminals 1 & 3 and private aviation FBOs.',
+              },
+              {
+                imageId: 'h3-trail',
+                heading: '5–12 Min · Red Rock Canyon',
+                text: 'West Charleston Boulevard leads straight from Summerlin West villages into Red Rock Canyon National Conservation Area.',
+              },
+              {
+                imageId: 'section-downtown-summerlin',
+                heading: '3–8 Min · Downtown Summerlin',
+                text: 'Dining, retail, Las Vegas Ballpark, and our West Twain office sit minutes from every Summerlin West village.',
+              },
+            ]}
+          />
         </div>
       </section>
 
       {/* Category Filter */}
-      <section className="bg-gray-100 py-8">
-        <div className="container mx-auto px-4">
-          <div className="mb-6 text-center">
-            <h2 className="mb-4 text-2xl font-bold">Filter by Category</h2>
-            <SectionImage
-              imageId="h3-beltway"
-              caption="Filter Beltway, Charleston, transit, airport, and scenic routes."
-              className="mx-auto mb-6 max-w-3xl"
-            />
-          </div>
-          <div className="flex flex-wrap justify-center gap-4">
-            {categories.map((category) => {
+      <section className="border-b border-[#c6a769]/25 bg-[#f2efe9] py-8">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="mb-5 text-center font-serif text-2xl text-[#0b1226]">
+            Filter by Commute Corridor
+          </h2>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {CATEGORIES.map((category) => {
               const IconComponent = category.icon;
+              const active = selectedCategory === category.id;
               return (
                 <button
                   key={category.id}
+                  type="button"
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`flex items-center space-x-2 rounded-lg px-4 py-2 transition-all ${
-                    selectedCategory === category.id
-                      ? 'bg-purple-600 text-white'
-                      : 'bg-white text-gray-700 hover:bg-gray-50'
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    active
+                      ? 'bg-[#0b1226] text-[#d8c58e]'
+                      : 'border border-[#c6a769]/35 bg-white text-[#0b1226] hover:border-[#0b1226]'
                   }`}
                 >
-                  <IconComponent className="h-4 w-4" />
+                  <IconComponent className="h-4 w-4" aria-hidden />
                   <span>{category.name}</span>
                 </button>
               );
@@ -283,156 +236,127 @@ export default function TransportationPage() {
         </div>
       </section>
 
-      {/* Transportation Options Grid */}
-      <section className="bg-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">
-              {filteredOptions.length} Transportation Options in Summerlin West
-            </h2>
-            <SectionImage
-              imageId="h3-beltway"
-              caption="Compare Beltway, Charleston, transit, and airport routes before you tour."
-              className="mx-auto mb-6 max-w-4xl"
-            />
-            <p className="mx-auto max-w-2xl text-gray-600">
-              Multiple ways to get around and access the entire Las Vegas Valley
-            </p>
-          </div>
+      {/* Corridors Grid */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mb-10 text-center">
+          <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
+            {filteredOptions.length} Primary Summerlin West Transit &amp; Highway
+            Corridors
+          </h2>
+        </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {filteredOptions.map((option) => (
-              <div
-                key={option.name}
-                className="overflow-hidden rounded-xl bg-white shadow-lg transition-shadow duration-300 hover:shadow-xl"
-              >
-                <HeadingCardPhoto
-                  imageId={option.imageId}
-                  title={option.name}
-                  subtitle={option.type}
-                />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {filteredOptions.map((option) => (
+            <article
+              key={option.name}
+              className="overflow-hidden rounded-2xl border border-[#c6a769]/35 bg-white shadow-sm transition hover:shadow-xl"
+            >
+              <HeadingCardPhoto
+                imageId={option.imageId}
+                title={option.name}
+                subtitle={option.type}
+              />
 
-                <div className="p-6">
-                  <p className="mb-4 text-gray-700">{option.description}</p>
-                  {option.travelTime && (
-                    <div className="mb-4">
-                      <h4 className="mb-2 font-semibold text-gray-900">
-                        Travel Times:
-                      </h4>
-                      <div className="grid grid-cols-1 gap-2 text-sm">
-                        {Object.entries(option.travelTime).map(
-                          ([destination, time]) => (
-                            <div
-                              key={destination}
-                              className="flex justify-between"
-                            >
-                              <span className="text-gray-600">
-                                {destination}:
-                              </span>
-                              <span className="font-medium text-gray-900">
-                                {time}
-                              </span>
-                            </div>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  )}
+              <div className="p-6">
+                <p className="mb-4 text-sm leading-relaxed text-[#334155]">
+                  {option.description}
+                </p>
 
-                  {option.features && (
-                    <div className="mb-4">
-                      <h4 className="mb-2 font-semibold text-gray-900">
-                        Features:
-                      </h4>
-                      <ul className="space-y-1">
-                        {option.features.slice(0, 4).map((feature, index) => (
-                          <li
-                            key={index}
-                            className="flex items-center space-x-2 text-sm text-gray-600"
+                {option.travelTime && (
+                  <div className="mb-4 rounded-xl bg-[#faf8f4] p-4">
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]">
+                      Estimated Drive Windows
+                    </h4>
+                    <div className="space-y-1.5 text-sm">
+                      {Object.entries(option.travelTime).map(
+                        ([destination, time]) => (
+                          <div
+                            key={destination}
+                            className="flex justify-between gap-2"
                           >
-                            <div className="h-1.5 w-1.5 rounded-full bg-purple-500"></div>
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
+                            <span className="text-[#475569]">{destination}</span>
+                            <span className="font-semibold text-[#0b1226]">
+                              {time}
+                            </span>
+                          </div>
+                        ),
+                      )}
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  {option.tips && (
-                    <div className="mb-4 rounded-lg bg-blue-50 p-3">
-                      <div className="flex items-center space-x-2">
-                        <Info className="h-4 w-4 text-blue-600" />
-                        <span className="text-sm font-medium text-blue-900">
-                          Travel Tip
-                        </span>
-                      </div>
-                      <p className="mt-1 text-sm text-blue-700">
-                        {option.tips}
-                      </p>
-                    </div>
-                  )}
+                {option.features && (
+                  <ul className="mb-4 space-y-1.5 text-sm text-[#475569]">
+                    {option.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8f6c2e]" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-                  {option.phone && (
-                    <div className="flex items-center justify-between">
-                      <div className="flex space-x-2">
-                        <a
-                          href={`tel:${option.phone}`}
-                          className="flex items-center space-x-1 rounded-lg bg-purple-600 px-3 py-2 text-sm text-white transition-colors hover:bg-purple-700"
-                        >
-                          <Phone className="h-3 w-3" />
-                          <span>Call</span>
-                        </a>
-                        {option.website && (
-                          <a
-                            href={option.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center space-x-1 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-50"
-                          >
-                            <Globe className="h-3 w-3" />
-                            <span>Website</span>
-                          </a>
-                        )}
-                      </div>
+                {option.tips && (
+                  <div className="mb-4 rounded-xl border border-[#c6a769]/35 bg-[#faf8f4] p-3.5 text-xs text-[#334155]">
+                    <div className="flex items-center gap-1.5 font-semibold text-[#0b1226]">
+                      <Info className="h-3.5 w-3.5 text-[#8f6c2e]" aria-hidden />
+                      Local Advisory Note
                     </div>
-                  )}
-                </div>
+                    <p className="mt-1">{option.tips}</p>
+                  </div>
+                )}
+
+                {option.phone && (
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={`tel:${option.phone}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0b1226] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#131e3a]"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#d8c58e]" aria-hidden />
+                      Call
+                    </a>
+                    {option.website && (
+                      <a
+                        href={option.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#c6a769]/50 px-4 py-2 text-xs font-semibold text-[#0b1226] transition hover:bg-[#faf8f4]"
+                      >
+                        <Globe className="h-3.5 w-3.5 text-[#8f6c2e]" aria-hidden />
+                        Official Website
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <HeadingPhotoGrid
-        items={[
-          {
-            imageId: 'h3-downtown-skyline',
-            heading: 'Downtown Las Vegas',
-            text: 'Use the 215 Beltway toward downtown and the Strip. Drive times shift with the commute window — confirm before you tour.',
-          },
-          {
-            imageId: 'h3-airport',
-            heading: 'Harry Reid Airport',
-            text: 'Harry Reid International Airport is the commercial airport for Summerlin West. Time the drive from the village you are considering.',
-          },
-          {
-            imageId: 'h3-trail',
-            heading: 'Red Rock Canyon',
-            text: 'Scenic Loop Drive and trailheads sit west of Summerlin West — often a short hop from The Ridges and The Crossing.',
-          },
-        ]}
-      />
       <ImageCta
-        imageId="hero-transportation"
-        title="Plan a tour around your commute"
-        subtitle="Call Dr. Jan Duffy at (702) 842-0410. She maps drive times from Summerlin West villages to work, airport, and trailheads."
+        imageId="service-relocation-valley"
+        title="Plan Your Showing Route Around Real Commute Times"
+        subtitle={`Call ${BUSINESS.phoneDisplay} or open directions to ${BUSINESS.streetAddress}, Las Vegas, NV ${BUSINESS.postalCode}.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: directionsHref(),
-          label: 'Get Google Maps directions',
+          label: 'Directions to Office',
           external: true,
         }}
       />
+      <div className="bg-[#faf8f4] py-4 text-center text-xs text-[#475569]">
+        Verified office &amp; service area on{' '}
+        <a
+          href={gbpProfileHref()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-[#8f6c2e] underline"
+        >
+          Google Business Profile ({BUSINESS.gbpName})
+        </a>
+        .
+      </div>
     </div>
   );
 }

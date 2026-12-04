@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import PageSchema from '@/components/seo/page-schema';
 import { segmentMetadata } from '@/lib/segment-metadata';
 
 export const metadata: Metadata = segmentMetadata(
   '/summerlin-west-schools-commute-amenities',
-  'Homes for Sale in Las Vegas Summerlin | Schools, Commute & Amenities',
-  'Plan Summerlin West moves around schools, commute corridors, and amenities—then align with Las Vegas real estate listings before you tour.',
 );
 
 export default function SummerlinWestSchoolsCommuteAmenitiesLayout({
@@ -13,5 +12,10 @@ export default function SummerlinWestSchoolsCommuteAmenitiesLayout({
 }: {
   children: ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <PageSchema path="/summerlin-west-schools-commute-amenities" />
+      {children}
+    </>
+  );
 }

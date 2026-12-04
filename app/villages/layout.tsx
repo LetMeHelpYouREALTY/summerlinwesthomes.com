@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import PageSchema from '@/components/seo/page-schema';
 import { segmentMetadata } from '@/lib/segment-metadata';
 
-export const metadata: Metadata = segmentMetadata(
-  '/villages',
-  'Homes for Sale in Las Vegas Summerlin | Village Guide',
-  'Summerlin West villages and homes for sale in Las Vegas Summerlin: compare golf, views, schools, and HOA context across communities.',
-);
+export const metadata: Metadata = segmentMetadata('/villages');
 
-export default function VillagesLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  return children;
+export default function VillagesLayout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <PageSchema path="/villages" />
+      {children}
+    </>
+  );
 }

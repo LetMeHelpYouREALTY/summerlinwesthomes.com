@@ -1,26 +1,23 @@
 import type { Metadata } from 'next';
+import PageSchema from '@/components/seo/page-schema';
+import { segmentMetadata } from '@/lib/segment-metadata';
 import HomePageClient from './home-page-client';
 
+const baseMeta = segmentMetadata('/');
+
 export const metadata: Metadata = {
+  ...baseMeta,
   title: {
     absolute:
-      'Summerlin Homes for Sale | Las Vegas Homes & Real Estate Listings',
-  },
-  description:
-    'Summerlin West homes for sale in Las Vegas. Browse MLS listings, explore villages, and get local buyer guidance from Dr. Jan Duffy.',
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    title:
-      'Summerlin Homes for Sale | Las Vegas Homes & Real Estate Listings',
-    description:
-      'Summerlin West homes for sale in Las Vegas. Browse MLS listings, explore villages, and get local buyer guidance from Dr. Jan Duffy.',
-    url: '/',
-    type: 'website',
+      'Summerlin Real Estate | Luxury Homes for Sale in Summerlin West, Las Vegas',
   },
 };
 
 export default function Page() {
-  return <HomePageClient />;
+  return (
+    <>
+      <PageSchema path="/" />
+      <HomePageClient />
+    </>
+  );
 }

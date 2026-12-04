@@ -1,261 +1,189 @@
 'use client';
 
+import { ShieldCheck } from 'lucide-react';
 import CalendlyInlineSection from '@/components/calendly-inline-section';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
 export default function SellYourHomePage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-sell"
-        title="Homes for Sale in Las Vegas — List Your Summerlin West Home"
-        subtitle="Position your listing against current Summerlin West inventory with a pricing and marketing plan from Dr. Jan Duffy."
+        eyebrow={`Luxury Listing Representation · ${BUSINESS.gbpTitle}`}
+        title="Sell Your Summerlin West Home for Maximum Value"
+        subtitle="Precision village-comp pricing, architectural photography, Berkshire Hathaway HomeServices global luxury syndication, and verified SentriGuard showing security."
       />
-      <div className="container mx-auto px-4 py-12">
-        {/* RealScout Home Value Widget Section */}
-        <div className="mx-auto mb-16 max-w-4xl">
-          <div className="mb-8 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900">
-              Las Vegas Homes: Know Your Value Before You List
+
+      <div className="mx-auto max-w-6xl space-y-16 px-4 py-14">
+        {/* Instant Home Value + Seller Equity Check */}
+        <section className="grid items-start gap-8 lg:grid-cols-2">
+          <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              Step 1 · Baseline Valuation
+            </p>
+            <h2 className="mt-1 mb-3 font-serif text-3xl text-[#0b1226]">
+              Estimate Your Summerlin West Home Value
             </h2>
+            <p className="mb-6 text-sm text-[#475569]">
+              Start with an instant RealScout equity estimate, then pair it with
+              Dr. Jan Duffy’s street-level comparative market analysis covering
+              upgrades, lot view, and closed village sales.
+            </p>
             <SectionImage
-              imageId="h3-cma-review"
-              caption="Ask for a price review based on recent sales in your village before you set a Summerlin West list price."
+              imageId="service-luxury-selling"
+              caption="Architectural presentation paired with closed-comp pricing across Summerlin West."
               className="mb-6"
             />
-            <p className="text-lg text-gray-600">
-              Discover what your Summerlin West property is worth before you
-              sell
-            </p>
-          </div>
-
-          {/* RealScout Home Value Widget */}
-          <div className="rounded-lg bg-white p-6 shadow-lg">
             <div
               dangerouslySetInnerHTML={{
-                __html:
-                  '<realscout-home-value agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-home-value>',
+                __html: `<realscout-home-value agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-home-value>`,
               }}
             />
           </div>
 
-          {/* RealScout Advanced Search Widget */}
-          <div className="mt-12 text-center">
-            <h3 className="mb-6 text-2xl font-bold text-gray-900">
-              Compare Homes for Sale in Summerlin While You Prep
-            </h3>
-            <SectionImage
-              imageId="h3-sold-home"
-              caption="Compare live Summerlin West inventory while you prep your listing."
-              className="mb-6"
+          <div className="overflow-hidden rounded-2xl border border-[#c6a769]/40 bg-white shadow-md">
+            <CalendlyInlineSection
+              intent="seller"
+              title="Book Your Private Listing Consultation"
+              description={`Include your Summerlin address so ${BUSINESS.agentName} pulls closed village comps and net-sheet scenarios before your 30-minute strategy call.`}
             />
-            <p className="mb-8 text-lg text-gray-600">
-              Explore the market while you learn about selling your home
+          </div>
+        </section>
+
+        {/* Listing Advantage Pillars */}
+        <section className="rounded-2xl border border-[#c6a769]/35 bg-white p-6 shadow-sm md:p-10">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              Berkshire Hathaway HomeServices Nevada Properties
             </p>
-            <div className="flex justify-center">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html:
-                    '<realscout-advanced-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-advanced-search>',
-                }}
-              />
-            </div>
+            <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
+              Why Summerlin West Sellers Choose Dr. Jan Duffy
+            </h2>
           </div>
 
-          {/* RealScout Simple Search Widget */}
-          <div className="mt-12 text-center">
-            <h3 className="mb-6 text-2xl font-bold text-gray-900">
-              Las Vegas Homes for Sale — Quick Search
-            </h3>
-            <SectionImage
-              imageId="h3-bedroom"
-              caption="Start with live MLS, then call (702) 842-0410 to schedule showings."
-              className="mb-6"
-            />
-            <p className="mb-8 text-lg text-gray-600">
-              Start your search with our simple and intuitive search tool
+          <HeadingPhotoGrid
+            columns={2}
+            items={[
+              {
+                imageId: 'h3-cma-review',
+                heading: 'Street-Level Comp & Net-Sheet Modeling',
+                text: 'Every price recommendation is anchored to 90-day closed sales, active competition, upgrades, and lot orientation in your exact subdivision.',
+              },
+              {
+                imageId: 'h3-staging',
+                heading: 'Editorial Staging & Twilight Photography',
+                text: 'Pre-market punch lists, luxury staging coordination, drone Red Rock view framing, and architectural twilight imagery before day one on MLS.',
+              },
+              {
+                imageId: 'h3-office',
+                heading: 'Discreet Divorce, Probate & Executive Sales',
+                text: 'Verified on our Google Business Profile: calm, court-compliant representation for divorce, estate, probate, and confidential executive listings.',
+              },
+              {
+                imageId: 'h3-closing-table',
+                heading: 'Contract Negotiation & Showing Security',
+                text: 'Every showing is tracked through verified SentriGuard Lockbox access with buyer pre-qualification review before private access is granted.',
+              },
+            ]}
+          />
+        </section>
+
+        {/* 6-Step Seller Playbook */}
+        <section>
+          <div className="mb-8 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              Structured Launch Sequence
             </p>
-            <div className="flex justify-center">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html:
-                    '<realscout-simple-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-simple-search>',
-                }}
-              />
-            </div>
+            <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
+              The 6-Step Summerlin Luxury Selling Process
+            </h2>
+          </div>
 
-            {/* Functional Search Buttons */}
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <button
-                onClick={() =>
-                  window.open(
-                    'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                    '_blank',
-                    'noopener,noreferrer'
-                  )
-                }
-                className="rounded-lg bg-blue-600 px-6 py-3 text-white transition-colors hover:bg-blue-700"
+          <HeadingPhotoGrid
+            items={[
+              {
+                imageId: 'h3-consultation',
+                heading: '1. On-Site Walkthrough & Timeline',
+                text: 'Walk the residence together, align on your move timeline, and verify HOA, SID/LID, and disclosure requirements.',
+              },
+              {
+                imageId: 'market-luxury-sunset',
+                heading: '2. Village Pricing & Positioning',
+                text: 'Analyze closed comps in The Ridges, Red Rock CC, Paseos, or Sun City so your launch price captures qualified buyers in week one.',
+              },
+              {
+                imageId: 'h3-kitchen',
+                heading: '3. Prep, Staging & Luxury Media',
+                text: 'Complete targeted high-ROI prep, architectural photography, 3D tours, and property brochures before MLS activation.',
+              },
+              {
+                imageId: 'h3-showing',
+                heading: '4. Syndication & Private Showings',
+                text: 'Launch across Las Vegas MLS, BHHS luxury channels, and RealScout buyer alerts with SentriGuard-verified showings.',
+              },
+              {
+                imageId: 'h3-sold-home',
+                heading: '5. Negotiation Through Clean Closing',
+                text: 'Evaluate buyer financing strength, appraisal buffers, inspection credits, and escrow milestones through recording day.',
+              },
+              {
+                imageId: 'village-the-ridges',
+                heading: '6. Coordinated Next-Home Transition',
+                text: 'Moving within Summerlin or downsizing to Sun City / Del Webb? Align sale proceeds and purchase contingencies seamlessly.',
+              },
+            ]}
+          />
+        </section>
+
+        {/* GBP SentriGuard & Verification Banner */}
+        <section className="rounded-2xl border border-[#c6a769]/40 bg-[#0b1226] p-8 text-white shadow-lg">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#d8c58e]">
+                <ShieldCheck className="h-4 w-4" aria-hidden />
+                Verified Google Business Profile Listing Standard
+              </div>
+              <h3 className="mt-2 font-serif text-2xl text-white md:text-3xl">
+                Protected Access, Transparent Comps &amp; Direct Representation
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#e2e8f0]">
+                From SentriGuard Lockbox showing logs to direct communication
+                with {BUSINESS.agentName} ({BUSINESS.license}) seven days
+                a week, every detail of your sale is managed personally from our{' '}
+                {BUSINESS.streetAddress} office.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={telHref()}
+                className="rounded-lg bg-[#d8c58e] px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#ebdcb2]"
               >
-                Search by Price Range
-              </button>
-              <button
-                onClick={() =>
-                  window.open(
-                    'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                    '_blank',
-                    'noopener,noreferrer'
-                  )
-                }
-                className="rounded-lg bg-green-600 px-6 py-3 text-white transition-colors hover:bg-green-700"
+                Call {BUSINESS.phoneDisplay}
+              </a>
+              <a
+                href={gbpProfileHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b1226]"
               >
-                Search by Bedrooms
-              </button>
-              <button
-                onClick={() =>
-                  window.open(
-                    'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                    '_blank',
-                    'noopener,noreferrer'
-                  )
-                }
-                className="rounded-lg bg-purple-600 px-6 py-3 text-white transition-colors hover:bg-purple-700"
-              >
-                Search by Location
-              </button>
-              <button
-                onClick={() =>
-                  window.open(
-                    'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                    '_blank',
-                    'noopener,noreferrer'
-                  )
-                }
-                className="rounded-lg bg-orange-600 px-6 py-3 text-white transition-colors hover:bg-orange-700"
-              >
-                Search by Property Type
-              </button>
+                Google Business Profile
+              </a>
             </div>
           </div>
-        </div>
-
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-12 lg:grid-cols-2">
-            {/* Main Content */}
-            <div className="space-y-12">
-              {/* Why Choose Us */}
-              <div>
-                <h2 className="mb-8 text-3xl font-bold text-gray-900">
-                  Why Choose Summerlin West Homes?
-                </h2>
-                <HeadingPhotoGrid
-                  columns={2}
-                  items={[
-                    {
-                      imageId: 'h3-kitchen',
-                      heading: 'Pricing from live comps',
-                      text: 'Ask for a price review based on recent sales in your village. Do not use website averages to set a list price.',
-                    },
-                    {
-                      imageId: 'h3-entry',
-                      heading: 'Prep before you list',
-                      text: 'Stage, photograph, and time the launch around current Summerlin West inventory.',
-                    },
-                    {
-                      imageId: 'h3-closing-table',
-                      heading: 'Offer review',
-                      text: 'Walk terms, timing, and contingencies with Dr. Jan Duffy at (702) 842-0410.',
-                    },
-                    {
-                      imageId: 'h3-village-street',
-                      heading: 'Local village knowledge',
-                      text: 'The Ridges, The Paseos, The Crossing, and nearby villages each price differently.',
-                    },
-                  ]}
-                />
-              </div>
-
-              {/* Our Selling Process */}
-              <div>
-                <h2 className="mb-8 text-3xl font-bold text-gray-900">
-                  Our 5-Step Selling Process
-                </h2>
-                <HeadingPhotoGrid
-                  items={[
-                    {
-                      imageId: 'h3-cma-review',
-                      heading: '1. Consultation',
-                      text: 'Schedule a no-obligation call to discuss timeline, HOA terms, and listing goals.',
-                    },
-                    {
-                      imageId: 'hero-market',
-                      heading: '2. Market analysis',
-                      text: 'Get a price review tied to recent nearby sales for your village — not a website average.',
-                    },
-                    {
-                      imageId: 'h3-staging',
-                      heading: '3. Property prep',
-                      text: 'Staging, repairs, and photography before the listing goes live.',
-                    },
-                    {
-                      imageId: 'h3-kitchen',
-                      heading: '4. Marketing',
-                      text: 'Professional photos and listing copy go live only after the home is ready to show.',
-                    },
-                    {
-                      imageId: 'h3-showing',
-                      heading: '5. Showings and offers',
-                      text: 'Walk terms, timing, and contingencies with Dr. Jan Duffy at (702) 842-0410.',
-                    },
-                  ]}
-                />
-              </div>
-
-              {/* Market Insights */}
-              <div>
-                <h3 className="mb-6 text-2xl font-bold text-gray-900">
-                  Summerlin West Market Insights
-                </h3>
-                <HeadingPhotoGrid
-                  columns={2}
-                  items={[
-                    {
-                      imageId: 'h3-sold-home',
-                      heading: 'Price from live comps',
-                      text: 'Ask for a price review. Website averages are not current MLS statistics.',
-                    },
-                    {
-                      imageId: 'h3-cma-review',
-                      heading: 'Village-level review',
-                      text: 'The Ridges, The Paseos, and The Crossing each price differently. Call (702) 842-0410.',
-                    },
-                  ]}
-                />
-              </div>
-            </div>
-
-            {/* Listing consultation (Calendly replaces the evaluation request form) */}
-            <div className="space-y-8">
-              <div className="overflow-hidden rounded-xl bg-white shadow-xl">
-                <CalendlyInlineSection
-                  intent="seller"
-                  title="Get Your Free Home Evaluation"
-                  description="Book a 30-minute listing consultation. Add your address when you book so Dr. Jan Duffy can pull comps first, then get a pricing and selling plan."
-                />
-              </div>
-
-              <ImageCta
-                imageId="hero-sell"
-                title="Ready to list your Summerlin West home?"
-                subtitle="Call (702) 842-0410 or book a seller consultation."
-                primary={{ href: 'tel:+17028420410', label: 'Call (702) 842-0410' }}
-              />
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
+
+      <ImageCta
+        imageId="hero-sell"
+        title="Thinking About Selling in Summerlin West?"
+        subtitle={`Call ${BUSINESS.phoneDisplay} for a confidential pricing consultation and custom net sheet.`}
+        primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
+        secondary={{ href: '/home-valuation', label: 'Instant Home Valuation' }}
+      />
     </div>
   );
 }

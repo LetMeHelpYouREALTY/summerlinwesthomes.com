@@ -1,223 +1,203 @@
 import Link from 'next/link';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
-import { BUSINESS, telHref } from '@/lib/business';
 import ImageCta from '@/components/media/image-cta';
 import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
-const villageRows = [
+const VILLAGE_ROWS = [
   {
     name: 'The Ridges',
-    fit: 'Luxury golf-course estates',
-    bestFor: 'Executive buyers and luxury relocations',
-  },
-  {
-    name: 'The Summit',
-    fit: 'Modern homes with elevated views',
-    bestFor: 'Move-up buyers wanting newer inventory',
+    zip: '89135',
+    architecture: 'Guard-gated custom desert-modern estates & Bear’s Best golf',
+    fit: 'Ultra-luxury custom architecture, privacy, and panoramic Red Rock views',
   },
   {
     name: 'Red Rock Country Club',
-    fit: 'Private club lifestyle',
-    bestFor: 'Buyers prioritizing golf and club amenities',
+    zip: '89135',
+    architecture: 'Guard-gated golf estates around two Arnold Palmer courses',
+    fit: 'Private golf, tennis, dining, and renovated luxury residences',
   },
   {
-    name: 'The Vistas',
-    fit: 'Fully built village with strong amenities',
-    bestFor: 'Buyers prioritizing parks, trails, and commute windows',
+    name: 'The Paseos',
+    zip: '89138',
+    architecture: 'Contemporary Mediterranean & modern western-rim homes',
+    fit: 'Direct access to Paseos Park, Fox Hill Park, and 200+ mile trails',
   },
   {
-    name: 'Stonebridge and nearby villages',
-    fit: 'Newer communities with flexible floorplans',
-    bestFor: 'Buyers seeking newer homes and lower maintenance',
-  },
-];
-
-const faqItems = [
-  {
-    question: 'What is the difference between Northwest Las Vegas and Summerlin West?',
-    answer:
-      'Summerlin West is a master-planned area within the west side market, while Northwest Las Vegas can include nearby non-Summerlin neighborhoods with different HOA rules, lot sizes, and pricing patterns.',
+    name: 'The Crossing',
+    zip: '89144',
+    architecture: 'Mature tree-lined single-family homes near parkways',
+    fit: 'Fast Summerlin Parkway / 215 access and proximity to Summerlin Hospital',
   },
   {
-    question: 'Are there homes for sale in North or West Summerlin right now?',
-    answer:
-      'Yes. Inventory changes weekly, so the best approach is to compare live Summerlin West listings by village and price band before scheduling tours.',
+    name: 'Stonebridge & Grand Park',
+    zip: '89138',
+    architecture: 'Modern new-construction collections & rooftop decks',
+    fit: 'Buyers seeking brand-new floor plans, warranties, and builder incentives',
   },
   {
-    question: 'Where can I review Summerlin West association and CC&R expectations?',
-    answer:
-      'Association and CC&R terms vary by village and subdivision. Buyers should review the current HOA disclosures, monthly dues, and use restrictions before writing an offer.',
+    name: 'Sun City Summerlin & Del Webb',
+    zip: '89134 / 89135',
+    architecture: '55+ active adult single-story golf & resort residences',
+    fit: 'Dedicated clubhouses, social clubs, golf courses, and low-maintenance yards',
   },
 ];
 
 export default function SummerlinWestVillagesComparisonPage() {
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-villages-comparison"
-        title="Summerlin Homes for Sale — Villages Comparison Guide"
-        subtitle="Compare Summerlin West villages by home style, amenities, and daily commute patterns."
+        eyebrow={`Side-by-Side Matrix · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Villages Comparison Guide"
+        subtitle="Compare The Ridges, Red Rock Country Club, The Paseos, The Crossing, Stonebridge, and Sun City / Del Webb by architecture, HOA structure, and commute."
       />
-      <section className="container mx-auto px-4 py-12">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
-          }}
-        />
+
+      <section className="mx-auto max-w-6xl space-y-12 px-4 py-14">
         <SectionImage
-          imageId="section-new-construction"
-          caption="Compare newer Summerlin West villages with built-out streets before you tour."
-          className="mb-10"
+          imageId="village-the-ridges"
+          caption="Each Summerlin village delivers a distinct architectural era, HOA structure, and lot profile."
         />
 
-        <div className="overflow-x-auto rounded-xl border border-gray-200">
-          <table className="w-full text-left">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-4 py-3 text-sm font-semibold text-gray-800">
-                  Village
-                </th>
-                <th className="px-4 py-3 text-sm font-semibold text-gray-800">
-                  Lifestyle Fit
-                </th>
-                <th className="px-4 py-3 text-sm font-semibold text-gray-800">
-                  Best For
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {villageRows.map((row) => (
-                <tr key={row.name} className="border-t border-gray-100">
-                  <td className="px-4 py-3 font-medium text-gray-900">
-                    {row.name}
-                  </td>
-                  <td className="px-4 py-3 text-gray-700">{row.fit}</td>
-                  <td className="px-4 py-3 text-gray-700">{row.bestFor}</td>
+        {/* Comparison Table */}
+        <div className="overflow-hidden rounded-2xl border border-[#c6a769]/40 bg-white shadow-md">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-[#0b1226] text-white">
+                <tr>
+                  <th className="px-5 py-4 font-semibold text-[#d8c58e]">
+                    Village / Community
+                  </th>
+                  <th className="px-5 py-4 font-semibold text-[#d8c58e]">
+                    ZIP Code
+                  </th>
+                  <th className="px-5 py-4 font-semibold text-[#d8c58e]">
+                    Architecture &amp; Setting
+                  </th>
+                  <th className="px-5 py-4 font-semibold text-[#d8c58e]">
+                    Primary Lifestyle Fit
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-10">
-          <HeadingPhotoGrid
-            items={[
-              {
-                imageId: 'section-golf',
-                heading: 'Golf-course villages',
-                text: 'The Ridges and Red Rock Country Club pair estate homes with golf and mountain views.',
-              },
-              {
-                imageId: 'section-new-construction',
-                heading: 'Newer villages',
-                text: 'Stonebridge and nearby villages often have newer plans and lower-maintenance lots.',
-              },
-              {
-                imageId: 'h3-village-park',
-                heading: 'Trail-oriented streets',
-                text: 'The Vistas and The Paseos sit near parks and desert trail connections.',
-              },
-            ]}
-          />
-        </div>
-
-        <div className="mt-10 rounded-xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-3 text-2xl font-semibold text-gray-900">
-            Northwest Las Vegas vs Summerlin West: What Buyers Should Compare
-          </h2>
-          <SectionImage
-            imageId="h3-village-street"
-            caption="Compare HOA terms, amenities, and live inventory — not a website average."
-            className="mb-4"
-          />
-          <p className="text-gray-700">
-            If you are comparing Northwest Las Vegas vs Summerlin West, focus on
-            HOA structure, village-level amenities, resale velocity, and average
-            closed price per square foot. This side-by-side view helps narrow your
-            shortlist before touring homes for sale in Summerlin West Las Vegas.
-          </p>
-        </div>
-
-        <div className="mt-8 rounded-xl border border-gray-200 bg-gray-50 p-6">
-          <h2 className="mb-3 text-2xl font-semibold text-gray-900">
-            Summerlin West Association and CC&amp;R Planning Notes
-          </h2>
-          <SectionImage
-            imageId="h3-cma-review"
-            caption="Review HOA disclosures, dues, and use restrictions before you write an offer."
-            className="mb-4"
-          />
-          <p className="text-gray-700">
-            Before contract, verify community-specific CC&amp;Rs, design review
-            requirements, rental limitations, and current association dues. Terms
-            differ across Summerlin West villages and can affect long-term ownership
-            costs.
-          </p>
-        </div>
-
-        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-            Frequently Asked Questions About Summerlin West Villages
-          </h2>
-          <div className="space-y-4">
-            {faqItems.map((faq) => (
-              <article key={faq.question}>
-                <h3 className="text-lg font-semibold text-gray-900">{faq.question}</h3>
-                <p className="mt-1 text-gray-700">{faq.answer}</p>
-              </article>
-            ))}
+              </thead>
+              <tbody>
+                {VILLAGE_ROWS.map((row) => (
+                  <tr
+                    key={row.name}
+                    className="border-t border-[#c6a769]/20 even:bg-[#faf8f4]"
+                  >
+                    <td className="px-5 py-4 font-serif text-base font-semibold text-[#0b1226]">
+                      {row.name}
+                    </td>
+                    <td className="px-5 py-4 font-medium text-[#8f6c2e]">
+                      {row.zip}
+                    </td>
+                    <td className="px-5 py-4 text-[#334155]">
+                      {row.architecture}
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">{row.fit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div className="mt-10 rounded-xl bg-gray-50 p-6">
-          <h2 className="mb-3 text-2xl font-semibold text-gray-900">
-            Next Step: Match Villages to Live Inventory
+        <HeadingPhotoGrid
+          items={[
+            {
+              imageId: 'village-red-rock-cc',
+              heading: 'Guard-Gated Golf Enclaves',
+              text: 'The Ridges and Red Rock Country Club pair private championship courses with 24/7 guard gates and custom estates.',
+            },
+            {
+              imageId: 'service-new-construction',
+              heading: 'Modern New-Build Villages',
+              text: 'Stonebridge, Grand Park, and Red Point bring contemporary elevations, multi-slide glass, and builder closing credits.',
+            },
+            {
+              imageId: 'village-sun-city-del-webb',
+              heading: '55+ Active Adult Communities',
+              text: 'Sun City Summerlin and Del Webb offer single-story floor plans, recreation pavilions, golf, and social clubs.',
+            },
+          ]}
+        />
+
+        <div className="rounded-2xl border border-[#c6a769]/35 bg-white p-6 shadow-sm md:p-8">
+          <h2 className="mb-3 font-serif text-3xl text-[#0b1226]">
+            Summerlin West vs. Northwest Las Vegas: Key Ownership Differences
           </h2>
           <SectionImage
-            imageId="hero-listings"
-            caption="Use live listings to compare availability, then call to prioritize villages."
-            className="mb-4"
+            imageId="village-the-paseos"
+            caption="Master-planned architectural standards, 200+ mile trails, and Downtown Summerlin access anchor long-term demand."
+            className="mb-5"
           />
-          <p className="mb-5 text-gray-600">
-            Use live listings to compare availability and pricing in real time,
-            then book a quick strategy call to prioritize villages.
+          <p className="text-sm leading-relaxed text-[#334155] md:text-base">
+            Buyers comparing Summerlin West against adjacent Northwest Las Vegas
+            neighborhoods evaluate master-planned trail connectivity, community
+            parks, architectural review standards, HOA dues, SID/LID payoff
+            schedules, and historical resale liquidity. Touring both side by
+            side makes the trade-offs immediately clear.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#c6a769]/35 bg-[#f2efe9] p-6 shadow-sm md:p-8">
+          <h2 className="mb-3 font-serif text-3xl text-[#0b1226]">
+            Master Association, Sub-HOA &amp; CC&amp;R Review Checklist
+          </h2>
+          <SectionImage
+            imageId="h3-cma-review"
+            caption="Every Nevada HOA transaction includes a statutory 5-day resale package review window."
+            className="mb-5"
+          />
+          <p className="text-sm leading-relaxed text-[#334155] md:text-base">
+            Before committing to a contract, confirm master Summerlin dues,
+            sub-association budgets and reserves, architectural guidelines,
+            lease restrictions, and remaining SID/LID balances.{' '}
+            {BUSINESS.agentName} walks through every disclosure page with you
+            during due diligence.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-sm md:p-8">
+          <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
+            Next Step: Match Your Shortlist to Live MLS Listings
+          </h2>
+          <p className="mb-6 text-sm text-[#475569] md:text-base">
+            Compare live listings across these villages or connect with{' '}
+            {BUSINESS.gbpName} directly via phone or Google Business Profile.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/properties/search"
-              className="rounded-lg bg-amber-600 px-5 py-3 font-semibold text-white hover:bg-amber-700"
+              className="rounded-lg bg-[#0b1226] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#131e3a]"
             >
-              View Live Listings
+              Search Live Listings
+            </Link>
+            <Link
+              href="/villages"
+              className="rounded-lg border border-[#c6a769]/60 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#faf8f4]"
+            >
+              Full Villages Showcase
             </Link>
             <a
-              href={telHref()}
-              className="rounded-lg border border-amber-600 px-5 py-3 font-semibold text-amber-700 hover:bg-amber-50"
+              href={gbpProfileHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-[#0b1226]/30 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#0b1226] hover:text-white"
             >
-              Call {BUSINESS.phoneDisplay}
+              Google Business Profile
             </a>
           </div>
         </div>
       </section>
+
       <ImageCta
         imageId="hero-villages-comparison"
-        title="Match a village to live inventory"
-        subtitle="Call (702) 842-0410 after you compare The Ridges, The Summit, and nearby villages."
-        primary={{ href: '/properties/search', label: 'View live listings' }}
+        title="Compare Two or Three Villages on a Private Tour"
+        subtitle={`Call ${BUSINESS.phoneDisplay} to schedule a tailored Summerlin West showing route with ${BUSINESS.agentName}.`}
+        primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
+        secondary={{ href: '/properties/search', label: 'Search Live Homes' }}
       />
     </main>
   );

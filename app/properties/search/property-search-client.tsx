@@ -2,34 +2,46 @@
 
 import React, { useState } from 'react';
 import {
-  Search,
-  Filter,
-  Map,
-  Home,
-  Bed,
-  Bath,
-  Square,
-  DollarSign,
+  ExternalLink,
   MapPin,
+  Search,
   Sliders,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import PageHero from '@/components/media/page-hero';
 import SectionImage from '@/components/media/section-image';
 import ImageCta from '@/components/media/image-cta';
-import { BUSINESS, telHref } from '@/lib/business';
+import HeadingPhotoGrid from '@/components/media/heading-photo-grid';
+import { BUSINESS, gbpProfileHref, telHref } from '@/lib/business';
 
-export default function PropertySearchPage() {
+const VILLAGES = [
+  'The Ridges',
+  'Red Rock Country Club',
+  'The Paseos',
+  'The Crossing',
+  'Stonebridge',
+  'Grand Park',
+  'Red Point',
+  'The Vistas',
+  'Sun City Summerlin (55+)',
+  'Del Webb at Lake Las Vegas / Summerlin (55+)',
+];
+
+const PROPERTY_TYPES = [
+  'Single-Family Estate',
+  'Guard-Gated Luxury Home',
+  'Golf Course Residence',
+  'New Construction',
+  '55+ Active Adult Single-Story',
+  'Luxury Townhome / Condo',
+];
+
+export default function PropertySearchClient() {
   const [searchParams, setSearchParams] = useState({
     village: '',
-    minPrice: '',
-    maxPrice: '',
+    minPrice: '500000',
+    maxPrice: '5000000',
     minBeds: '',
-    minBaths: '',
-    minSqft: '',
     propertyType: '',
-    status: 'for-sale',
-    view: 'list',
   });
 
   const [filters, setFilters] = useState({
@@ -39,84 +51,90 @@ export default function PropertySearchPage() {
     redRockViews: false,
     newConstruction: false,
     pool: false,
-    mountainViews: false,
+    singleStory: false,
   });
 
-  const villages = [
-    'The Ridges',
-    'The Summit',
-    'Red Rock Country Club',
-    'Reverence',
-    'The Paseos',
-    'The Vistas',
-    'Mesa',
-    'Stonebridge',
-    'Redpoint',
-    'Shelbourne',
-  ];
-
-  const propertyTypes = [
-    'Single Family',
-    'Luxury Estate',
-    'Golf Course Home',
-    'Condo',
-    'Townhome',
-    '55+ Active Adult',
-  ];
-
-  const priceRanges = [
-    'Under $700K',
-    '$700K - $1M',
-    '$1M - $2M',
-    '$2M - $5M',
-    '$5M+',
-  ];
+  const [searchSubmitted, setSearchSubmitted] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    // In production, this would call RealScout API
-    console.log('Searching with params:', searchParams);
+    setSearchSubmitted(true);
+    window.requestAnimationFrame(() => {
+      const el =
+        document.getElementById('active-criteria-banner') ??
+        document.getElementById('live-mls-results');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   };
 
   const updateSearchParam = (key: string, value: string) => {
     setSearchParams((prev) => ({ ...prev, [key]: value }));
   };
 
+  const activeFeatureTags = [
+    filters.golfCourse && 'Golf Course',
+    filters.guardGated && 'Guard-Gated',
+    filters.redRockViews && 'Red Rock Views',
+    filters.newConstruction && 'New Construction',
+    filters.pool && 'Resort Pool',
+    filters.singleStory && 'Single-Story',
+  ].filter(Boolean) as string[];
+
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-search"
-        title="Las Vegas Homes for Sale — Summerlin West Property Search"
-        subtitle="Search homes for sale in Summerlin and compare live Las Vegas MLS listings"
+        eyebrow={`Live MLS Property Search · ${BUSINESS.gbpTitle}`}
+        title="Search Summerlin West & Luxury Las Vegas Homes"
+        subtitle="Filter live Las Vegas REALTORS® MLS inventory across The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City, and Del Webb."
       >
-        <div className="flex flex-wrap justify-center gap-4 text-sm">
-          <span className="rounded-full bg-white/20 px-4 py-2">Live MLS</span>
-          <span className="rounded-full bg-white/20 px-4 py-2">Village filters</span>
-          <span className="rounded-full bg-white/20 px-4 py-2">Red Rock views</span>
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <a
+            href={BUSINESS.realScoutMapSearchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#d8c58e] px-6 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#ebdcb2]"
+          >
+            <Search className="h-4 w-4" aria-hidden />
+            Launch Full RealScout Map
+          </a>
+          <a
+            href={BUSINESS.realScoutOnboardingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b1226]"
+          >
+            <ExternalLink className="h-4 w-4" aria-hidden />
+            Create Instant Alert Feed
+          </a>
         </div>
       </PageHero>
 
-      {/* Search Form */}
-      <section className="relative z-20 -mt-8 bg-white py-8 shadow-lg">
-        <div className="container mx-auto px-4">
+      {/* Interactive Luxury Criteria Builder */}
+      <section className="relative z-20 -mt-8 px-4">
+        <div className="mx-auto max-w-6xl">
           <form
             onSubmit={handleSearch}
-            className="rounded-xl bg-white p-6 shadow-xl"
+            className="rounded-2xl border border-[#c6a769]/45 bg-white p-6 shadow-xl md:p-8"
           >
             <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-              {/* Village Selection */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Village
+                <label
+                  htmlFor="search-village"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]"
+                >
+                  Summerlin Village
                 </label>
                 <select
+                  id="search-village"
                   value={searchParams.village}
                   onChange={(e) => updateSearchParam('village', e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-amber-500"
-                  aria-label="Select village"
+                  className="w-full rounded-lg border border-[#c6a769]/45 bg-white px-3 py-2.5 text-sm font-medium text-[#0b1226] focus:border-[#0b1226] focus:outline-none"
                 >
-                  <option value="">All Villages</option>
-                  {villages.map((village) => (
+                  <option value="">All Summerlin Villages</option>
+                  {VILLAGES.map((village) => (
                     <option key={village} value={village}>
                       {village}
                     </option>
@@ -124,63 +142,66 @@ export default function PropertySearchPage() {
                 </select>
               </div>
 
-              {/* Price Range */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Min Price
+                <label
+                  htmlFor="search-min-price"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]"
+                >
+                  Minimum Price
                 </label>
                 <select
+                  id="search-min-price"
                   value={searchParams.minPrice}
-                  onChange={(e) =>
-                    updateSearchParam('minPrice', e.target.value)
-                  }
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-amber-500"
-                  aria-label="Select minimum price"
+                  onChange={(e) => updateSearchParam('minPrice', e.target.value)}
+                  className="w-full rounded-lg border border-[#c6a769]/45 bg-white px-3 py-2.5 text-sm font-medium text-[#0b1226] focus:border-[#0b1226] focus:outline-none"
                 >
-                  <option value="">Any Price</option>
-                  <option value="500000">$500K+</option>
-                  <option value="700000">$700K+</option>
-                  <option value="1000000">$1M+</option>
-                  <option value="2000000">$2M+</option>
-                  <option value="5000000">$5M+</option>
+                  <option value="500000">$500,000+</option>
+                  <option value="750000">$750,000+</option>
+                  <option value="1000000">$1,000,000+</option>
+                  <option value="1500000">$1,500,000+</option>
+                  <option value="2500000">$2,500,000+</option>
+                  <option value="5000000">$5,000,000+</option>
                 </select>
               </div>
 
-              {/* Bedrooms */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Min Beds
+                <label
+                  htmlFor="search-beds"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]"
+                >
+                  Minimum Bedrooms
                 </label>
                 <select
+                  id="search-beds"
                   value={searchParams.minBeds}
                   onChange={(e) => updateSearchParam('minBeds', e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-amber-500"
-                  aria-label="Select minimum bedrooms"
+                  className="w-full rounded-lg border border-[#c6a769]/45 bg-white px-3 py-2.5 text-sm font-medium text-[#0b1226] focus:border-[#0b1226] focus:outline-none"
                 >
-                  <option value="">Any</option>
-                  <option value="1">1+</option>
-                  <option value="2">2+</option>
-                  <option value="3">3+</option>
-                  <option value="4">4+</option>
-                  <option value="5">5+</option>
+                  <option value="">Any Bedrooms</option>
+                  <option value="2">2+ Bedrooms</option>
+                  <option value="3">3+ Bedrooms</option>
+                  <option value="4">4+ Bedrooms</option>
+                  <option value="5">5+ Bedrooms</option>
                 </select>
               </div>
 
-              {/* Property Type */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Type
+                <label
+                  htmlFor="search-type"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]"
+                >
+                  Property Style
                 </label>
                 <select
+                  id="search-type"
                   value={searchParams.propertyType}
                   onChange={(e) =>
                     updateSearchParam('propertyType', e.target.value)
                   }
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-amber-500"
-                  aria-label="Select property type"
+                  className="w-full rounded-lg border border-[#c6a769]/45 bg-white px-3 py-2.5 text-sm font-medium text-[#0b1226] focus:border-[#0b1226] focus:outline-none"
                 >
-                  <option value="">All Types</option>
-                  {propertyTypes.map((type) => (
+                  <option value="">All Property Styles</option>
+                  {PROPERTY_TYPES.map((type) => (
                     <option key={type} value={type}>
                       {type}
                     </option>
@@ -189,8 +210,7 @@ export default function PropertySearchPage() {
               </div>
             </div>
 
-            {/* Advanced Filters Toggle */}
-            <div className="mb-6 flex items-center justify-between">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
               <button
                 type="button"
                 onClick={() =>
@@ -199,350 +219,220 @@ export default function PropertySearchPage() {
                     showFilters: !prev.showFilters,
                   }))
                 }
-                className="flex items-center space-x-2 font-medium text-amber-600 hover:text-amber-700"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#8f6c2e] hover:text-[#0b1226]"
               >
-                <Sliders className="h-4 w-4" />
-                <span>Advanced Filters</span>
+                <Sliders className="h-4 w-4" aria-hidden />
+                <span>
+                  {filters.showFilters
+                    ? 'Hide Lifestyle Filters'
+                    : 'Show Lifestyle Filters (Golf, Guard-Gated, Pool, 1-Story)'}
+                </span>
               </button>
 
-              <div className="flex space-x-2">
+              <div className="flex flex-wrap gap-3">
                 <button
-                  type="button"
-                  onClick={() => updateSearchParam('view', 'list')}
-                  className={cn(
-                    'rounded-lg px-3 py-2 font-medium transition-colors',
-                    searchParams.view === 'list'
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  )}
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0b1226] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#131e3a]"
                 >
-                  List View
+                  <Search className="h-4 w-4 text-[#d8c58e]" aria-hidden />
+                  Apply &amp; View Live MLS
                 </button>
-                <button
-                  type="button"
-                  onClick={() => updateSearchParam('view', 'map')}
-                  className={cn(
-                    'rounded-lg px-3 py-2 font-medium transition-colors',
-                    searchParams.view === 'map'
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  )}
+                <a
+                  href={BUSINESS.realScoutMapSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#c6a769]/60 px-5 py-2.5 text-sm font-semibold text-[#0b1226] transition hover:bg-[#faf8f4]"
                 >
-                  Map View
-                </button>
+                  Open Interactive Map
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                </a>
               </div>
             </div>
 
-            {/* Advanced Filters */}
             {filters.showFilters && (
-              <div className="mb-6 grid grid-cols-2 gap-4 rounded-lg bg-gray-50 p-4 md:grid-cols-4">
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={filters.golfCourse}
-                    onChange={(e) =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        golfCourse: e.target.checked,
-                      }))
-                    }
-                    className="rounded text-amber-600 focus:ring-amber-500"
-                  />
-                  <span className="text-sm">Golf Course</span>
-                </label>
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={filters.guardGated}
-                    onChange={(e) =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        guardGated: e.target.checked,
-                      }))
-                    }
-                    className="rounded text-amber-600 focus:ring-amber-500"
-                  />
-                  <span className="text-sm">Guard Gated</span>
-                </label>
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={filters.redRockViews}
-                    onChange={(e) =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        redRockViews: e.target.checked,
-                      }))
-                    }
-                    className="rounded text-amber-600 focus:ring-amber-500"
-                  />
-                  <span className="text-sm">Red Rock Views</span>
-                </label>
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={filters.newConstruction}
-                    onChange={(e) =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        newConstruction: e.target.checked,
-                      }))
-                    }
-                    className="rounded text-amber-600 focus:ring-amber-500"
-                  />
-                  <span className="text-sm">New Construction</span>
-                </label>
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={filters.pool}
-                    onChange={(e) =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        pool: e.target.checked,
-                      }))
-                    }
-                    className="rounded text-amber-600 focus:ring-amber-500"
-                  />
-                  <span className="text-sm">Pool</span>
-                </label>
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={filters.mountainViews}
-                    onChange={(e) =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        mountainViews: e.target.checked,
-                      }))
-                    }
-                    className="rounded text-amber-600 focus:ring-amber-500"
-                  />
-                  <span className="text-sm">Mountain Views</span>
-                </label>
+              <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#faf8f4] p-4 sm:grid-cols-3 lg:grid-cols-6">
+                {(
+                  [
+                    ['golfCourse', 'Golf Course'],
+                    ['guardGated', 'Guard-Gated'],
+                    ['redRockViews', 'Red Rock Views'],
+                    ['newConstruction', 'New Construction'],
+                    ['pool', 'Resort Pool'],
+                    ['singleStory', 'Single-Story'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <label
+                    key={key}
+                    className="flex items-center gap-2 text-xs font-medium text-[#0b1226]"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={filters[key]}
+                      onChange={(e) =>
+                        setFilters((prev) => ({
+                          ...prev,
+                          [key]: e.target.checked,
+                        }))
+                      }
+                      className="rounded border-[#c6a769] text-[#0b1226] focus:ring-[#c6a769]"
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
               </div>
             )}
 
-            {/* Search Button */}
-            <div className="text-center">
-              <button
-                type="submit"
-                className="mx-auto flex items-center justify-center space-x-2 rounded-lg bg-amber-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-amber-700"
+            {searchSubmitted && (
+              <div
+                id="active-criteria-banner"
+                className="mt-5 flex scroll-mt-36 flex-col justify-between gap-4 rounded-xl border border-[#c6a769]/45 bg-[#0b1226] p-4 text-sm text-white sm:flex-row sm:items-center"
               >
-                <Search className="h-5 w-5" />
-                <span>Search Properties</span>
-              </button>
-            </div>
+                <div>
+                  <p className="font-semibold text-[#d8c58e]">
+                    Active Search Criteria Applied
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#e2e8f0]">
+                    {searchParams.village || 'All Summerlin Villages'} · Min $
+                    {Number(searchParams.minPrice).toLocaleString()}
+                    {searchParams.minBeds
+                      ? ` · ${searchParams.minBeds}+ Beds`
+                      : ''}
+                    {searchParams.propertyType
+                      ? ` · ${searchParams.propertyType}`
+                      : ''}
+                    {activeFeatureTags.length > 0
+                      ? ` · ${activeFeatureTags.join(', ')}`
+                      : ''}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={BUSINESS.realScoutMapSearchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-[#d8c58e] px-4 py-2 text-xs font-semibold text-[#0b1226] transition hover:bg-[#ebdcb2]"
+                  >
+                    Open in RealScout Map
+                  </a>
+                  <a
+                    href={telHref()}
+                    className="rounded-lg border border-white/35 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0b1226]"
+                  >
+                    Send Criteria to Dr. Jan
+                  </a>
+                </div>
+              </div>
+            )}
           </form>
         </div>
       </section>
 
-      {/* RealScout Home Value Widget Section */}
-      <section className="bg-[#f6f4ef] py-16">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto mb-12 max-w-4xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
-              Las Vegas Homes: Summerlin West Value Estimates
-            </h2>
-            <SectionImage
-              imageId="h3-cma-review"
-              caption="Pair live search with a village-level value check before you tour."
-              className="mb-8"
-            />
-            <p className="mb-8 text-lg text-gray-600">
-              Get instant property value estimates while you search for your
-              dream home
+      {/* Live MLS Results */}
+      <section
+        id="live-mls-results"
+        className="mx-auto max-w-6xl scroll-mt-36 px-4 py-14"
+      >
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
+              RealScout Live MLS Feed
             </p>
+            <h2 className="mt-1 font-serif text-3xl text-[#0b1226] md:text-4xl">
+              Active Summerlin West Residences
+            </h2>
           </div>
-
-          {/* RealScout Home Value Widget */}
-          <div className="mx-auto max-w-2xl rounded-lg bg-white p-6 shadow-lg">
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  '<realscout-home-value agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-home-value>',
-              }}
-            />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
+            <MapPin className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
+            ZIPs {BUSINESS.serviceZipCodes.join(', ')}
           </div>
         </div>
 
-        {/* RealScout Advanced Search Widget */}
-        <div className="mt-12 text-center">
-          <h3 className="mb-6 text-2xl font-bold text-gray-900">
-            Real Estate Listings in Las Vegas — Advanced Tools
-          </h3>
-          <SectionImage
-            imageId="hero-search"
-            caption="Layer filters on live Summerlin West MLS inventory before you tour."
-            className="mx-auto mb-8 max-w-4xl"
+        <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
+          <div
+            dangerouslySetInnerHTML={{
+              __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="${searchParams.minPrice || '500000'}" price-max="5000000" show-filters="true" show-sort="true" show-pagination="true"></realscout-office-listings>`,
+            }}
           />
-          <p className="mb-8 text-lg text-gray-600">
-            Layer filters on top of homes for sale in Las Vegas Summerlin West.
-          </p>
-          <div className="flex justify-center">
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  '<realscout-advanced-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-advanced-search>',
-              }}
-            />
-          </div>
-        </div>
-
-        {/* RealScout Simple Search Widget */}
-        <div className="mt-12 text-center">
-          <h3 className="mb-6 text-2xl font-bold text-gray-900">
-            Quick Property Search
-          </h3>
-          <SectionImage
-            imageId="h3-bedroom"
-            caption="Start with live MLS, then call (702) 842-0410 to schedule showings."
-            className="mx-auto mb-8 max-w-4xl"
-          />
-          <p className="mb-8 text-lg text-gray-600">
-            Start your search with our simple and intuitive search tool
-          </p>
-          <div className="flex justify-center">
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  '<realscout-simple-search agent-encoded-id="QWdlbnQtMjI1MDUw"></realscout-simple-search>',
-              }}
-            />
-          </div>
-
-          {/* Functional Search Buttons */}
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-blue-600 px-6 py-3 text-white transition-colors hover:bg-blue-700"
-            >
-              Search by Price Range
-            </button>
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-green-600 px-6 py-3 text-white transition-colors hover:bg-green-700"
-            >
-              Search by Bedrooms
-            </button>
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-purple-600 px-6 py-3 text-white transition-colors hover:bg-purple-700"
-            >
-              Search by Location
-            </button>
-            <button
-              onClick={() =>
-                window.open(
-                  'https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy',
-                  '_blank',
-                  'noopener,noreferrer'
-                )
-              }
-              className="rounded-lg bg-orange-600 px-6 py-3 text-white transition-colors hover:bg-orange-700"
-            >
-              Search by Property Type
-            </button>
-          </div>
         </div>
       </section>
 
-      {/* Results Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          {/* Results Header */}
-          <div className="mb-8 flex items-center justify-between">
-            <div>
-              <h2 className="mb-2 text-3xl font-bold text-gray-900">
-                Summerlin Homes for Sale — Search Results
+      {/* Dual Advanced Search + Equity Check */}
+      <section className="border-t border-[#c6a769]/25 bg-[#f2efe9] py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid gap-8 lg:grid-cols-2">
+            <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
+              <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
+                RealScout Interactive MLS Search
               </h2>
               <SectionImage
-                imageId="hero-listings"
-                caption="Live Las Vegas real estate listings."
-                className="mb-4 max-w-3xl"
+                imageId="service-luxury-buying"
+                caption="Refine Summerlin West results by school zone, square footage, and lot size."
+                className="mb-6"
               />
-              <p className="text-gray-600">
-                Live Las Vegas real estate listings
-              </p>
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: `<realscout-advanced-search agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-advanced-search>`,
+                }}
+              />
             </div>
 
-            <div className="flex items-center space-x-4">
-              <div className="text-sm text-gray-500">
-                <MapPin className="mr-1 inline-block h-4 w-4" />
-                Summerlin West Area
-              </div>
-              <div className="text-sm text-gray-500">
-                <DollarSign className="mr-1 inline-block h-4 w-4" />
-                Live listings
-              </div>
+            <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
+              <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
+                Check Your Current Home’s Equity
+              </h2>
+              <SectionImage
+                imageId="h3-cma-review"
+                caption="Coordinate selling and purchasing seamlessly with Dr. Jan Duffy."
+                className="mb-6"
+              />
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: `<realscout-home-value agent-encoded-id="${BUSINESS.realScoutAgentId}"></realscout-home-value>`,
+                }}
+              />
             </div>
-          </div>
-
-          <div className="mx-auto max-w-6xl rounded-xl bg-white p-8 shadow-xl">
-            {React.createElement('realscout-office-listings', {
-              'agent-encoded-id': 'QWdlbnQtMjI1MDUw',
-              'sort-order': 'NEWEST',
-              'listing-status': 'For Sale',
-              'property-types': 'SFR,MF,TC',
-              'price-min': '740000',
-              'price-max': '920000',
-            })}
           </div>
         </div>
       </section>
 
-      {/* RealScout Listings Section */}
-      <section className="bg-gray-50 py-16">
-        <div className="container mx-auto px-4">
-          <div className="mb-8 text-center">
-            <h3 className="mb-4 text-3xl font-bold">
-              Homes for Sale in Las Vegas — More Price Ranges
-            </h3>
-            <SectionImage
-              imageId="hero-listings"
-              caption="Browse more live price ranges for Summerlin West."
-              className="mx-auto mb-6 max-w-4xl"
-            />
-            <p className="mx-auto max-w-2xl text-gray-600">
-              Browse real-time property listings with up-to-date MLS data and
-              advanced search capabilities
-            </p>
-          </div>
-          <div className="mx-auto max-w-6xl rounded-xl bg-white p-8 shadow-xl">
-            {React.createElement('realscout-office-listings', {
-              'agent-encoded-id': 'QWdlbnQtMjI1MDUw',
-              'sort-order': 'NEWEST',
-              'listing-status': 'For Sale',
-              'property-types': 'SFR,MF,TC',
-              'price-min': '800000',
-              'price-max': '1000000',
-            })}
-          </div>
+      {/* Search by Specialty */}
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="mb-8 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
+            Popular Summerlin Search Categories
+          </h2>
+          <HeadingPhotoGrid
+            items={[
+              {
+                imageId: 'village-the-ridges',
+                heading: 'Guard-Gated & Custom Estates',
+                text: 'The Ridges, The Summit Club, and Red Rock Country Club estates with unobstructed Red Rock Canyon views.',
+              },
+              {
+                imageId: 'service-new-construction',
+                heading: 'New Construction Collections',
+                text: 'Stonebridge, Grand Park, and Red Point modern floor plans with independent buyer representation.',
+              },
+              {
+                imageId: 'village-sun-city-del-webb',
+                heading: '55+ Active Adult Single-Story',
+                text: 'Sun City Summerlin and Del Webb residences with resort recreation centers, golf, and desert landscaping.',
+              },
+            ]}
+          />
         </div>
       </section>
+
       <ImageCta
-        imageId="hero-search"
-        title="Filter Summerlin West homes, then book a tour"
-        subtitle="Call (702) 842-0410 after you shortlist. Office: 10777 W Twain Ave #333, Las Vegas, NV 89135."
+        imageId="hero-listings"
+        title="Shortlist Your Favorites — Then Tour in Person"
+        subtitle={`Call ${BUSINESS.phoneDisplay} daily 8:00 AM–8:00 PM or connect via ${BUSINESS.gbpName} on Google.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
+        secondary={{
+          href: gbpProfileHref(),
+          label: 'Google Business Profile',
+          external: true,
+        }}
       />
     </div>
   );

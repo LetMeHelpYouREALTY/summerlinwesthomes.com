@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import PageSchema from '@/components/seo/page-schema';
 import { segmentMetadata } from '@/lib/segment-metadata';
 
-export const metadata: Metadata = segmentMetadata(
-  '/amenities',
-  'Las Vegas Homes Near Summerlin West Amenities',
-  'Lifestyle amenities near Summerlin homes for sale—golf, trails, dining, shopping—plan tours around Las Vegas listings that match your routine.',
-);
+export const metadata: Metadata = segmentMetadata('/amenities');
 
-export default function AmenitiesLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  return children;
+export default function AmenitiesLayout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <PageSchema path="/amenities" />
+      {children}
+    </>
+  );
 }

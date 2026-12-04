@@ -1,28 +1,15 @@
 import type { Metadata } from 'next';
+import PageSchema from '@/components/seo/page-schema';
 import AboutSection from '@/components/home-spa/about-section';
+import { segmentMetadata } from '@/lib/segment-metadata';
 
-export const metadata: Metadata = {
-  title: 'About Summerlin West Luxury Real Estate | Local Expertise',
-  description:
-    'Learn about Summerlin West luxury real estate expertise, villages, Las Vegas MLS search support, and how we help buyers and sellers in western Summerlin.',
-  alternates: {
-    canonical: '/about',
-  },
-  openGraph: {
-    title: 'About Summerlin West Luxury Real Estate',
-    description:
-      'Local expertise for Summerlin West homes, estates, and Las Vegas MLS-powered search.',
-    url: '/about',
-    type: 'website',
-  },
-};
+export const metadata: Metadata = segmentMetadata('/about');
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-gray-50">
-      <div className="pt-4 pb-16">
-        <AboutSection />
-      </div>
+    <main className="min-h-screen bg-[#faf8f4]">
+      <PageSchema path="/about" />
+      <AboutSection />
     </main>
   );
 }
