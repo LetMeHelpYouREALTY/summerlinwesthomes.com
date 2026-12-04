@@ -261,6 +261,7 @@ export function ProgressiveOnboarding() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
+                      if (e.nativeEvent.isComposing || e.keyCode === 229) return;
                       triggerQuickStart();
                     }
                   }}

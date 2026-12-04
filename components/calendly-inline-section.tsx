@@ -27,7 +27,7 @@ export default function CalendlyInlineSection({
     if (!parent) return;
     const mount = () => {
       if (!window.Calendly) return false;
-      parent.innerHTML = '';
+      parent.replaceChildren();
       window.Calendly.initInlineWidget({ url, parentElement: parent });
       return true;
     };
