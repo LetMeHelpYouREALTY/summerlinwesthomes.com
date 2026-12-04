@@ -294,7 +294,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question: 'Are HOA fees identical across Summerlin West villages?',
         answer:
-          'No. Properties typically carry the Summerlin master association fee plus a village or sub-association fee (and special tax bills in newer sections). Dr. Jan Duffy verifies exact HOA and special tax bills schedules for every property before you submit an offer.',
+          'No. Properties typically carry the Summerlin master association fee plus a village or sub-association fee (and special tax bills in newer sections). Dr. Jan Duffy verifies the exact HOA and special tax bill schedule for every property before you submit an offer.',
       },
     ],
   },
@@ -317,7 +317,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     aeoEyebrow: 'Compare villages side by side',
     aeoQuestion:
       'How do Summerlin West villages compare on pricing, architecture, HOA layers, and commute access?',
-    aeoAnswer: `Comparing villages by architecture, guard-gate security, master and village HOA fees and any special tax still owed, and proximity to the 215 Beltway or Red Rock Canyon prevents costly mismatches. ${GBP_OFFICE_SUMMARY} provides village-by-recent sales in that village and full HOA breakdowns before you tour.`,
+    aeoAnswer: `Comparing villages by architecture, guard-gate security, master and village HOA fees and any special tax still owed, and proximity to the 215 Beltway or Red Rock Canyon prevents costly mismatches. ${GBP_OFFICE_SUMMARY} provides recent sales for each village and full HOA breakdowns before you tour.`,
     itemListName: 'Summerlin West Village Comparison Factors',
     itemListEntries: [
       'The Ridges — Guard-Gated Custom Estates',

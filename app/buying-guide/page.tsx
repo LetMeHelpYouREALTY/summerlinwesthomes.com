@@ -66,7 +66,7 @@ const BUYING_STEPS = [
     details: [
       'Review comparable closed sales in the exact subdivision',
       'Structure earnest money, inspection windows, and appraisal protections',
-      'Ask for credits from the seller, help with the interest rate, or repair credits',
+      'Ask the seller for closing-cost credits, a rate buydown, or repair credits',
     ],
   },
   {
@@ -77,7 +77,7 @@ const BUYING_STEPS = [
     details: [
       'Complete general, roof, pool, HVAC, and sewer scope inspections',
       'Review Nevada 5-day HOA resale package, CC&Rs, budgets, and reserve studies',
-      'Verify any any special tax still owed, and how it transfers',
+      'Verify any special tax still owed, and how it transfers',
     ],
   },
   {
