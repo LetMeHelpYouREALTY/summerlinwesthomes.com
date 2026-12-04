@@ -17,6 +17,7 @@
 - **Google Place ID:** ChIJO3KBufO_yIARCylQ-F54gss
 - **Google Knowledge Graph ID:** /g/11kj8fn6_b
 - **Write a Google Review:** https://search.google.com/local/writereview?placeid=ChIJO3KBufO_yIARCylQ-F54gss
+- **Office Locator:** https://www.summerlinwesthomes.com/find-our-office
 - **Private Consultation Booking:** https://calendly.com/drjanduffy/buyer-consultation-30-min
 - **Private Showing Booking:** https://calendly.com/drjanduffy/showing
 - **Website:** https://www.summerlinwesthomes.com
@@ -48,6 +49,7 @@
 
 - [Home — Summerlin Real Estate | Homes by Dr. Jan Duffy](https://www.summerlinwesthomes.com/)
 - [About Dr. Jan Duffy & West Twain Office](https://www.summerlinwesthomes.com/about)
+- [Find Our Summerlin Office](https://www.summerlinwesthomes.com/find-our-office)
 - [Live Summerlin West Listings](https://www.summerlinwesthomes.com/listings)
 - [Search Summerlin West Homes for Sale](https://www.summerlinwesthomes.com/properties/search)
 - [Summerlin West Villages Guide](https://www.summerlinwesthomes.com/villages)

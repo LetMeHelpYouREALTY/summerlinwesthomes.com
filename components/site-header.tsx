@@ -55,6 +55,7 @@ const RESOURCES_NAV = [
   { href: '/summerlin-west-market-snapshot', label: 'Market Snapshot' },
   { href: '/mortgage-calculator', label: 'Mortgage Calculator' },
   { href: '/about', label: 'About Dr. Jan Duffy' },
+  { href: '/find-our-office', label: 'Find Our Office' },
 ] as const;
 
 function navItemActive(pathname: string, href: string) {

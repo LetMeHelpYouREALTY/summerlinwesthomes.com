@@ -815,6 +815,46 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
     ],
   },
+  '/find-our-office': {
+    path: '/find-our-office',
+    breadcrumbLabel: 'Find Our Office',
+    schemaType: 'WebPage',
+    title: 'Find Our Summerlin Office | 10777 W Twain Ave #333, Las Vegas',
+    description:
+      'Find Summerlin Real Estate | Homes by Dr. Jan Duffy at 10777 W Twain Ave #333, Las Vegas, NV 89135. Open daily 8:00 AM–8:00 PM. Call (702) 842-0410 for directions.',
+    keywords: [
+      'Summerlin Real Estate office',
+      'Dr. Jan Duffy office Las Vegas',
+      '10777 W Twain Ave',
+      'Summerlin West real estate office',
+      'Las Vegas NV 89135 realtor',
+    ],
+    heroImageId: 'h3-twain-office',
+    faqImageId: 'h3-office',
+    geoFocus: [
+      '10777 W Twain Ave #333',
+      'Las Vegas NV 89135',
+      'Summerlin West',
+      'Downtown Summerlin',
+    ],
+    aeoEyebrow: 'Verified Office Pin · Google Maps Locator',
+    aeoQuestion: 'Where is the Summerlin Real Estate office, and when is it open?',
+    aeoAnswer: `${GBP_OFFICE_SUMMARY}. The verified Google Maps pin is on the Find Our Office page. Call ${BUSINESS.phoneDisplay} before you arrive, or open driving directions from the same page.`,
+    faqs: [
+      {
+        question: 'Where is the Summerlin Real Estate office located?',
+        answer: `${BUSINESS.gbpTitle} is at ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The Google Maps locator on this page uses the verified Business Profile pin.`,
+      },
+      {
+        question: 'What are the office hours?',
+        answer: `The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay} to confirm a private meeting before you drive over.`,
+      },
+      {
+        question: 'How do I get driving directions to the office?',
+        answer: `Use the locator map on this page, or open Google Maps directions to ${BUSINESS.streetAddress}, ${BUSINESS.addressLocality}, ${BUSINESS.addressRegion} ${BUSINESS.postalCode}. The office is near Downtown Summerlin and the 215 Beltway.`,
+      },
+    ],
+  },
 };
 
 export function getRouteSeo(path: string): RouteSeoConfig {

@@ -39,6 +39,7 @@ const AREA_LINKS = [
     label: 'Relocation Planning Guide',
   },
   { href: '/about', label: 'About Dr. Jan Duffy' },
+  { href: '/find-our-office', label: 'Find Our Summerlin Office' },
 ] as const;
 
 export default function SiteFooter() {
