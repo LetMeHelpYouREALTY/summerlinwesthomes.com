@@ -55,7 +55,7 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    template: `%s | ${BUSINESS.gbpTitle}`,
+    template: `%s | ${BUSINESS.gbpName}`,
     default: 'Summerlin West Homes for Sale | Las Vegas',
   },
   description: BUSINESS.description,

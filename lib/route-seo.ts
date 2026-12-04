@@ -52,7 +52,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'WebPage',
     title: 'Summerlin West Homes for Sale | Las Vegas',
     description:
-      'Summerlin West homes for sale, from the 215 Beltway to Red Rock. West Summerlin homes in The Ridges, Red Rock Country Club, Sun City, and Del Webb. Call (702) 842-0410. 10777 W Twain Ave #333, Las Vegas, NV 89135.',
+      'Summerlin West homes for sale from the 215 Beltway to Red Rock. Call (702) 842-0410 for The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
     keywords: [
       'Summerlin West homes for sale',
       'west summerlin homes for sale',
@@ -114,7 +114,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/about',
     breadcrumbLabel: 'About Dr. Jan Duffy',
     schemaType: 'AboutPage',
-    title: 'About Dr. Jan Duffy | Summerlin Real Estate in Las Vegas NV 89135',
+    title: 'About Dr. Jan Duffy, REALTOR®',
     description:
       'Meet Dr. Jan Duffy, REALTOR®, at Berkshire Hathaway HomeServices Nevada Properties. Summerlin West, Las Vegas. Open daily 8 AM–8 PM.',
     keywords: [
@@ -161,7 +161,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'CollectionPage',
     title: 'Summerlin West Homes for Sale',
     description:
-      'View live Summerlin West, The Ridges, and Red Rock Country Club homes for sale updated throughout the day. Represented by Summerlin Real Estate | Homes by Dr. Jan Duffy.',
+      'Live Summerlin West, The Ridges, and Red Rock Country Club homes for sale, updated throughout the day. Represented by Dr. Jan Duffy.',
     keywords: [
       'Summerlin West homes for sale',
       'luxury homes for sale Summerlin',
@@ -200,7 +200,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/properties/search',
     breadcrumbLabel: 'Property Search',
     schemaType: 'SearchResultsPage',
-    title: 'West Summerlin Homes for Sale',
+    title: 'Search Summerlin West Homes',
     description:
       'Search west Summerlin homes for sale by village, price, and bedrooms. Summerlin West homes in The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
     keywords: [
@@ -244,9 +244,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/villages',
     breadcrumbLabel: 'Summerlin Villages',
     schemaType: 'CollectionPage',
-    title: 'Summerlin West Villages Guide | The Ridges, Red Rock CC, Paseos & More',
+    title: 'Summerlin West Villages Guide',
     description:
-      'Explore Summerlin West and premier Summerlin villages: The Ridges, Red Rock Country Club, The Paseos, The Crossing, Stonebridge, Grand Park, and Sun City / Del Webb.',
+      'Explore Summerlin West villages: The Ridges, Red Rock Country Club, The Paseos, The Crossing, Stonebridge, Grand Park, and Sun City / Del Webb.',
     keywords: [
       'Summerlin West villages',
       'The Ridges Summerlin',
@@ -302,9 +302,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/summerlin-west-villages-comparison',
     breadcrumbLabel: 'Villages Comparison',
     schemaType: 'WebPage',
-    title: 'Summerlin West Villages Comparison | Price, HOA, Architecture & Access',
+    title: 'Summerlin West Villages Compared',
     description:
-      'Side-by-side comparison of Summerlin West villages—The Ridges, Red Rock Country Club, The Paseos, The Crossing, Stonebridge, and Sun City—by pricing band, architecture, HOA, and access.',
+      'Compare Summerlin West villages by price, architecture, HOA, and access: The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City.',
     keywords: [
       'compare Summerlin West villages',
       'The Ridges vs Red Rock Country Club',
@@ -351,9 +351,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/market-data',
     breadcrumbLabel: 'Market Data',
     schemaType: 'WebPage',
-    title: 'Summerlin West Real Estate Market Data | Pricing, Inventory & Trends',
+    title: 'Summerlin West Market Data',
     description:
-      'Track Summerlin West real estate pricing tiers, inventory trends, days on market, and neighborhood demand across ZIPs 89134, 89135, 89138, and 89144 with Dr. Jan Duffy.',
+      'Summerlin West pricing tiers, inventory, days on market, and demand across ZIPs 89134, 89135, 89138, and 89144, from Dr. Jan Duffy.',
     keywords: [
       'Summerlin West real estate market data',
       '89135 home prices',
@@ -391,7 +391,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/summerlin-west-market-snapshot',
     breadcrumbLabel: 'Market Snapshot',
     schemaType: 'WebPage',
-    title: 'Summerlin West Market Snapshot | Monthly Luxury Housing Brief',
+    title: 'Summerlin West Market Snapshot',
     description:
       'Current Summerlin West market snapshot: buyer leverage, inventory cadence, luxury pricing considerations, and street-by-street strategy from Dr. Jan Duffy.',
     keywords: [
@@ -430,9 +430,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/home-valuation',
     breadcrumbLabel: 'Home Valuation',
     schemaType: 'WebPage',
-    title: 'Summerlin West Home Valuation | What Is My Summerlin Home Worth?',
+    title: 'Summerlin West Home Valuation',
     description:
-      'Get an instant Summerlin West home value estimate, then a comparison of recent sales on your street from Dr. Jan Duffy (10777 W Twain Ave #333, Las Vegas, NV 89135).',
+      'Get an instant Summerlin West home value estimate, then recent sales on your street from Dr. Jan Duffy in Las Vegas, NV 89135.',
     keywords: [
       'Summerlin West home valuation',
       'what is my Summerlin home worth',
@@ -473,9 +473,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/sell-your-home',
     breadcrumbLabel: 'Sell Your Home',
     schemaType: 'WebPage',
-    title: 'Sell Your Summerlin West Luxury Home | Dr. Jan Duffy, REALTOR®',
+    title: 'Sell Your Summerlin West Home',
     description:
-      'List your Summerlin West, The Ridges, or Red Rock Country Club home with Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties. Strategic pricing, luxury media, and a secure lockbox.',
+      'List your Summerlin West, The Ridges, or Red Rock Country Club home with Dr. Jan Duffy. Strategic pricing, luxury media, secure lockbox.',
     keywords: [
       'sell my Summerlin West home',
       'Summerlin luxury listing agent',
@@ -540,9 +540,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/buying-guide',
     breadcrumbLabel: 'Buying Guide',
     schemaType: 'WebPage',
-    title: 'Summerlin West Home Buying Guide | Resale, New Construction & 55+',
+    title: 'Summerlin West Home Buying Guide',
     description:
-      'Step-by-step guide to buying a home in Summerlin West, The Ridges, Red Rock Country Club, or new construction villages. Independent buyer representation by Dr. Jan Duffy.',
+      'Step-by-step guide to buying in Summerlin West, The Ridges, Red Rock Country Club, or new construction villages. Independent buyer representation.',
     keywords: [
       'Summerlin West home buying guide',
       'buying new construction Summerlin West',
@@ -609,9 +609,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/mortgage-calculator',
     breadcrumbLabel: 'Mortgage Calculator',
     schemaType: 'WebApplication',
-    title: 'Summerlin West Mortgage Calculator | Estimate PITI, HOA & Jumbo Payments',
+    title: 'Summerlin Mortgage Calculator',
     description:
-      'Calculate monthly mortgage payments for Summerlin West luxury homes including principal, interest, Clark County property taxes, homeowners insurance, and Summerlin HOA dues.',
+      'Estimate monthly payments for Summerlin West luxury homes: principal, interest, Clark County property tax, insurance, and Summerlin HOA dues.',
     keywords: [
       'Summerlin West mortgage calculator',
       'Las Vegas jumbo mortgage calculator',
@@ -646,9 +646,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/schools',
     breadcrumbLabel: 'Schools',
     schemaType: 'WebPage',
-    title: 'Schools Serving Summerlin West Las Vegas | Public, Charter & Private Options',
+    title: 'Schools Near Summerlin West',
     description:
-      'Directory of Clark County School District public campuses, charter options, and private academies near Summerlin West—including Palo Verde High School, Faith Lutheran, and The Meadows School.',
+      'Public, charter, and private schools near Summerlin West, including Palo Verde High School, Faith Lutheran, and The Meadows School.',
     keywords: [
       'schools serving Summerlin West',
       'Palo Verde High School Summerlin',
@@ -694,9 +694,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/amenities',
     breadcrumbLabel: 'Amenities',
     schemaType: 'WebPage',
-    title: 'Summerlin West Amenities | Golf, Red Rock Canyon, Trails & Downtown Summerlin',
+    title: 'Summerlin West Amenities & Golf',
     description:
-      'Explore Summerlin West lifestyle amenities: 200+ miles of trails, Red Rock Canyon, Bear’s Best and Red Rock Country Club golf, Downtown Summerlin dining, and Las Vegas Ballpark.',
+      'Summerlin West amenities: 200+ miles of trails, Red Rock Canyon, Bear’s Best and Red Rock Country Club golf, and Downtown Summerlin dining.',
     keywords: [
       'Summerlin West amenities',
       'Downtown Summerlin dining shopping',
@@ -748,9 +748,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/transportation',
     breadcrumbLabel: 'Transportation',
     schemaType: 'WebPage',
-    title: 'Summerlin West Transportation & Commutes | 215 Beltway & Harry Reid Airport',
+    title: 'Summerlin West Transportation',
     description:
-      'Drive times and commute corridors from Summerlin West to the 215 Beltway, Summerlin Parkway, West Charleston, Las Vegas Strip, Downtown Las Vegas, and Harry Reid International Airport (LAS).',
+      'Drive times from Summerlin West to the 215 Beltway, Summerlin Parkway, the Las Vegas Strip, Downtown, and Harry Reid Airport (LAS).',
     keywords: [
       'Summerlin West commute times',
       '215 Beltway Summerlin',
@@ -787,9 +787,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/summerlin-west-schools-commute-amenities',
     breadcrumbLabel: 'Relocation & Lifestyle Guide',
     schemaType: 'WebPage',
-    title: 'Summerlin West Relocation Guide | Schools, Commutes & Amenities',
+    title: 'Summerlin West Relocation Guide',
     description:
-      'Comprehensive Summerlin West relocation and lifestyle briefing covering campus proximity, 215 Beltway commutes, Harry Reid Airport access, Red Rock Canyon, and Downtown Summerlin.',
+      'Summerlin West relocation briefing: campus proximity, 215 Beltway commutes, Harry Reid Airport access, Red Rock Canyon, and Downtown Summerlin.',
     keywords: [
       'relocating to Summerlin West',
       'Summerlin West schools commute amenities',
@@ -828,9 +828,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/find-our-office',
     breadcrumbLabel: 'Find Our Office',
     schemaType: 'ContactPage',
-    title: 'Summerlin Real Estate Office | Las Vegas',
+    title: 'Find Our Office in Las Vegas',
     description:
-      'Summerlin Real Estate | Homes by Dr. Jan Duffy is at 10777 W Twain Ave #333, Las Vegas, NV 89135 (36.1234609, -115.3267013). Open daily 8:00 AM–8:00 PM. Call (702) 842-0410.',
+      'Summerlin Real Estate | Homes by Dr. Jan Duffy, 10777 W Twain Ave #333, Las Vegas, NV 89135. Open daily 8:00 AM–8:00 PM. Call (702) 842-0410.',
     keywords: [
       'Summerlin Real Estate office',
       'Dr. Jan Duffy office Las Vegas',
@@ -890,9 +890,9 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/summerlin-in-3d',
     breadcrumbLabel: 'Summerlin in 3D',
     schemaType: 'WebPage',
-    title: 'Summerlin West in 3D | Office, Downtown Summerlin, Red Rock Canyon',
+    title: 'Summerlin West 3D Tour',
     description:
-      'Photorealistic 3D tour from Summerlin Real Estate | Homes by Dr. Jan Duffy at 10777 W Twain Ave #333, Las Vegas, NV 89135 (36.1234609, -115.3267013) to Downtown Summerlin and the Red Rock Canyon Visitor Center. Call (702) 842-0410.',
+      'Photorealistic 3D tour of Summerlin West from the office at 10777 W Twain Ave #333, Las Vegas, NV 89135, to Downtown and Red Rock Canyon.',
     keywords: [
       'Summerlin West 3D map',
       'Downtown Summerlin map',
