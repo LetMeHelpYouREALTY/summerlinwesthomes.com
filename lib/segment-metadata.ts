@@ -59,7 +59,6 @@ export function segmentMetadata(
       'geo.placename': BUSINESS.geoPlacename,
       'geo.position': `${BUSINESS.latitude};${BUSINESS.longitude}`,
       ICBM: `${BUSINESS.latitude}, ${BUSINESS.longitude}`,
-      'business:contact_data:street_address': BUSINESS.streetAddress,
       'business:contact_data:locality': BUSINESS.addressLocality,
       'business:contact_data:region': BUSINESS.addressRegion,
       'business:contact_data:postal_code': BUSINESS.postalCode,
