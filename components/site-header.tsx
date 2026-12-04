@@ -4,44 +4,58 @@ import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Home, Menu, Phone, X } from 'lucide-react';
+import {
+  ChevronDown,
+  ExternalLink,
+  Home,
+  MapPin,
+  Menu,
+  Phone,
+  X,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { BUSINESS, telHref } from '@/lib/business';
+import {
+  BUSINESS,
+  formattedAddress,
+  gbpProfileHref,
+  telHref,
+} from '@/lib/business';
 
-/** Deepest brand navy + champagne — aligned with hero (`#0b1231`, `#d8c58e`) */
 const brand = {
-  navy: '#0b1231',
-  navyMid: '#101c49',
+  navy: '#0b1226',
+  navyMid: '#131e3a',
   gold: '#d8c58e',
-  goldHover: '#e8d5a3',
+  goldHover: '#ebdcb2',
   goldMuted: 'rgba(216, 197, 142, 0.35)',
 } as const;
 
 const PRIMARY_NAV = [
   { href: '/', label: 'Home' },
-  { href: '/properties/search', label: 'Search' },
   { href: '/listings', label: 'Listings' },
+  { href: '/properties/search', label: 'Search' },
   { href: '/villages', label: 'Villages' },
   { href: '/market-data', label: 'Market Data' },
 ] as const;
 
 const NEIGHBORHOOD_NAV = [
+  { href: '/summerlin-west-villages-comparison', label: 'Compare Villages' },
+  { href: '/amenities', label: 'Amenities & Golf' },
   { href: '/schools', label: 'Schools' },
-  { href: '/amenities', label: 'Amenities' },
   { href: '/transportation', label: 'Transportation' },
+  {
+    href: '/summerlin-west-schools-commute-amenities',
+    label: 'Relocation Guide',
+  },
 ] as const;
 
 const RESOURCES_NAV = [
-  { href: '/home-valuation', label: 'Home Value' },
   { href: '/sell-your-home', label: 'Sell Your Home' },
-  { href: '/mortgage-calculator', label: 'Mortgage' },
+  { href: '/home-valuation', label: 'Home Valuation' },
   { href: '/buying-guide', label: 'Buying Guide' },
-  { href: '/about', label: 'About' },
+  { href: '/summerlin-west-market-snapshot', label: 'Market Snapshot' },
+  { href: '/mortgage-calculator', label: 'Mortgage Calculator' },
+  { href: '/about', label: 'About Dr. Jan Duffy' },
 ] as const;
-
-const CALENDLY_TOUR = BUSINESS.calendlyUrl;
-const SITE_PHONE_DISPLAY = BUSINESS.phoneDisplay;
-const SITE_PHONE_TEL = telHref();
 
 function navItemActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
@@ -50,7 +64,7 @@ function navItemActive(pathname: string, href: string) {
 
 function groupHasActive(
   pathname: string,
-  items: readonly { href: string }[]
+  items: readonly { href: string }[],
 ) {
   return items.some((item) => navItemActive(pathname, item.href));
 }
@@ -80,10 +94,10 @@ function NavDropdown({
       <button
         type="button"
         className={cn(
-          'flex items-center gap-1 border-b-2 pb-1 text-sm font-medium transition-colors duration-150 xl:text-base',
+          'flex items-center gap-1 border-b-2 pb-1 text-sm font-medium transition-colors duration-150',
           open || active
             ? 'border-[color:var(--hdr-gold)] text-[color:var(--hdr-gold)]'
-            : 'border-transparent text-white/85 hover:border-[color:var(--hdr-gold-muted)] hover:text-[color:var(--hdr-gold-hover)]'
+            : 'border-transparent text-white/85 hover:border-[color:var(--hdr-gold-muted)] hover:text-[color:var(--hdr-gold-hover)]',
         )}
         aria-expanded={open ? 'true' : 'false'}
         aria-haspopup="true"
@@ -93,19 +107,18 @@ function NavDropdown({
         <ChevronDown
           className={cn(
             'h-4 w-4 transition-transform duration-200',
-            open && 'rotate-180'
+            open && 'rotate-180',
           )}
           aria-hidden
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 min-w-[13.5rem] pt-2">
+        <div className="absolute left-0 top-full z-50 min-w-[14.5rem] pt-2">
           <div
-            className="rounded-xl border py-1 shadow-xl"
+            className="rounded-xl border py-1.5 shadow-2xl"
             style={{
               backgroundColor: brand.navyMid,
               borderColor: brand.goldMuted,
-              boxShadow: '0 20px 40px -12px rgb(0 0 0 / 0.45)',
             }}
           >
             {items.map((item) => {
@@ -119,7 +132,7 @@ function NavDropdown({
                     'block px-4 py-2.5 text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-white/10 text-[color:var(--hdr-gold)]'
-                      : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]'
+                      : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]',
                   )}
                   onClick={() => setOpenId(null)}
                 >
@@ -135,12 +148,12 @@ function NavDropdown({
 }
 
 export default function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = usePathname() || '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [desktopMenuOpen, setDesktopMenuOpen] = useState<string | null>(null);
   const desktopNavCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null
+    null,
   );
 
   const cancelDesktopNavCloseTimer = () => {
@@ -154,7 +167,7 @@ export default function SiteHeader() {
     cancelDesktopNavCloseTimer();
     desktopNavCloseTimerRef.current = setTimeout(
       () => setDesktopMenuOpen(null),
-      200
+      200,
     );
   };
 
@@ -194,41 +207,67 @@ export default function SiteHeader() {
       className={cn(
         'sticky top-0 z-50 w-full border-b transition-[box-shadow,background-color,border-color] duration-300',
         isScrolled
-          ? 'border-[color:var(--hdr-gold-muted)] shadow-[0_12px_40px_-12px_rgba(11,18,49,0.55)]'
-          : 'border-transparent shadow-none'
+          ? 'border-[color:var(--hdr-gold-muted)] shadow-[0_12px_40px_-12px_rgba(11,18,38,0.65)]'
+          : 'border-[#d8c58e]/20 shadow-none',
       )}
     >
+      {/* Verified GBP Utility Bar */}
+      <div className="hidden border-b border-white/10 bg-[#070c1a] text-[12px] text-white/80 lg:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[#d8c58e]" aria-hidden />
+              {formattedAddress()}
+            </span>
+            <span className="text-white/30">·</span>
+            <span>{BUSINESS.hoursLabel}</span>
+            <span className="text-white/30">·</span>
+            <span>{BUSINESS.brokerage}</span>
+          </div>
+          <a
+            href={gbpProfileHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#d8c58e] transition hover:text-[#ebdcb2]"
+          >
+            <span>Verified Google Business Profile</span>
+            <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
+        </div>
+      </div>
+
       <div
         className={cn(
           'backdrop-blur-md transition-[background-color] duration-300',
-          isScrolled ? 'bg-[color:var(--hdr-navy)]/98' : 'bg-[color:var(--hdr-navy)]/92'
+          isScrolled
+            ? 'bg-[color:var(--hdr-navy)]/98'
+            : 'bg-[color:var(--hdr-navy)]/94',
         )}
       >
-        <div className="container mx-auto px-4">
-          <div className="flex h-[4.25rem] items-center justify-between sm:h-20">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="flex h-[4.25rem] items-center justify-between sm:h-[4.75rem]">
             <Link
               href="/"
               prefetch={false}
               className="flex min-w-0 items-center gap-3"
             >
               <div
-                className="shrink-0 rounded-xl border border-[#d8c58e]/40 p-2 shadow-md"
+                className="shrink-0 rounded-xl border border-[#d8c58e]/50 p-2 shadow-md"
                 style={{
-                  background: `linear-gradient(135deg, ${brand.gold} 0%, #c4a86a 100%)`,
-                  boxShadow: '0 6px 20px -6px rgba(216, 197, 142, 0.45)',
+                  background: `linear-gradient(135deg, ${brand.gold} 0%, #b89452 100%)`,
                 }}
               >
-                <Home className="h-6 w-6 text-[color:var(--hdr-navy)]" />
+                <Home className="h-5 w-5 text-[color:var(--hdr-navy)]" />
               </div>
               <div className="min-w-0 text-left">
-                <p className="truncate text-lg font-bold tracking-tight text-white sm:text-xl">
-                  Summerlin West
+                <p className="truncate font-serif text-base tracking-tight text-white sm:text-lg">
+                  {BUSINESS.gbpName}
                 </p>
                 <p
-                  className="truncate text-[11px] font-medium uppercase tracking-[0.12em] sm:text-xs"
+                  className="truncate text-[10px] font-semibold uppercase tracking-[0.16em] sm:text-[11px]"
                   style={{ color: brand.gold }}
                 >
-                  Luxury Real Estate
+                  Homes by {BUSINESS.agentName}
                 </p>
               </div>
             </Link>
@@ -248,10 +287,10 @@ export default function SiteHeader() {
                     prefetch={false}
                     onMouseEnter={() => setDesktopMenuOpen(null)}
                     className={cn(
-                      'border-b-2 pb-1 text-sm font-medium transition-colors duration-150 xl:text-base',
+                      'border-b-2 pb-1 text-sm font-medium transition-colors duration-150',
                       active
                         ? 'border-[color:var(--hdr-gold)] text-[color:var(--hdr-gold)]'
-                        : 'border-transparent text-white/85 hover:border-[color:var(--hdr-gold-muted)] hover:text-[color:var(--hdr-gold-hover)]'
+                        : 'border-transparent text-white/85 hover:border-[color:var(--hdr-gold-muted)] hover:text-[color:var(--hdr-gold-hover)]',
                     )}
                   >
                     {item.label}
@@ -260,7 +299,7 @@ export default function SiteHeader() {
               })}
               <NavDropdown
                 id="area"
-                label="Area"
+                label="Communities"
                 items={NEIGHBORHOOD_NAV}
                 pathname={pathname}
                 openId={desktopMenuOpen}
@@ -268,7 +307,7 @@ export default function SiteHeader() {
               />
               <NavDropdown
                 id="resources"
-                label="Resources"
+                label="Advisory"
                 items={RESOURCES_NAV}
                 pathname={pathname}
                 openId={desktopMenuOpen}
@@ -278,27 +317,23 @@ export default function SiteHeader() {
 
             <div className="hidden items-center gap-4 lg:flex">
               <a
-                href={SITE_PHONE_TEL}
+                href={telHref()}
                 className="flex items-center gap-2 text-white/90 transition-colors hover:text-[color:var(--hdr-gold-hover)]"
               >
                 <Phone
                   className="h-4 w-4 shrink-0 text-[color:var(--hdr-gold)]"
                   aria-hidden
                 />
-                <span className="text-sm font-semibold tabular-nums xl:text-base">
-                  {SITE_PHONE_DISPLAY}
+                <span className="text-sm font-semibold tabular-nums">
+                  {BUSINESS.phoneDisplay}
                 </span>
               </a>
               <a
-                href={CALENDLY_TOUR}
+                href={BUSINESS.gbpAppointmentUrl}
                 data-calendly-popup="page"
-                className="rounded-lg px-4 py-2 text-sm font-semibold text-[color:var(--hdr-navy)] shadow-md transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 xl:text-base"
-                style={{
-                  backgroundColor: brand.gold,
-                  boxShadow: '0 4px 14px -4px rgba(216, 197, 142, 0.55)',
-                }}
+                className="rounded-lg bg-[#d8c58e] px-4 py-2 text-sm font-semibold text-[#0b1226] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#ebdcb2]"
               >
-                Schedule Tour
+                Book Consult
               </a>
             </div>
 
@@ -324,7 +359,7 @@ export default function SiteHeader() {
       {mobileOpen && (
         <div
           id="site-mobile-nav"
-          className="fixed inset-x-0 bottom-0 top-[4.25rem] z-50 flex flex-col border-t sm:top-20"
+          className="fixed inset-x-0 bottom-0 top-[4.25rem] z-50 flex flex-col border-t sm:top-[4.75rem]"
           style={{
             backgroundColor: brand.navy,
             borderColor: brand.goldMuted,
@@ -346,7 +381,7 @@ export default function SiteHeader() {
                       'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
                       active
                         ? 'bg-white/10 text-[color:var(--hdr-gold)]'
-                        : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]'
+                        : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]',
                     )}
                   >
                     {item.label}
@@ -359,7 +394,7 @@ export default function SiteHeader() {
               className="mb-2 mt-6 px-4 text-[11px] font-semibold uppercase tracking-[0.14em]"
               style={{ color: brand.gold }}
             >
-              Area
+              Communities
             </p>
             <div className="space-y-1">
               {NEIGHBORHOOD_NAV.map((item) => {
@@ -373,7 +408,7 @@ export default function SiteHeader() {
                       'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
                       active
                         ? 'bg-white/10 text-[color:var(--hdr-gold)]'
-                        : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]'
+                        : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]',
                     )}
                   >
                     {item.label}
@@ -386,7 +421,7 @@ export default function SiteHeader() {
               className="mb-2 mt-6 px-4 text-[11px] font-semibold uppercase tracking-[0.14em]"
               style={{ color: brand.gold }}
             >
-              Resources
+              Advisory
             </p>
             <div className="space-y-1">
               {RESOURCES_NAV.map((item) => {
@@ -400,13 +435,30 @@ export default function SiteHeader() {
                       'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
                       active
                         ? 'bg-white/10 text-[color:var(--hdr-gold)]'
-                        : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]'
+                        : 'text-white/90 hover:bg-white/5 hover:text-[color:var(--hdr-gold-hover)]',
                     )}
                   >
                     {item.label}
                   </Link>
                 );
               })}
+            </div>
+
+            <div className="mt-6 rounded-xl border border-[#d8c58e]/30 bg-white/5 p-4 text-xs text-white/80">
+              <p className="font-semibold text-[#d8c58e]">
+                {BUSINESS.gbpTitle}
+              </p>
+              <p className="mt-1">{formattedAddress()}</p>
+              <p className="mt-0.5">{BUSINESS.hoursLabel}</p>
+              <a
+                href={gbpProfileHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 font-semibold text-[#d8c58e] underline"
+              >
+                Open Google Business Profile
+                <ExternalLink className="h-3 w-3" aria-hidden />
+              </a>
             </div>
           </nav>
 
@@ -418,19 +470,18 @@ export default function SiteHeader() {
             }}
           >
             <a
-              href={SITE_PHONE_TEL}
+              href={telHref()}
               className="mb-3 flex items-center justify-center gap-2 font-semibold text-white"
             >
               <Phone className="h-5 w-5 text-[color:var(--hdr-gold)]" />
-              {SITE_PHONE_DISPLAY}
+              {BUSINESS.phoneDisplay}
             </a>
             <a
-              href={CALENDLY_TOUR}
+              href={BUSINESS.gbpAppointmentUrl}
               data-calendly-popup="page"
-              className="flex w-full items-center justify-center rounded-xl py-3.5 text-base font-semibold text-[color:var(--hdr-navy)] transition-transform active:scale-[0.98]"
-              style={{ backgroundColor: brand.gold }}
+              className="flex w-full items-center justify-center rounded-xl bg-[#d8c58e] py-3.5 text-base font-semibold text-[#0b1226] transition-transform active:scale-[0.98]"
             >
-              Schedule Tour
+              Book 30-Min Consultation
             </a>
           </div>
         </div>

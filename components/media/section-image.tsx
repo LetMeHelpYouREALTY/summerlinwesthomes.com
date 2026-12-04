@@ -18,7 +18,9 @@ export default function SectionImage({
   const src = imageSrc(imageId);
 
   return (
-    <figure className={`overflow-hidden rounded-2xl shadow-xl ${className}`.trim()}>
+    <figure
+      className={`overflow-hidden rounded-2xl border border-[#c6a769]/35 bg-[#0b1226] shadow-lg ${className}`.trim()}
+    >
       <div className="relative aspect-[16/9] w-full">
         <Image
           src={src}
@@ -30,7 +32,7 @@ export default function SectionImage({
         />
       </div>
       {caption ? (
-        <figcaption className="bg-[#0b1231] px-4 py-3 text-sm text-white/85">
+        <figcaption className="border-t border-[#d8c58e]/25 bg-[#0b1226] px-4 py-3 text-xs font-medium tracking-wide text-white/85 md:text-sm">
           {caption}
         </figcaption>
       ) : null}

@@ -1,27 +1,44 @@
 import Link from 'next/link';
+import { ExternalLink, Navigation, Phone, Star } from 'lucide-react';
 import GbpEngagement from '@/components/gbp/gbp-engagement';
 import GoogleMapEmbed from '@/components/gbp/google-map-embed';
 import {
   BUSINESS,
+  GBP_SERVICES,
+  directionsHref,
   formattedAddress,
+  gbpProfileHref,
   telHref,
 } from '@/lib/business';
 
 const BUYER_LINKS = [
-  { href: '/properties/search', label: 'Search Summerlin West homes for sale' },
-  { href: '/listings', label: 'Featured Summerlin West listings' },
-  { href: '/buying-guide', label: 'Las Vegas home buying guide' },
-  { href: '/home-valuation', label: 'Summerlin West home value context' },
-  { href: '/mortgage-calculator', label: 'Mortgage payment calculator' },
+  { href: '/listings', label: 'Summerlin West Luxury Listings' },
+  { href: '/properties/search', label: 'Search Homes by Village & Price' },
+  { href: '/buying-guide', label: 'Summerlin West Home Buying Guide' },
+  { href: '/home-valuation', label: 'Summerlin West Home Valuation' },
+  { href: '/sell-your-home', label: 'Sell Your Summerlin Home' },
+  { href: '/mortgage-calculator', label: 'Luxury Mortgage Calculator' },
 ] as const;
 
 const AREA_LINKS = [
-  { href: '/villages', label: 'Luxury villages in Summerlin West' },
-  { href: '/amenities', label: 'Golf, recreation, and Summerlin amenities' },
-  { href: '/schools', label: 'Schools serving Summerlin West' },
-  { href: '/transportation', label: 'Transportation and Las Vegas access' },
-  { href: '/market-data', label: 'Summerlin West real estate market data' },
-  { href: '/sell-your-home', label: 'Sell your Summerlin home' },
+  { href: '/villages', label: 'Summerlin West Villages Guide' },
+  {
+    href: '/summerlin-west-villages-comparison',
+    label: 'Compare Summerlin West Villages',
+  },
+  { href: '/market-data', label: 'Summerlin West Market Data' },
+  {
+    href: '/summerlin-west-market-snapshot',
+    label: 'Monthly Market Snapshot',
+  },
+  { href: '/amenities', label: 'Golf, Dining & Red Rock Amenities' },
+  { href: '/schools', label: 'Schools Serving Summerlin West' },
+  { href: '/transportation', label: 'Commutes & Harry Reid Airport' },
+  {
+    href: '/summerlin-west-schools-commute-amenities',
+    label: 'Relocation Planning Guide',
+  },
+  { href: '/about', label: 'About Dr. Jan Duffy' },
 ] as const;
 
 export default function SiteFooter() {
@@ -30,47 +47,100 @@ export default function SiteFooter() {
   return (
     <footer>
       <GbpEngagement />
-      <div className="bg-[#050b25] px-4 py-12 text-white">
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="border-t border-[#d8c58e]/20 bg-[#070c1a] px-4 py-14 text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h2 className="mb-3 text-lg font-semibold text-[#d8c58e]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d8c58e]">
+              {BUSINESS.primaryCategory} · Clark County, NV
+            </p>
+            <h2 className="mt-2 font-serif text-xl text-white">
               {BUSINESS.gbpTitle}
             </h2>
-            <p className="text-sm leading-relaxed text-white/80">
+            <p className="mt-3 text-sm leading-relaxed text-white/80">
               {formattedAddress()}
               <br />
-              <a href={telHref()} className="font-semibold text-white">
+              <a
+                href={telHref()}
+                className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#d8c58e] hover:underline"
+              >
+                <Phone className="h-3.5 w-3.5" aria-hidden />
                 {BUSINESS.phoneDisplay}
               </a>
               <br />
               Hours: {BUSINESS.hoursLabel}
             </p>
+            <div className="mt-4 flex flex-col gap-2 text-xs font-semibold">
+              <a
+                href={gbpProfileHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#d8c58e] hover:underline"
+              >
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                Verified Google Business Profile
+              </a>
+              <a
+                href={directionsHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/85 hover:text-[#d8c58e]"
+              >
+                <Navigation className="h-3.5 w-3.5" aria-hidden />
+                Get Directions to 10777 W Twain Ave #333
+              </a>
+              <a
+                href={BUSINESS.newReviewUri}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/85 hover:text-[#d8c58e]"
+              >
+                <Star className="h-3.5 w-3.5" aria-hidden />
+                Write a Google Review
+              </a>
+            </div>
+            <p className="mt-4 text-xs text-white/65">
+              ZIP Codes Served: {BUSINESS.serviceZipCodes.join(' · ')}
+            </p>
           </div>
+
           <div>
-            <h3 className="mb-3 font-semibold">Buyer tools</h3>
+            <h3 className="mb-3 font-serif text-lg text-[#d8c58e]">
+              Client Services
+            </h3>
             <ul className="space-y-2 text-sm">
               {BUYER_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     prefetch={false}
-                    className="text-white/75 hover:text-white"
+                    className="text-white/80 transition hover:text-[#d8c58e]"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
+            <h4 className="mb-2 mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-[#d8c58e]">
+              GBP Specialties
+            </h4>
+            <ul className="space-y-1 text-xs text-white/70">
+              {GBP_SERVICES.map((service) => (
+                <li key={service.id}>{service.name}</li>
+              ))}
+            </ul>
           </div>
+
           <div>
-            <h3 className="mb-3 font-semibold">Area guides</h3>
+            <h3 className="mb-3 font-serif text-lg text-[#d8c58e]">
+              Summerlin Guides
+            </h3>
             <ul className="space-y-2 text-sm">
               {AREA_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     prefetch={false}
-                    className="text-white/75 hover:text-white"
+                    className="text-white/80 transition hover:text-[#d8c58e]"
                   >
                     {item.label}
                   </Link>
@@ -78,32 +148,50 @@ export default function SiteFooter() {
               ))}
             </ul>
           </div>
+
           <div>
-            <h3 className="mb-3 font-semibold">Visit the office</h3>
+            <h3 className="mb-3 font-serif text-lg text-[#d8c58e]">
+              Visit Our Summerlin Office
+            </h3>
             <GoogleMapEmbed />
           </div>
         </div>
-        <div className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-center text-xs text-white/70">
-          <p>
-            {BUSINESS.shortName} by {BUSINESS.agentName}. © {year}
+
+        <div className="mx-auto mt-12 max-w-6xl border-t border-white/10 pt-6 text-center text-xs text-white/70">
+          <p className="font-medium text-white/85">
+            {BUSINESS.gbpTitle} · {BUSINESS.brokerage} · NV License{' '}
+            {BUSINESS.license} · © {year}
           </p>
-          <p className="mt-1">
-            {BUSINESS.brokerage} since September 2008 · License {BUSINESS.license}
-          </p>
-          <p className="mt-3">
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={BUSINESS.calendlyUrl}
+              href={BUSINESS.gbpAppointmentUrl}
               data-calendly-popup="page"
               className="font-semibold text-[#d8c58e] underline-offset-2 hover:underline"
             >
-              Schedule time with me
+              Book a 30-Min Consultation
+            </a>
+            <span className="text-white/30">·</span>
+            <a
+              href={gbpProfileHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#d8c58e] underline-offset-2 hover:underline"
+            >
+              Google Business Profile
+            </a>
+            <span className="text-white/30">·</span>
+            <a
+              href="/llms.txt"
+              className="text-white/70 underline-offset-2 hover:text-white hover:underline"
+            >
+              AI / LLMs Directory
             </a>
           </p>
-          <p className="mx-auto mt-4 max-w-4xl leading-relaxed">
-            Listing information is provided by participating brokers and is
-            deemed reliable but not guaranteed. Buyers should verify square
-            footage, taxes, HOA dues, and all facts with independent sources.
-            Equal Housing Opportunity.
+          <p className="mx-auto mt-4 max-w-4xl leading-relaxed text-white/60">
+            Listing information is provided by participating Las Vegas REALTORS®
+            MLS brokers and is deemed reliable but not guaranteed. Buyers should
+            independently verify square footage, property taxes, HOA/SID-LID
+            assessments, and school zoning. Equal Housing Opportunity.
           </p>
         </div>
       </div>

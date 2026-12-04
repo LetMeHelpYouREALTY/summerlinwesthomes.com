@@ -36,22 +36,24 @@ export default function HeadingPhotoGrid({
         return (
           <article
             key={item.heading}
-            className="overflow-hidden rounded-2xl border border-[#d8c58e]/40 bg-white shadow-lg"
+            className="group overflow-hidden rounded-2xl border border-[#c6a769]/35 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#c6a769]/70 hover:shadow-lg"
           >
-            <div className="relative aspect-[16/9]">
+            <div className="relative aspect-[16/9] overflow-hidden bg-[#0b1226]">
               <Image
                 src={imageSrc(item.imageId)}
                 alt={meta.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
-            <div className="p-5">
-              <h3 className="mb-2 text-xl font-semibold text-[#050b25]">
+            <div className="p-6">
+              <h3 className="mb-2 font-serif text-xl font-normal text-[#0b1226]">
                 {item.heading}
               </h3>
-              <p className="text-sm text-gray-700">{item.text}</p>
+              <p className="text-sm leading-relaxed text-[#475569]">
+                {item.text}
+              </p>
             </div>
           </article>
         );

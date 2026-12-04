@@ -1,142 +1,91 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #f8f7f4;
-  --foreground: #111827;
+  --background: #faf8f4;
+  --foreground: #0b1226;
+  --surface-ivory: #faf8f4;
+  --surface-stone: #f2efe9;
+  --navy-obsidian: #0b1226;
+  --navy-royal: #131e3a;
+  --gold-champagne: #d8c58e;
+  --gold-burnished: #9b7736;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-marcellus), Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: #faf8f4;
+    color: #0b1226;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.008em;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-marcellus), Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+  }
+
+  section {
+    scroll-margin-top: 96px;
   }
 }
 
-body {
-  background: var(--background);
-  color: #0f172a;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  letter-spacing: 0.01em;
-  line-height: 1.65;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: Georgia, 'Times New Roman', serif;
-  letter-spacing: -0.02em;
-  color: #050b25;
-  line-height: 1.15;
-}
-
-h1 {
-  font-size: clamp(2rem, 3.5vw, 4rem);
-}
-
-h2 {
-  font-size: clamp(1.6rem, 2.6vw, 3rem);
-}
-
-h3 {
-  font-size: clamp(1.3rem, 2vw, 2.1rem);
-}
-
-p {
-  color: #1f2937;
-}
-
-section {
-  scroll-margin-top: 96px;
-}
-
-.rounded-lg,
-.rounded-xl,
-.rounded-2xl {
-  border-radius: 1rem;
-}
-
-.shadow-lg,
-.shadow-xl,
-.shadow-2xl {
-  box-shadow: 0 14px 32px -18px rgb(11 18 49 / 0.35);
-}
-
-.luxury-hero-bg {
-  background-image: url('/images/hero-summerlin-west-luxury-homes.jpg');
-}
-
 .luxury-hero-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-marcellus), Georgia, 'Times New Roman', serif;
 }
 
-/* Sitewide luxury color pass for legacy utility classes */
+/* Consistent luxury accents for any remaining legacy utility classes */
 .bg-blue-600,
 .bg-green-600,
 .bg-purple-600,
 .bg-orange-600 {
-  background-color: #050b25 !important;
+  background-color: #0b1226;
 }
 
 .hover\:bg-blue-700:hover,
 .hover\:bg-green-700:hover,
 .hover\:bg-purple-700:hover,
 .hover\:bg-orange-700:hover {
-  background-color: #0b1439 !important;
+  background-color: #162344;
 }
 
 .bg-amber-600 {
-  background-color: #7a5a1e !important;
+  background-color: #8f6c2e;
 }
 
 .hover\:bg-amber-700:hover {
-  background-color: #5f4513 !important;
+  background-color: #745520;
 }
 
 .border-amber-600 {
-  border-color: #7a5a1e !important;
+  border-color: #8f6c2e;
 }
 
 .text-amber-600,
 .text-amber-700 {
-  color: #7a5a1e !important;
+  color: #8f6c2e;
 }
 
 .hover\:bg-amber-50:hover {
-  background-color: #f0e8d6 !important;
-}
-
-.from-blue-50 {
-  --tw-gradient-from: #e8dcc2 var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgb(232 220 194 / 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
-}
-
-.to-indigo-100 {
-  --tw-gradient-to: #c9ab73 var(--tw-gradient-to-position) !important;
-}
-
-.from-amber-600 {
-  --tw-gradient-from: #7a5a1e var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgb(122 90 30 / 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
-}
-
-.via-orange-500 {
-  --tw-gradient-to: rgb(166 122 56 / 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), #a67a38 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
-}
-
-.to-red-500 {
-  --tw-gradient-to: #8f6727 var(--tw-gradient-to-position) !important;
+  background-color: #f4efe3;
 }

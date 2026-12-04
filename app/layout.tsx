@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Figtree, Marcellus } from 'next/font/google';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -7,6 +7,7 @@ import { getSiteUrl } from '@/lib/site-url';
 import { BUSINESS } from '@/lib/business';
 import GlobalRouteFaq from '@/components/seo/global-route-faq';
 import BreadcrumbTrail from '@/components/seo/breadcrumb-trail';
+import AeoGbpStrip from '@/components/seo/aeo-gbp-strip';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import CalendlyAfterListings from '@/components/calendly-after-listings';
@@ -26,7 +27,10 @@ declare global {
         branding: boolean;
       }) => void;
       initPopupWidget: (options: { url: string }) => void;
-      initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void;
+      initInlineWidget: (options: {
+        url: string;
+        parentElement: HTMLElement;
+      }) => void;
       destroyBadgeWidget?: () => void;
     };
   }
@@ -36,31 +40,37 @@ const siteUrl = getSiteUrl();
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const marcellus = Marcellus({
+  weight: '400',
   subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-marcellus',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const figtree = Figtree({
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-figtree',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    template: `%s | ${BUSINESS.shortName}`,
-    default: 'Summerlin Homes for Sale | Las Vegas Real Estate Listings',
+    template: `%s | ${BUSINESS.gbpTitle}`,
+    default: `${BUSINESS.gbpTitle} | Luxury Summerlin West Homes for Sale`,
   },
-  description:
-    'Summerlin Real Estate | Homes by Dr. Jan Duffy. Search Summerlin West homes for sale, tour listings, and get local buyer guidance in Las Vegas, Nevada.',
+  description: BUSINESS.description,
   keywords: [
+    'Summerlin Real Estate',
     'Summerlin West Homes',
-    'Summerlin homes for sale',
-    'Las Vegas Real Estate',
-    'Dr. Jan Duffy',
-    '89135 homes',
-    'Summerlin West listings',
+    'Dr. Jan Duffy REALTOR',
+    'The Ridges Las Vegas luxury homes',
+    'Red Rock Country Club real estate',
+    'Sun City Summerlin',
+    'Del Webb Las Vegas',
+    '89135 luxury homes for sale',
+    'Las Vegas real estate agent',
   ],
   authors: [{ name: BUSINESS.agentName }],
   creator: BUSINESS.gbpTitle,
@@ -76,10 +86,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/og-image-summerlin-west-homes.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Summerlin West homes with Red Rock Canyon views — Homes by Dr. Jan Duffy',
+        url: '/images/luxury-hero-estate.jpg',
+        width: 1408,
+        height: 768,
+        alt: 'Luxury Summerlin West Las Vegas desert estate with Red Rock Canyon views — Summerlin Real Estate | Homes by Dr. Jan Duffy',
         type: 'image/jpeg',
       },
     ],
@@ -88,12 +98,18 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [
       {
-        url: '/images/twitter-image-summerlin-west-homes.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Summerlin West homes with Red Rock Canyon views — Homes by Dr. Jan Duffy',
+        url: '/images/luxury-hero-estate.jpg',
+        width: 1408,
+        height: 768,
+        alt: 'Luxury Summerlin West Las Vegas desert estate with Red Rock Canyon views — Summerlin Real Estate | Homes by Dr. Jan Duffy',
       },
     ],
+  },
+  other: {
+    'geo.region': BUSINESS.geoRegion,
+    'geo.placename': BUSINESS.geoPlacename,
+    'geo.position': `${BUSINESS.latitude};${BUSINESS.longitude}`,
+    ICBM: `${BUSINESS.latitude}, ${BUSINESS.longitude}`,
   },
   robots: {
     index: true,
@@ -118,7 +134,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#0b1226',
 };
 
 export default function RootLayout({
@@ -127,17 +143,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className={`${marcellus.variable} ${figtree.variable} scroll-smooth`}
+    >
       <head>
-        {/* Fonts are preloaded for performance */}
-        <link
-          rel="preload"
-          href="/_next/static/media/569ce4b8f30dc480-s.p.woff2"
-          as="font"
-          crossOrigin=""
-          type="font/woff2"
-        />
-
         {/* RealScout script (load once globally) */}
         <link
           rel="preload"
@@ -154,15 +164,15 @@ export default function RootLayout({
         {/* RealScout Widget Styles */}
         <style>{`
           realscout-office-listings {
-            --rs-listing-divider-color: rgb(101, 141, 172);
+            --rs-listing-divider-color: #c6a769;
             width: 100%;
           }
 
           realscout-simple-search {
-            --rs-ss-font-primary-color: #6a6d72;
-            --rs-ss-searchbar-border-color: hsl(0, 0%, 80%);
-            --rs-ss-box-shadow: 0 10px 15px -3px #0000001a;
-            --rs-ss-widget-width: 500px !important;
+            --rs-ss-font-primary-color: #0b1226;
+            --rs-ss-searchbar-border-color: rgba(198, 167, 105, 0.55);
+            --rs-ss-box-shadow: 0 10px 25px -8px rgba(11, 18, 38, 0.14);
+            --rs-ss-widget-width: 100% !important;
           }
         `}</style>
 
@@ -171,10 +181,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-white text-gray-900 antialiased`}
-      >
-                {/* Google Tag */}
+      <body className="bg-[#faf8f4] font-sans text-[#0b1226] antialiased">
+        {/* Google Tag */}
         {process.env.NEXT_PUBLIC_GOOGLE_TAG_ID && (
           <>
             <Script
@@ -192,7 +200,8 @@ export default function RootLayout({
             </Script>
           </>
         )}
-{/* Facebook Pixel */}
+
+        {/* Facebook Pixel */}
         {process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID && (
           <Script id="facebook-pixel" strategy="afterInteractive">
             {`
@@ -209,7 +218,7 @@ export default function RootLayout({
             `}
           </Script>
         )}
-        
+
         <script
           src="https://assets.calendly.com/assets/external/widget.js"
           type="text/javascript"
@@ -220,28 +229,44 @@ export default function RootLayout({
         <SiteHeader />
         <BreadcrumbTrail />
         {children}
-        <section className="border-t border-gray-200 bg-[#f8f7f4] px-4 py-12">
+
+        <AeoGbpStrip />
+
+        <section
+          aria-label="Featured Summerlin West live MLS listings"
+          className="border-t border-[#c6a769]/30 bg-[#f2efe9] px-4 py-14"
+        >
           <div className="mx-auto max-w-6xl">
-            <h2 className="mb-3 text-center text-2xl font-semibold text-gray-900 md:text-3xl">
-              Featured Summerlin West listings
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
+              Las Vegas REALTORS® MLS · Live Feed
+            </p>
+            <h2 className="mt-2 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
+              Featured Summerlin West Luxury Listings
             </h2>
+            <p className="mx-auto mt-3 mb-8 max-w-2xl text-center text-sm text-[#475569] md:text-base">
+              Active MLS residences curated by {BUSINESS.gbpTitle}. Call{' '}
+              <a
+                href={`tel:${BUSINESS.phoneTel}`}
+                className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
+              >
+                {BUSINESS.phoneDisplay}
+              </a>{' '}
+              daily 8:00 AM–8:00 PM for private showings.
+            </p>
             <SectionImage
               imageId="hero-listings"
-              caption="Browse live MLS homes for sale, then call to tour."
+              caption={`Live Summerlin West & Las Vegas luxury MLS inventory · ${BUSINESS.gbpTitle}`}
               className="mb-8"
             />
-            <p className="mb-8 text-center text-gray-600">
-              Browse live MLS homes for sale, then call {BUSINESS.phoneDisplay} to tour.
-            </p>
             <div
               dangerouslySetInnerHTML={{
-                __html:
-                  `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="500000" price-max="650000"></realscout-office-listings>`,
+                __html: `<realscout-office-listings agent-encoded-id="${BUSINESS.realScoutAgentId}" sort-order="NEWEST" listing-status="For Sale" property-types="SFR,MF,TC" price-min="500000" price-max="5000000"></realscout-office-listings>`,
               }}
             />
             <CalendlyAfterListings />
           </div>
         </section>
+
         <GlobalRouteFaq />
         <SiteFooter />
 
@@ -260,5 +285,3 @@ export default function RootLayout({
     </html>
   );
 }
-// Force redeploy
-
