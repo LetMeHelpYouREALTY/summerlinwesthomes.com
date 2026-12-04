@@ -12,13 +12,13 @@ export default function SummerlinWestMarketSnapshotPage() {
         imageId="market-luxury-sunset"
         eyebrow={`Subdivision Intelligence · ${BUSINESS.gbpTitle}`}
         title="Summerlin West Luxury Market Snapshot"
-        subtitle="A village-level guide to reading live Las Vegas REALTORS® MLS inventory, absorption velocity, and new-build vs. resale pricing across ZIPs 89135 and 89138."
+        subtitle="A village-by-village look at homes for sale, how fast they sell, and new-build versus resale prices across ZIPs 89135 and 89138."
       />
 
       <section className="mx-auto max-w-6xl space-y-12 px-4 py-14">
         <SectionImage
           imageId="service-investment-advisory"
-          caption="Anchor every Summerlin West offer or listing price in live closed MLS comps—never portal averages."
+          caption="Set every Summerlin West offer or listing price from homes that recently sold, not from national website averages."
         />
 
         <HeadingPhotoGrid
@@ -32,7 +32,7 @@ export default function SummerlinWestMarketSnapshotPage() {
             {
               imageId: 'h3-buyer-keys',
               heading: 'Showing Activity & Negotiation Leverage',
-              text: 'Freshly staged homes priced accurately against 90-day closed comps attract strong offers, while overpriced listings accumulate days on market.',
+              text: 'Homes priced in line with sales from the last 90 days draw stronger offers. Homes priced above those sales sit longer.',
             },
             {
               imageId: 'h3-kitchen',
@@ -42,7 +42,7 @@ export default function SummerlinWestMarketSnapshotPage() {
             {
               imageId: 'h3-village-street',
               heading: 'Seasonal Timing & Launch Strategy',
-              text: 'Relocation demand and winter/spring buyer traffic in Las Vegas shift absorption cadence—align launch timing with current village inventory.',
+              text: 'More buyers shop in winter and spring. Time the listing around how many similar homes are already for sale in the village.',
             },
           ]}
         />
@@ -53,14 +53,14 @@ export default function SummerlinWestMarketSnapshotPage() {
           </h2>
           <SectionImage
             imageId="h3-cma-review"
-            caption="Dr. Jan Duffy prepares street-level MLS comp packets prior to every tour or listing."
+            caption="Dr. Jan Duffy reviews recent sales on that street before every tour or listing."
             className="mb-5"
           />
           <p className="text-sm leading-relaxed text-[#334155] md:text-base">
-            Track three live indicators before writing an offer or setting a
-            list price: active competing supply in your exact village, 90-day
-            closed list-to-sale ratios, and seller concession trends. Together
-            they show where buyers hold leverage and where speed wins.
+            Check three things before you write an offer or set a price: how
+            many similar homes are for sale in that village, what those homes
+            sold for in the last 90 days, and whether sellers are giving
+            credits at closing.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default function SummerlinWestMarketSnapshotPage() {
           </h2>
           <SectionImage
             imageId="service-new-construction"
-            caption="Compare base prices, lot premiums, design-center upgrades, and SID/LID balances side by side."
+            caption="Compare base prices, lot premiums, design-center upgrades, and special tax balances side by side."
             className="mb-5"
           />
           <p className="text-sm leading-relaxed text-[#334155] md:text-base">
@@ -79,18 +79,18 @@ export default function SummerlinWestMarketSnapshotPage() {
             resale homes in The Ridges, Red Rock CC, and The Paseos often
             deliver completed backyard pools, mature landscaping, and immediate
             occupancy. Always compare total carrying cost including master HOA,
-            sub-HOA, and any SID/LID assessment.
+            sub-HOA, and any special tax bill.
           </p>
         </div>
 
         <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
-            Validate With Live MLS &amp; Verified GBP Advisory
+            Check homes for sale
           </h2>
           <p className="mb-6 text-sm text-[#475569] md:text-base">
             Pair this snapshot with real-time listings or call{' '}
             {BUSINESS.agentName} at{' '}
-            {BUSINESS.phoneDisplay} for current village comps.
+            {BUSINESS.phoneDisplay} for current recent sales in that village.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -111,7 +111,7 @@ export default function SummerlinWestMarketSnapshotPage() {
               rel="noopener noreferrer"
               className="rounded-lg border border-[#0b1226]/30 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#0b1226] hover:text-white"
             >
-              Google Business Profile
+              See us on Google
             </a>
           </div>
         </div>
@@ -119,8 +119,8 @@ export default function SummerlinWestMarketSnapshotPage() {
 
       <ImageCta
         imageId="hero-market"
-        title="Request a Current Summerlin West Comp Packet"
-        subtitle={`Call ${BUSINESS.phoneDisplay} for live closed comps in your target village.`}
+        title="Ask for recent sales in your village"
+        subtitle={`Call ${BUSINESS.phoneDisplay} for live homes that sold in your target village.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{ href: '/home-valuation', label: 'Estimate Home Value' }}
       />

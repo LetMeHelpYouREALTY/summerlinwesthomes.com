@@ -12,8 +12,8 @@ export default function ListingsPage() {
     <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-listings"
-        eyebrow={`Las Vegas REALTORS® MLS · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Luxury Homes & Live MLS Listings"
+        eyebrow={`Homes for sale · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Homes for Sale"
         subtitle="Browse real-time residences across The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City, and Del Webb across ZIPs 89134–89144."
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -44,7 +44,7 @@ export default function ListingsPage() {
           <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
             <h2 className="mb-3 flex items-center gap-2 font-serif text-2xl text-[#0b1226]">
               <Filter className="h-5 w-5 text-[#8f6c2e]" aria-hidden />
-              Custom MLS Property Filters
+              Filter homes for sale
             </h2>
             <SectionImage
               imageId="hero-search"
@@ -83,7 +83,7 @@ export default function ListingsPage() {
           <p className="mb-8 max-w-3xl text-sm leading-relaxed text-[#475569] md:text-base">
             Asking prices only tell part of the story in Summerlin West. Before
             touring or writing an offer, {BUSINESS.agentName} compares every
-            listing against closed 90-day village comps, lot orientation, and
+            listing against homes that sold in that village in the last 90 days, lot orientation, and
             full HOA / SID-LID schedules.
           </p>
           <HeadingPhotoGrid
@@ -91,7 +91,7 @@ export default function ListingsPage() {
               {
                 imageId: 'market-luxury-sunset',
                 heading: 'Closed-Sale Price Positioning',
-                text: 'Benchmark asking prices against actual closed square-footage comps in the same subdivision to identify genuine value.',
+                text: 'Benchmark asking prices against actual closed recent sales by size in the same subdivision to identify genuine value.',
               },
               {
                 imageId: 'village-the-ridges',
@@ -100,8 +100,8 @@ export default function ListingsPage() {
               },
               {
                 imageId: 'h3-entry',
-                heading: 'HOA, Guard Gate & SID/LID Clarity',
-                text: 'Confirm master association dues, sub-HOA reserves, and remaining SID/LID balances prior to offer submission.',
+                heading: 'HOA fees, the gate, and special taxes',
+                text: 'Confirm master association dues, sub-HOA reserves, and any special tax still owed prior to offer submission.',
               },
             ]}
           />
@@ -111,11 +111,11 @@ export default function ListingsPage() {
       <ImageCta
         imageId="h3-sold-home"
         title="Ready to Tour Shortlisted Summerlin West Homes?"
-        subtitle={`Call ${BUSINESS.phoneDisplay} daily 8:00 AM–8:00 PM or connect via our verified Google Business Profile.`}
+        subtitle={`Call ${BUSINESS.phoneDisplay} daily 8:00 AM–8:00 PM or connect via our Google listing.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

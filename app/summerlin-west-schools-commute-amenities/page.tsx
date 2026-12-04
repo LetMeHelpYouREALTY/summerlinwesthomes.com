@@ -109,7 +109,7 @@ export default function SummerlinWestSchoolsCommuteAmenitiesPage() {
               rel="noopener noreferrer"
               className="rounded-lg border border-[#0b1226]/30 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#0b1226] hover:text-white"
             >
-              Google Business Profile
+              See us on Google
             </a>
           </div>
         </div>

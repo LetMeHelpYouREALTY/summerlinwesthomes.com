@@ -60,7 +60,7 @@ export default function ImageCta({
             rel="noopener noreferrer"
             className="font-semibold text-[#d8c58e] underline-offset-4 hover:underline"
           >
-            Verified Google Business Profile
+            See us on Google
           </a>
         </p>
       </div>

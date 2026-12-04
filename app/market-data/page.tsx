@@ -12,13 +12,13 @@ export default function MarketDataPage() {
     <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-market"
-        eyebrow={`Live MLS Intelligence · ${BUSINESS.gbpTitle}`}
+        eyebrow={`Homes for sale · ${BUSINESS.gbpTitle}`}
         title="Summerlin West Real Estate Market Data & Pricing Advisory"
-        subtitle="Never rely on stale national portal averages. Track live Las Vegas REALTORS® MLS inventory and request village-specific closed comps from Dr. Jan Duffy."
+        subtitle="Skip stale national averages. See homes for sale in Las Vegas, and ask Dr. Jan Duffy for recent sales in your village."
       />
 
       <div className="border-b border-[#c6a769]/25 bg-[#0b1226] px-4 py-3 text-center text-xs text-[#e2e8f0]">
-        Data Integrity Standard: This page connects directly to live MLS feeds
+        Data Integrity Standard: This page connects directly to current homes for sale
         and never publishes fabricated averages, stale ratios, or invented sales
         records.
       </div>
@@ -32,7 +32,7 @@ export default function MarketDataPage() {
             </h2>
             <SectionImage
               imageId="h3-cma-review"
-              caption="Pair automated estimates with closed 90-day comps before pricing an offer or listing."
+              caption="Pair automated estimates with homes that sold in the last 90 days before pricing an offer or listing."
               className="mb-6"
             />
             <div
@@ -44,7 +44,7 @@ export default function MarketDataPage() {
 
           <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
             <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
-              Filter Live Active MLS Inventory
+              Filter homes for sale
             </h2>
             <SectionImage
               imageId="service-investment-advisory"
@@ -77,23 +77,23 @@ export default function MarketDataPage() {
             items={[
               {
                 imageId: 'market-luxury-sunset',
-                heading: 'Active vs. Pending Absorption by Village',
-                text: 'Luxury inventory in The Ridges moves differently than new builds in Stonebridge or single-story homes in Sun City. We measure absorption street by street.',
+                heading: 'How fast homes sell, by village',
+                text: 'Homes in The Ridges sell on a different pace than new builds in Stonebridge or single-story homes in Sun City. We look at that street by street.',
               },
               {
                 imageId: 'h3-sold-home',
-                heading: '90-Day Closed Comp Verification',
-                text: 'List-to-sale ratios, seller concessions, and price-per-square-foot comps are pulled live from Las Vegas REALTORS® MLS on request.',
+                heading: 'Sales from the last 90 days',
+                text: 'Sale price versus asking price, credits at closing, and price per square foot come from recent sales, on request.',
               },
               {
                 imageId: 'service-new-construction',
                 heading: 'New-Build Incentive Tracking',
-                text: 'Track builder rate buydowns, closing credits, and quick-move-in spec releases across Summerlin West’s western expansion.',
+                text: 'Watch for builders paying part of the interest rate, credits at closing, and finished homes they are ready to sell now.',
               },
               {
                 imageId: 'h3-showing',
                 heading: 'Investment & Rental Yield Consulting',
-                text: 'Verified on our Google Business Profile: Dr. Jan Duffy advises investors on long-term equity corridors, HOA lease rules, and resale liquidity.',
+                text: 'Dr. Jan Duffy helps investors look at areas where values have held up, HOA rental rules, and how easy a home may be to sell later.',
               },
             ]}
           />
@@ -161,7 +161,7 @@ export default function MarketDataPage() {
               </div>
               <div>
                 <h3 className="mb-3 font-serif text-xl text-[#0b1226]">
-                  Verified GBP ZIP Codes &amp; Communities
+                  ZIP codes and communities
                 </h3>
                 <ul className="space-y-2 text-sm text-[#334155]">
                   <li>
@@ -185,12 +185,12 @@ export default function MarketDataPage() {
 
       <ImageCta
         imageId="hero-market"
-        title="Request a Village-Specific MLS Comp Packet"
+        title="Ask for recent sales in your village"
         subtitle={`Call ${BUSINESS.phoneDisplay} for current closed sales and active pricing in your exact Summerlin neighborhood.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

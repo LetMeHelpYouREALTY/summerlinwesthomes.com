@@ -12,9 +12,9 @@ export default function HomeValuationPage() {
     <div className="min-h-screen bg-[#faf8f4]">
       <PageHero
         imageId="hero-valuation"
-        eyebrow={`Equity & CMA Advisory · ${BUSINESS.gbpTitle}`}
-        title="Summerlin West Home Valuation & Precision CMA"
-        subtitle="Pair an instant RealScout baseline estimate with a street-level Comparative Market Analysis from Dr. Jan Duffy—accounting for views, upgrades, and closed village comps."
+        eyebrow={`What your home may be worth · ${BUSINESS.gbpTitle}`}
+        title="Summerlin West Home Valuation"
+        subtitle="Pair an instant RealScout baseline estimate with a street-level comparison of recent sales from Dr. Jan Duffy—accounting for views, upgrades, and homes that sold in that village."
       />
 
       {/* Valuation Widget + Strategy Split */}
@@ -29,8 +29,7 @@ export default function HomeValuationPage() {
             </h2>
             <p className="mb-6 text-sm text-[#475569]">
               Enter your Summerlin or Las Vegas address to see automated value
-              benchmarks, then request Dr. Jan’s custom CMA for true sale-ready
-              accuracy.
+              range, then ask Dr. Jan to compare it with homes that actually sold.
             </p>
             <SectionImage
               imageId="h3-cma-review"
@@ -47,8 +46,8 @@ export default function HomeValuationPage() {
           <div className="overflow-hidden rounded-2xl border border-[#c6a769]/40 bg-white shadow-md">
             <CalendlyInlineSection
               intent="seller"
-              title="Request a Street-Level Luxury CMA"
-              description={`Include your property address when booking so ${BUSINESS.agentName} prepares 90-day closed village comps, price-per-square-foot benchmarks, and a seller net sheet before your call.`}
+              title="Ask for a price based on recent sales"
+              description={`Include your property address when booking so ${BUSINESS.agentName} prepares recent sales in that village, price per square foot, and an estimate of what you would take home before your call.`}
             />
           </div>
         </div>
@@ -81,7 +80,7 @@ export default function HomeValuationPage() {
               {
                 imageId: 'service-private-client-office',
                 heading: 'Probate, Divorce & Estate Valuations',
-                text: `Verified on our Google Business Profile: confidential, defensible market valuations prepared for attorneys, estates, and relocating owners.`,
+                text: `Verified on our Google listing: confidential, defensible market valuations prepared for attorneys, estates, and relocating owners.`,
               },
             ]}
           />
@@ -96,7 +95,7 @@ export default function HomeValuationPage() {
           </h2>
           <p className="mt-2 mb-8 text-sm text-[#475569] md:text-base">
             Buyers evaluate your home against every active listing in your
-            village. Search live MLS competition below.
+            village. See other homes for sale below.
           </p>
           <SectionImage
             imageId="h3-pool-patio"
@@ -116,11 +115,11 @@ export default function HomeValuationPage() {
       <ImageCta
         imageId="hero-valuation"
         title="Ready for an Exact Number on Your Summerlin Property?"
-        subtitle={`Call ${BUSINESS.phoneDisplay} daily 8:00 AM–8:00 PM or visit our verified Google Business Profile.`}
+        subtitle={`Call ${BUSINESS.phoneDisplay} daily 8:00 AM–8:00 PM or visit our Google listing.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

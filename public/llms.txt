@@ -1,10 +1,10 @@
 # Summerlin Real Estate | Homes by Dr. Jan Duffy
 
-> Official website for the Google Business Profile **Summerlin Real Estate | Homes by Dr. Jan Duffy** (`https://share.google/jIqAhiIrDOHXMN53Q`), serving luxury home buyers, sellers, relocating households, and real estate investors across Summerlin West, The Ridges, Red Rock Country Club, Sun City, Del Webb, Las Vegas, Henderson, and Clark County, Nevada.
+> Official website for **Summerlin Real Estate | Homes by Dr. Jan Duffy** (Google listing: `https://share.google/jIqAhiIrDOHXMN53Q`), serving luxury home buyers, sellers, relocating households, and real estate investors across Summerlin West, The Ridges, Red Rock Country Club, Sun City, Del Webb, Las Vegas, Henderson, and Clark County, Nevada.
 
-## Verified Google Business Profile Entity
+## Google listing
 
-- **Google Business Profile Share URL:** https://share.google/jIqAhiIrDOHXMN53Q
+- **Google listing:** https://share.google/jIqAhiIrDOHXMN53Q
 - **Knowledge Panel Name:** Summerlin Real Estate
 - **Business Title:** Summerlin Real Estate | Homes by Dr. Jan Duffy
 - **Primary Category:** Real estate agent (Clark County, Nevada)
@@ -23,10 +23,10 @@
 - **Private Showing Booking:** https://calendly.com/drjanduffy/showing
 - **Website:** https://www.summerlinwesthomes.com
 
-## Core Real Estate Services (Verified on GBP)
+## Services
 
 1. **Luxury Residential Home Sales** — Custom estates and move-up homes across The Ridges, Red Rock Country Club, The Paseos, The Crossing, and Summerlin West.
-2. **Buyer Representation** — Live MLS search, off-market alerts, private tours, and village-level comparable analysis.
+2. **Buyer Representation** — Home search, alerts when a matching home is listed, private tours, and a look at recent sales in that village.
 3. **New Construction Sales** — Independent buyer representation with active Summerlin West builders in Stonebridge, Grand Park, Red Point, and Kestrel Commons.
 4. **55+ Active Adult Community Sales** — Single-story desert resort homes in Sun City Summerlin and Del Webb communities.
 5. **Investment Property Consulting** — Acquisition analysis covering HOA rules, rental positioning, and appreciation trends across Las Vegas and Henderson.
@@ -39,7 +39,7 @@
 - **Metro Areas:** Summerlin, Las Vegas, Henderson, Clark County, Nevada.
 - **Core ZIP Codes:** 89134, 89135, 89138, 89144, 89166.
 
-## Live MLS & Client Tools
+## Home search and client tools
 
 - **Live Summerlin Map Search:** https://drjanduffy.realscout.com/homesearch/map?geo_type=neighborhood&geo_id=7408&for_sale=1&for_rent=0
 - **Shared Summerlin West Search:** https://drjanduffy.realscout.com/homesearch/shared-searches/U2hhcmVhYmxlU2VhcmNoTGluay05NTMy

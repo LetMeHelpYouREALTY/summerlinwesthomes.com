@@ -29,7 +29,7 @@ export default function AboutSection() {
     <div className="bg-[#faf8f4]">
       <PageHero
         imageId="hero-about"
-        eyebrow="Verified Google Business Profile"
+        eyebrow="About Dr. Jan Duffy"
         title={`About ${BUSINESS.gbpTitle}`}
         subtitle={`${BUSINESS.agentName}, ${BUSINESS.agentCredentials} with ${BUSINESS.brokerage}. Serving Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.`}
       >
@@ -41,7 +41,7 @@ export default function AboutSection() {
             className="inline-flex items-center gap-2 rounded-lg bg-[#d8c58e] px-6 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#ebdcb2]"
           >
             <ExternalLink className="h-4 w-4" aria-hidden />
-            View Google Business Profile
+            See us on Google
           </a>
           <a
             href={BUSINESS.gbpAppointmentUrl}
@@ -163,10 +163,10 @@ export default function AboutSection() {
       <section className="border-t border-[#c6a769]/25 bg-[#f2efe9] py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
-            Verified Google Business Profile Services
+            How we help
           </h2>
           <p className="mx-auto mt-3 mb-10 max-w-2xl text-center text-sm text-[#475569] md:text-base">
-            Every specialty listed on our Google Business Profile is backed by
+            Every specialty listed on our Google listing is backed by
             dedicated tools, including {GBP_PRODUCTS.slice(0, 4).join(', ')}, and{' '}
             {GBP_PRODUCTS[4]}.
           </p>
@@ -207,7 +207,7 @@ export default function AboutSection() {
                   <div className="flex flex-1 flex-col justify-center p-6">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8f6c2e]">
                       <ShieldCheck className="h-4 w-4" aria-hidden />
-                      Verified GBP Service
+                      How we help
                     </div>
                     <h3 className="mt-2 font-serif text-xl text-[#0b1226]">
                       {service.name}
@@ -234,7 +234,7 @@ export default function AboutSection() {
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'Open Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

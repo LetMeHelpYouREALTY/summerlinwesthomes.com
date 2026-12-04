@@ -125,7 +125,7 @@ export default function VillagesPage() {
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-              Verified GBP Service Communities
+              Communities we serve
             </p>
             <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
               Explore Six Flagship Summerlin Communities
@@ -191,7 +191,7 @@ export default function VillagesPage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-lg bg-[#0b1226] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#131e3a]"
                     >
-                      View Active MLS Homes
+                      View homes for sale
                       <ExternalLink className="h-3.5 w-3.5 text-[#d8c58e]" aria-hidden />
                     </a>
                     <a
@@ -251,7 +251,7 @@ export default function VillagesPage() {
             </div>
             <div className="rounded-2xl border border-[#c6a769]/35 bg-[#faf8f4] p-6 text-left">
               <h3 className="mb-3 font-serif text-xl text-[#0b1226]">
-                Verified GBP Service Area &amp; ZIPs
+                Areas and ZIP codes we serve
               </h3>
               <ul className="space-y-2 text-sm text-[#334155]">
                 <li>
@@ -277,7 +277,7 @@ export default function VillagesPage() {
         <div className="mx-auto max-w-6xl px-4">
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <h2 className="font-serif text-3xl text-[#0b1226] md:text-4xl">
-              Compare Village Values &amp; Filter Live MLS Inventory
+              Compare Village Values &amp; Filter homes for sale
             </h2>
             <p className="mt-3 text-sm text-[#475569] md:text-base">
               Run an instant address valuation or filter Summerlin West listings
@@ -292,7 +292,7 @@ export default function VillagesPage() {
               </h3>
               <SectionImage
                 imageId="h3-cma-review"
-                caption="Start with RealScout data, then request Dr. Jan’s street-level CMA."
+                caption="Start with the homes for sale, then ask Dr. Jan for recent sales on that street."
                 className="mb-6"
               />
               <div
@@ -304,7 +304,7 @@ export default function VillagesPage() {
 
             <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
               <h3 className="mb-4 font-serif text-2xl text-[#0b1226]">
-                Live Summerlin MLS Village Search
+                Search Summerlin homes for sale
               </h3>
               <SectionImage
                 imageId="h3-village-park"
@@ -356,7 +356,7 @@ export default function VillagesPage() {
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'View Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

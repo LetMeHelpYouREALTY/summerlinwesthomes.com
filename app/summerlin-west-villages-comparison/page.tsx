@@ -135,7 +135,7 @@ export default function SummerlinWestVillagesComparisonPage() {
           <p className="text-sm leading-relaxed text-[#334155] md:text-base">
             Buyers comparing Summerlin West against adjacent Northwest Las Vegas
             neighborhoods evaluate master-planned trail connectivity, community
-            parks, architectural review standards, HOA dues, SID/LID payoff
+            parks, architectural review standards, HOA dues, special tax
             schedules, and historical resale liquidity. Touring both side by
             side makes the trade-offs immediately clear.
           </p>
@@ -153,7 +153,7 @@ export default function SummerlinWestVillagesComparisonPage() {
           <p className="text-sm leading-relaxed text-[#334155] md:text-base">
             Before committing to a contract, confirm master Summerlin dues,
             sub-association budgets and reserves, architectural guidelines,
-            lease restrictions, and remaining SID/LID balances.{' '}
+            lease restrictions, and any special tax still owed.{' '}
             {BUSINESS.agentName} walks through every disclosure page with you
             during due diligence.
           </p>
@@ -161,11 +161,11 @@ export default function SummerlinWestVillagesComparisonPage() {
 
         <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-sm md:p-8">
           <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
-            Next Step: Match Your Shortlist to Live MLS Listings
+            Next step: see which homes are for sale
           </h2>
           <p className="mb-6 text-sm text-[#475569] md:text-base">
             Compare live listings across these villages or connect with{' '}
-            {BUSINESS.gbpName} directly via phone or Google Business Profile.
+            {BUSINESS.gbpName} by phone or on Google.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -186,7 +186,7 @@ export default function SummerlinWestVillagesComparisonPage() {
               rel="noopener noreferrer"
               className="rounded-lg border border-[#0b1226]/30 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#0b1226] hover:text-white"
             >
-              Google Business Profile
+              See us on Google
             </a>
           </div>
         </div>

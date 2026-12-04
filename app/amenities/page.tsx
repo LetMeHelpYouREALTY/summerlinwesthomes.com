@@ -345,7 +345,7 @@ export default function AmenitiesPage() {
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

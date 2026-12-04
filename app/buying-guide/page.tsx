@@ -19,7 +19,7 @@ import { imageMeta, imageSrc, type SiteImageId } from '@/lib/images';
 
 const TABS = [
   { id: 'overview', label: 'Overview & 6 Steps', icon: Home },
-  { id: 'search', label: 'MLS & Builder Tours', icon: Search },
+  { id: 'search', label: 'Home and builder tours', icon: Search },
   { id: 'financing', label: 'Financing & Jumbo', icon: Calculator },
   { id: 'closing', label: 'Escrow & Closing', icon: FileText },
 ] as const;
@@ -33,7 +33,7 @@ const BUYING_STEPS = [
     details: [
       'Assemble W-2s, tax returns, asset statements, or proof of funds',
       'Compare jumbo vs. conventional rates and reserve requirements',
-      'Include Summerlin master HOA, sub-HOA, and SID/LID dues in monthly ratios',
+      'Include the Summerlin master HOA, the village HOA, and any special tax bill in the monthly payment',
     ],
   },
   {
@@ -53,7 +53,7 @@ const BUYING_STEPS = [
     description:
       'Tour curated resales and have Dr. Jan Duffy accompany you on your first visit to every builder model gallery.',
     details: [
-      'Activate instant RealScout MLS alerts for off-market & new listings',
+      'Get an alert when a matching home is listed, including homes not on the big search sites',
       'Register independent buyer representation prior to builder model sign-in',
       'Compare builder incentives, lot premiums, and design-center upgrades',
     ],
@@ -62,11 +62,11 @@ const BUYING_STEPS = [
     step: 4,
     title: 'Data-Driven Offer & Negotiation',
     description:
-      'Anchor every offer in 90-day closed village comps, condition adjustments, and clean contract terms.',
+      'Anchor every offer in homes that sold in that village in the last 90 days, condition adjustments, and clean contract terms.',
     details: [
       'Review comparable closed sales in the exact subdivision',
       'Structure earnest money, inspection windows, and appraisal protections',
-      'Negotiate seller concessions, rate buydowns, or repair credits',
+      'Ask for credits from the seller, help with the interest rate, or repair credits',
     ],
   },
   {
@@ -77,7 +77,7 @@ const BUYING_STEPS = [
     details: [
       'Complete general, roof, pool, HVAC, and sewer scope inspections',
       'Review Nevada 5-day HOA resale package, CC&Rs, budgets, and reserve studies',
-      'Verify any remaining SID/LID assessment balance and transfer terms',
+      'Verify any any special tax still owed, and how it transfers',
     ],
   },
   {
@@ -209,7 +209,7 @@ export default function BuyingGuidePage() {
         imageId="hero-buying"
         eyebrow={`Buyer Representation · ${BUSINESS.gbpTitle}`}
         title="Summerlin West Luxury Home Buying Guide"
-        subtitle="From pre-approval and new-construction builder representation to Nevada HOA review, SID/LID verification, and disciplined offer negotiation."
+        subtitle="From pre-approval and new-construction builder representation to Nevada HOA review, a check of special tax bills, and disciplined offer negotiation."
       />
 
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
@@ -217,7 +217,7 @@ export default function BuyingGuidePage() {
         <section className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md md:p-8">
           <div className="mx-auto mb-8 max-w-3xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
-              Live Las Vegas REALTORS® MLS
+              Homes for sale right now
             </p>
             <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
               Search Active Summerlin West Homes as You Plan
@@ -287,16 +287,16 @@ export default function BuyingGuidePage() {
                     {
                       imageId: 'service-new-construction',
                       heading: '3. Resale & New-Build Tours',
-                      text: 'Tour curated MLS listings and register independent buyer representation at every builder gallery.',
+                      text: 'Tour curated homes for sale and register independent buyer representation at every builder gallery.',
                     },
                     {
                       imageId: 'h3-showing',
                       heading: '4. Offer Strategy & Negotiation',
-                      text: 'Anchor every offer in 90-day closed village comps, seller concessions, and clean timelines.',
+                      text: 'Base every offer on homes that sold in that village in the last 90 days, credits from the seller, and a clear timeline.',
                     },
                     {
                       imageId: 'h3-entry',
-                      heading: '5. Inspection, HOA & SID/LID Audit',
+                      heading: '5. Inspection, HOA fees and special taxes',
                       text: 'Complete full physical inspections and Nevada’s statutory 5-day HOA resale package review.',
                     },
                     {
@@ -481,11 +481,11 @@ export default function BuyingGuidePage() {
         <ImageCta
           imageId="village-sun-city-del-webb"
           title="Buying a Luxury Estate, New Build, or 55+ Home?"
-          subtitle={`Call ${BUSINESS.phoneDisplay} or verify our 7 buyer & seller specialties on our Google Business Profile.`}
+          subtitle={`Call ${BUSINESS.phoneDisplay} or verify our 7 buyer & seller specialties on our Google listing.`}
           primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
           secondary={{
             href: gbpProfileHref(),
-            label: 'Google Business Profile',
+            label: 'See us on Google',
             external: true,
           }}
         />

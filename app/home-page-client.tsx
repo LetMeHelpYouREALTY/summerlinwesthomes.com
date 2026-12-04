@@ -80,14 +80,12 @@ function HeroSection() {
         </div>
 
         <h1 className="font-serif max-w-[16ch] text-balance text-4xl font-normal leading-[1.06] text-white md:text-6xl lg:text-[66px]">
-          Summerlin West Luxury Estates, From the 215 to Red Rock.
+          Summerlin West Homes for Sale, From the 215 to Red Rock.
         </h1>
 
         <p className="max-w-[54ch] text-base leading-relaxed text-white/90 md:text-xl">
-          Private buyer, seller, new construction, and relocation representation
-          led personally by {BUSINESS.agentName} ({BUSINESS.brokerage}).
-          Specializing in The Ridges, Summerlin West, Red Rock Country Club, Sun
-          City, and Del Webb.
+          West Summerlin homes for sale in The Ridges, Red Rock Country Club,
+          Sun City, and Del Webb. {BUSINESS.agentName} works with you directly.
         </p>
 
         <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -99,7 +97,7 @@ function HeroSection() {
             className={btnGold}
           >
             <Search className="h-4 w-4" aria-hidden />
-            Search Live Summerlin MLS
+            Search Summerlin homes for sale
           </a>
           <a
             href="#sell"
@@ -115,7 +113,7 @@ function HeroSection() {
             className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#0b1226]/65 px-5 text-sm font-semibold text-[#ebdcb2] transition hover:border-[#d8c58e] hover:text-white"
           >
             <ExternalLink className="h-4 w-4" aria-hidden />
-            Google Business Profile
+            See us on Google
           </a>
         </div>
 
@@ -201,7 +199,7 @@ function TwoPaths() {
               Search Every Summerlin West Home for Sale
             </h3>
             <p className="text-sm leading-relaxed text-[#475569] md:text-base">
-              Filter live MLS inventory across ZIP codes 89134, 89135, 89138,
+              Filter homes for sale across ZIP codes 89134, 89135, 89138,
               and 89144 by village, architectural style, and price band. Receive
               same-day alerts the hour a matching residence lists.
             </p>
@@ -252,7 +250,7 @@ function TwoPaths() {
               Selling Your Summerlin Residence
             </span>
             <h3 className="font-serif text-2xl text-[#0b1226] md:text-3xl">
-              Street-Level Valuation From Closed Village Comps
+              What Similar Homes on Your Street Sold For
             </h3>
             <p className="text-sm leading-relaxed text-[#475569] md:text-base">
               {BUSINESS.agentName} pairs instant RealScout equity modeling with
@@ -279,7 +277,7 @@ function TwoPaths() {
                 prefetch={false}
                 className="text-sm font-semibold text-[#8f6c2e] hover:underline"
               >
-                Full CMA Guide →
+                How we price a home →
               </Link>
             </div>
           </div>
@@ -350,7 +348,7 @@ function Villages() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-              Google Business Profile Service Area · 22,500 Acres
+              Areas we serve · 22,500 Acres
             </p>
             <h2 className="mt-2 font-serif text-3xl text-[#0b1226] md:text-4xl">
               Premier Summerlin &amp; Summerlin West Communities
@@ -422,7 +420,7 @@ function GbpServicesSection() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-              7 Verified Specialties · Google Business Profile
+              Seven ways we help
             </p>
             <h2
               id="gbp-services-heading"
@@ -431,7 +429,7 @@ function GbpServicesSection() {
               Real Estate Services Across Summerlin, Las Vegas &amp; Henderson
             </h2>
             <p className="mt-2 text-sm text-[#475569] md:text-base">
-              Every service listed on our verified Google Business Profile is
+              Every service listed on our Google listing is
               delivered directly by {BUSINESS.agentName} with transparent data
               and local accountability.
             </p>
@@ -519,7 +517,7 @@ function GbpUpdatesSection() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d8c58e]">
-              What’s New on Google Business Profile
+              What’s new
             </p>
             <h2
               id="gbp-updates-heading"
@@ -528,8 +526,8 @@ function GbpUpdatesSection() {
               Latest Updates From {BUSINESS.gbpName}
             </h2>
             <p className="mt-2 text-sm text-white/80 md:text-base">
-              Direct MLS maps, relocation alert onboarding, and pre-listing
-              guidance published on our Google Business Profile.
+              Direct home maps, relocation alert onboarding, and pre-listing
+              guidance published on our Google listing.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -693,7 +691,7 @@ function MarketLink() {
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-14 md:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col gap-3">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-            Hyperlocal MLS Intelligence · ZIPs 89134–89144
+            Summerlin West market · ZIPs 89134–89144
           </p>
           <h2
             id="home-market"
@@ -702,9 +700,8 @@ function MarketLink() {
             This Month in Summerlin West
           </h2>
           <p className="max-w-[54ch] text-sm leading-relaxed text-[#475569] md:text-base">
-            Review active inventory velocity, village-level pricing tiers, and
-            buyer negotiation windows grounded in closed Las Vegas REALTORS® MLS
-            sales.
+            See how many homes are for sale, typical prices by village, and
+            what buyers paid for homes that recently sold.
           </p>
           <div className="mt-2 flex flex-wrap gap-3">
             <Link
@@ -779,7 +776,7 @@ function AboutSection() {
               className={btnOutlineDark}
             >
               <ExternalLink className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
-              Google Business Profile
+              See us on Google
             </a>
             <a
               href={BUSINESS.newReviewUri}
@@ -902,7 +899,7 @@ function ContactSection() {
                 className="inline-flex items-center gap-1 text-[#d8c58e] hover:underline"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                Google Business Profile
+                See us on Google
               </a>
               <a
                 href={directionsHref()}
@@ -1055,7 +1052,7 @@ function MobileActionBar() {
         className={`${base} border border-white/30 text-white`}
       >
         <Search className="h-4 w-4 text-[#d8c58e]" aria-hidden />
-        MLS Map
+        Home map
       </a>
     </nav>
   );

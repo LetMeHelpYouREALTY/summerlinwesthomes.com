@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     template: `%s | ${BUSINESS.gbpTitle}`,
-    default: `${BUSINESS.gbpTitle} | Luxury Summerlin West Homes for Sale`,
+    default: 'Summerlin West Homes for Sale | Las Vegas',
   },
   description: BUSINESS.description,
   keywords: [

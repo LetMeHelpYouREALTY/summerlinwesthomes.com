@@ -14,18 +14,18 @@ export default function OfficeListingsCarousel({
   return (
     <section
       id="office-listings-carousel"
-      aria-label="Featured Summerlin West live MLS listings"
+      aria-label="Featured Summerlin West live homes for sale"
       className="scroll-mt-36 border-b border-[#c6a769]/30 bg-[#f2efe9] px-4 py-12"
     >
       <div className="mx-auto max-w-6xl">
         <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#8f6c2e]">
-          Las Vegas REALTORS® MLS · Live Feed
+          Homes for sale · updated through the day
         </p>
         <h2 className="mt-2 text-center font-serif text-3xl text-[#0b1226] md:text-4xl">
           Featured Summerlin West Luxury Listings
         </h2>
         <p className="mx-auto mt-3 mb-8 max-w-2xl text-center text-sm text-[#475569] md:text-base">
-          Active MLS residences curated by {BUSINESS.gbpTitle}. Call{' '}
+          Homes for sale, chosen by {BUSINESS.gbpTitle}. Call{' '}
           <a
             href={`tel:${BUSINESS.phoneTel}`}
             className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"

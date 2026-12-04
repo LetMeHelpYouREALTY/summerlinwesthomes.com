@@ -17,13 +17,13 @@ import {
 export default function GbpEngagement() {
   return (
     <section
-      aria-label="Verified Google Business Profile location, hours, and client actions"
+      aria-label="Office hours and ways to reach us"
       className="border-t border-[#d8c58e]/40 bg-[#0b1226] px-4 py-14 text-white"
     >
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d8c58e]">
-            Verified Google Business Profile · {BUSINESS.primaryCategory}
+            Find us on Google · {BUSINESS.primaryCategory}
           </p>
           <h2 className="mt-2 font-serif text-2xl text-white md:text-3xl">
             {BUSINESS.gbpTitle}
@@ -52,7 +52,7 @@ export default function GbpEngagement() {
               rel="noopener noreferrer"
             >
               <ExternalLink className="h-4 w-4 text-[#d8c58e]" aria-hidden />
-              Google Business Profile
+              See us on Google
             </a>
             <a
               href={directionsHref()}

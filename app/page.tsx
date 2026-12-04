@@ -8,8 +8,7 @@ const baseMeta = segmentMetadata('/');
 export const metadata: Metadata = {
   ...baseMeta,
   title: {
-    absolute:
-      'Summerlin Real Estate | Luxury Homes for Sale in Summerlin West, Las Vegas',
+    absolute: 'Summerlin West Homes for Sale | Las Vegas',
   },
 };
 

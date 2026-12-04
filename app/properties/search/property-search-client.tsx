@@ -125,9 +125,9 @@ export default function PropertySearchClient() {
       <PageHero
         imageId="hero-search"
         showListings={false}
-        eyebrow={`Live MLS Property Search · ${BUSINESS.gbpTitle}`}
-        title="Search Summerlin West & Luxury Las Vegas Homes"
-        subtitle="Filter live Las Vegas REALTORS® MLS inventory across The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City, and Del Webb."
+        eyebrow={`Search homes for sale · ${BUSINESS.gbpTitle}`}
+        title="West Summerlin Homes for Sale"
+        subtitle="Filter Summerlin West homes for sale by village, price, and bedrooms in The Ridges, Red Rock Country Club, The Paseos, Stonebridge, Sun City, and Del Webb."
       >
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
@@ -279,7 +279,7 @@ export default function PropertySearchClient() {
                   className="inline-flex items-center gap-2 rounded-lg bg-[#0b1226] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#131e3a]"
                 >
                   <Search className="h-4 w-4 text-[#d8c58e]" aria-hidden />
-                  Apply &amp; View Live MLS
+                  Apply and view homes for sale
                 </button>
                 <a
                   href={BUSINESS.realScoutMapSearchUrl}
@@ -382,7 +382,7 @@ export default function PropertySearchClient() {
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-md">
               <h2 className="mb-3 font-serif text-2xl text-[#0b1226]">
-                RealScout Interactive MLS Search
+                RealScout Home search
               </h2>
               <SectionImage
                 imageId="service-luxury-buying"
@@ -450,7 +450,7 @@ export default function PropertySearchClient() {
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

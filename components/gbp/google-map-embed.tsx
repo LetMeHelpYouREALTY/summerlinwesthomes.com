@@ -40,7 +40,7 @@ export default function GoogleMapEmbed({
             target="_blank"
             rel="noopener noreferrer"
           >
-            View Google Business Profile ({BUSINESS.gbpName})
+            See us on Google
           </a>
         </p>
       </div>

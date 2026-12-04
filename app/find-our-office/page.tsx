@@ -70,7 +70,7 @@ export default function FindOurOfficePage() {
               rel="noopener noreferrer"
               className="font-semibold text-[#0b1226] underline decoration-[#c6a769] underline-offset-4"
             >
-              Google Business Profile
+              See us on Google
             </a>
           </p>
         </div>
@@ -204,7 +204,7 @@ export default function FindOurOfficePage() {
                   className="inline-flex items-center gap-2 font-semibold text-[#0b1226] hover:text-[#8f6c2e]"
                 >
                   <ExternalLink className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
-                  Google Business Profile
+                  See us on Google
                 </a>
               </li>
               <li>

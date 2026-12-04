@@ -346,14 +346,14 @@ export default function TransportationPage() {
         }}
       />
       <div className="bg-[#faf8f4] py-4 text-center text-xs text-[#475569]">
-        Verified office &amp; service area on{' '}
+        Find the office on{' '}
         <a
           href={gbpProfileHref()}
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-[#8f6c2e] underline"
         >
-          Google Business Profile ({BUSINESS.gbpName})
+          Google
         </a>
         .
       </div>

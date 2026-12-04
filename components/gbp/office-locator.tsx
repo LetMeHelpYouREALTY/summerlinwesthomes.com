@@ -135,7 +135,7 @@ export default function OfficeLocator() {
               className="inline-flex items-center gap-2 text-white hover:text-[#d8c58e]"
             >
               <ExternalLink className="h-4 w-4 text-[#d8c58e]" aria-hidden />
-              Google Business Profile
+              See us on Google
             </a>
           </div>
         </article>

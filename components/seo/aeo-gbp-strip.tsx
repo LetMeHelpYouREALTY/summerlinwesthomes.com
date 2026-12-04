@@ -22,7 +22,7 @@ type AeoGbpStripProps = {
 };
 
 /**
- * Visible AEO (Answer Engine Optimization) + Google Business Profile
+ * Visible AEO (Answer Engine Optimization) + See us on Google
  * authority strip rendered across every page. Provides a concise, quotable
  * direct answer paired with verified GBP NAP and direct links to
  * https://share.google/jIqAhiIrDOHXMN53Q.
@@ -33,7 +33,7 @@ export default function AeoGbpStrip({ path }: AeoGbpStripProps) {
 
   return (
     <section
-      aria-label="Quick answer and verified Google Business Profile details"
+      aria-label="Quick answer, hours, and how to reach us"
       className="border-y border-[#c6a769]/35 bg-[#faf8f4] px-4 py-8"
     >
       <div className="mx-auto max-w-6xl rounded-2xl border border-[#c6a769]/40 bg-white p-6 shadow-sm md:p-8">
@@ -65,7 +65,7 @@ export default function AeoGbpStrip({ path }: AeoGbpStripProps) {
 
           <div className="rounded-xl border border-[#0b1226]/10 bg-[#0b1226] p-5 text-white">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d8c58e]">
-              Verified Google Business Profile
+              See us on Google
             </p>
             <p className="mt-1 font-serif text-lg text-white">
               {BUSINESS.gbpTitle}

@@ -67,7 +67,7 @@ export default function GlobalRouteFaq() {
             className="inline-flex items-center gap-2 rounded-full border border-[#0b1226]/25 bg-white px-6 py-2.5 font-semibold text-[#0b1226] transition hover:border-[#0b1226]"
           >
             <ExternalLink className="h-4 w-4 text-[#8f6c2e]" aria-hidden />
-            View Google Business Profile
+            See us on Google
           </a>
         </div>
       </div>

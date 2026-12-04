@@ -50,13 +50,13 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/',
     breadcrumbLabel: 'Summerlin West Homes',
     schemaType: 'WebPage',
-    title:
-      'Summerlin Real Estate | Luxury Homes for Sale in Summerlin West, Las Vegas',
+    title: 'Summerlin West Homes for Sale | Las Vegas',
     description:
-      'Summerlin Real Estate | Homes by Dr. Jan Duffy (10777 W Twain Ave #333, Las Vegas, NV 89135). Search luxury homes for sale in Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
+      'Summerlin West homes for sale, from the 215 Beltway to Red Rock. West Summerlin homes in The Ridges, Red Rock Country Club, Sun City, and Del Webb. Call (702) 842-0410. 10777 W Twain Ave #333, Las Vegas, NV 89135.',
     keywords: [
-      'Summerlin Real Estate',
       'Summerlin West homes for sale',
+      'west summerlin homes for sale',
+      'Summerlin Real Estate',
       'Dr. Jan Duffy REALTOR',
       'The Ridges Las Vegas luxury homes',
       'Red Rock Country Club real estate',
@@ -75,7 +75,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       'Del Webb',
       'Las Vegas NV 89135',
     ],
-    aeoEyebrow: 'Direct Answer · Verified Google Business Profile',
+    aeoEyebrow: 'A short answer',
     aeoQuestion:
       'Who is the luxury real estate specialist for Summerlin West, Las Vegas?',
     aeoAnswer: `${GBP_OFFICE_SUMMARY} is led by Dr. Jan Duffy, REALTOR®, with Berkshire Hathaway HomeServices Nevada Properties. Services span luxury residential sales, buyer representation, new construction, 55+ active adult communities, investment consulting, divorce and probate real estate, and relocation across ZIP codes 89134, 89135, 89138, 89144, and 89166.`,
@@ -85,7 +85,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question:
           'Where is the office for Summerlin Real Estate | Homes by Dr. Jan Duffy?',
-        answer: `The verified Google Business Profile is ${BUSINESS.gbpTitle}. Hours are ${BUSINESS.hoursLabel}, and the direct line is ${BUSINESS.phoneDisplay}.`,
+        answer: `This is ${BUSINESS.gbpTitle}. Hours are ${BUSINESS.hoursLabel}, and the direct line is ${BUSINESS.phoneDisplay}.`,
       },
       {
         question:
@@ -95,14 +95,18 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         question:
-          'What real estate services are offered on the Google Business Profile?',
+          'What real estate services does Dr. Jan Duffy offer?',
         answer:
           'Verified services include luxury residential home sales, buyer representation, new construction sales, 55+ active adult community sales, investment property consulting, divorce and probate real estate, and relocation services.',
       },
       {
-        question:
-          'How can I search live Summerlin West MLS listings or schedule a private tour?',
-        answer: `Browse live MLS listings directly on this website or through the RealScout map search across ZIP codes 89134–89144, then call ${BUSINESS.phoneDisplay} or book a 30-minute consultation online.`,
+        question: 'Where can I see Summerlin West homes for sale?',
+        answer: `Start on this page, then open the home search for The Ridges, Red Rock Country Club, Sun City, and Del Webb. Call ${BUSINESS.phoneDisplay} to tour a home.`,
+      },
+      {
+        question: 'What does west Summerlin homes for sale include?',
+        answer:
+          'West Summerlin homes for sale here cover the villages from the 215 Beltway toward Red Rock Canyon: The Ridges, Red Rock Country Club, The Paseos, The Crossing, Stonebridge, Sun City, and Del Webb.',
       },
     ],
   },
@@ -137,17 +141,17 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         question:
-          'How do I verify Dr. Jan Duffy’s Google Business Profile and office location?',
-        answer: `Visit the verified Google Business Profile at ${BUSINESS.gbpShareUrl}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
+          'How do I confirm Dr. Jan Duffy’s office and hours?',
+        answer: `Visit our Google listing at ${BUSINESS.gbpShareUrl}. The office is open ${BUSINESS.hoursLabel}. Call ${BUSINESS.phoneDisplay}.`,
       },
       {
         question: 'Does Dr. Jan Duffy handle divorce, probate, and relocation sales?',
         answer:
-          'Yes. Divorce and probate real estate, investment property consulting, 55+ active adult sales, new construction, luxury residential sales, buyer representation, and relocation services are all core services listed on the Google Business Profile.',
+          'Yes. Divorce and probate real estate, investment property consulting, 55+ active adult sales, new construction, luxury residential sales, buyer representation, and relocation services are all part of the work Dr. Jan Duffy does directly.',
       },
       {
         question: 'How do I book a 30-minute buyer or seller consultation?',
-        answer: `Call ${BUSINESS.phoneDisplay} daily between 8:00 AM and 8:00 PM Pacific Time or schedule directly through the Calendly appointment link connected to our Google Business Profile.`,
+        answer: `Call ${BUSINESS.phoneDisplay} daily between 8:00 AM and 8:00 PM Pacific Time or schedule directly through the Calendly appointment link connected on Google.`,
       },
     ],
   },
@@ -155,11 +159,11 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/listings',
     breadcrumbLabel: 'Luxury Listings',
     schemaType: 'CollectionPage',
-    title: 'Summerlin West Homes for Sale | Live Las Vegas Luxury MLS Listings',
+    title: 'Summerlin West Homes for Sale',
     description:
-      'View live Summerlin West, The Ridges, and Red Rock Country Club MLS listings updated throughout the day. Represented by Summerlin Real Estate | Homes by Dr. Jan Duffy.',
+      'View live Summerlin West, The Ridges, and Red Rock Country Club homes for sale updated throughout the day. Represented by Summerlin Real Estate | Homes by Dr. Jan Duffy.',
     keywords: [
-      'Summerlin West MLS listings',
+      'Summerlin West homes for sale',
       'luxury homes for sale Summerlin',
       '89135 homes for sale',
       '89138 homes for sale',
@@ -168,18 +172,18 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-listings',
     faqImageId: 'service-luxury-buying',
     geoFocus: ['Summerlin West', 'The Ridges', 'Red Rock Country Club', 'ZIP 89135', 'ZIP 89138'],
-    aeoEyebrow: 'Live MLS Feed · Updated Continuously',
+    aeoEyebrow: 'Homes updated through the day',
     aeoQuestion:
       'How do I view active luxury homes for sale in Summerlin West right now?',
-    aeoAnswer: `This page connects directly to the Las Vegas REALTORS MLS through RealScout for ${GBP_OFFICE_SUMMARY}. Listings span custom estates in The Ridges, guard-gated golf homes in Red Rock Country Club, new builds in Summerlin West, and single-story residences in Sun City and Del Webb across ZIPs 89134, 89135, 89138, and 89144.`,
-    serviceName: 'Live Summerlin West MLS Listing Alerts & Private Tours',
+    aeoAnswer: `This page shows current Summerlin homes for sale through RealScout for ${GBP_OFFICE_SUMMARY}. Listings span custom estates in The Ridges, guard-gated golf homes in Red Rock Country Club, new builds in Summerlin West, and single-story residences in Sun City and Del Webb across ZIPs 89134, 89135, 89138, and 89144.`,
+    serviceName: 'Summerlin West new-home alerts and private tours',
     serviceDescription:
-      'Real-time Las Vegas MLS search and private showing coordination for luxury homes, townhomes, and new construction in Summerlin West.',
+      'Real-time Las Vegas home search and private showing coordination for luxury homes, townhomes, and new construction in Summerlin West.',
     faqs: [
       {
-        question: 'Are the Summerlin West MLS listings on this page updated in real time?',
+        question: 'Are the Summerlin West homes for sale on this page updated in real time?',
         answer:
-          'Yes. Listings refresh directly from the Las Vegas REALTORS MLS feed throughout the day so you can track active homes, price adjustments, and new arrivals before weekend showings.',
+          'Yes. The homes on this page refresh throughout the day, so you can see what is for sale, price changes, and new arrivals before weekend showings.',
       },
       {
         question: 'What price tiers are included in Summerlin West listings?',
@@ -196,12 +200,13 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     path: '/properties/search',
     breadcrumbLabel: 'Property Search',
     schemaType: 'SearchResultsPage',
-    title: 'Search Summerlin West Homes for Sale | Live MLS Map & Filters',
+    title: 'West Summerlin Homes for Sale',
     description:
-      'Search Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb homes for sale by village, price, bedrooms, and architectural style.',
+      'Search west Summerlin homes for sale by village, price, and bedrooms. Summerlin West homes in The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
     keywords: [
-      'search Summerlin West homes',
-      'Las Vegas MLS map search',
+      'west summerlin homes for sale',
+      'Summerlin West homes for sale',
+      'Las Vegas home map search',
       '89135 real estate search',
       '89138 homes for sale',
       'Sun City Summerlin search',
@@ -209,13 +214,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-search',
     faqImageId: 'h3-kitchen',
     geoFocus: ['Summerlin West', 'ZIP 89134', 'ZIP 89135', 'ZIP 89138', 'ZIP 89144'],
-    aeoEyebrow: 'Interactive MLS Search · 89134–89144',
-    aeoQuestion:
-      'How can I filter Summerlin West homes by village, price, and bedrooms?',
-    aeoAnswer: `Use the interactive RealScout search bar and filter controls on this page to narrow active MLS homes by price range, bedrooms, property type, and Summerlin submarket. Save custom searches for instant listing alerts backed by ${GBP_OFFICE_SUMMARY}.`,
-    serviceName: 'Custom MLS Property Search & Listing Alerts',
+    aeoEyebrow: 'Home search · 89134–89144',
+    aeoQuestion: 'How do I search west Summerlin homes for sale?',
+    aeoAnswer: `Use the interactive RealScout search bar and filter controls on this page to narrow homes for sale by price range, bedrooms, property type, and Summerlin submarket. Save custom searches for instant listing alerts backed by ${GBP_OFFICE_SUMMARY}.`,
+    serviceName: 'Custom home search & Listing Alerts',
     serviceDescription:
-      'Interactive MLS property filtering and automated new-listing alerts across Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
+      'Home search filters and automated new-listing alerts across Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
     faqs: [
       {
         question: 'Can I search single-story, townhome, and custom estate listings here?',
@@ -224,12 +228,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         question: 'How do I receive instant alerts when a home lists in my preferred village?',
-        answer: `Register through the RealScout onboarding link or call ${BUSINESS.phoneDisplay} to have Dr. Jan Duffy configure village-specific MLS alerts for The Ridges, The Paseos, Red Rock Country Club, Stonebridge, or Sun City.`,
+        answer: `Register through the RealScout onboarding link or call ${BUSINESS.phoneDisplay} to have Dr. Jan Duffy configure village alerts when a home is listed for The Ridges, The Paseos, Red Rock Country Club, Stonebridge, or Sun City.`,
       },
       {
         question: 'Does search coverage include 55+ communities like Sun City and Del Webb?',
         answer:
-          'Yes. Active single-story residences in Sun City Summerlin and Del Webb communities are included in the MLS search and custom alert service.',
+          'Yes. Active single-story residences in Sun City Summerlin and Del Webb communities are included in the home search and custom alert service.',
       },
     ],
   },
@@ -287,7 +291,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question: 'Are HOA fees identical across Summerlin West villages?',
         answer:
-          'No. Properties typically carry the Summerlin master association fee plus a village or sub-association fee (and SID/LID assessments in newer sections). Dr. Jan Duffy verifies exact HOA and SID/LID schedules for every property before you submit an offer.',
+          'No. Properties typically carry the Summerlin master association fee plus a village or sub-association fee (and special tax bills in newer sections). Dr. Jan Duffy verifies exact HOA and special tax bills schedules for every property before you submit an offer.',
       },
     ],
   },
@@ -307,10 +311,10 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-villages-comparison',
     faqImageId: 'village-red-rock-cc',
     geoFocus: ['The Ridges', 'Red Rock Country Club', 'The Paseos', 'The Crossing', 'Stonebridge'],
-    aeoEyebrow: 'Side-by-Side Village Matrix · Buyer Decision Guide',
+    aeoEyebrow: 'Compare villages side by side',
     aeoQuestion:
       'How do Summerlin West villages compare on pricing, architecture, HOA layers, and commute access?',
-    aeoAnswer: `Comparing villages by architecture, guard-gate security, master + sub-HOA fees, SID/LID payoff balances, and proximity to the 215 Beltway or Red Rock Canyon prevents costly mismatches. ${GBP_OFFICE_SUMMARY} provides village-by-village comps and full HOA breakdowns before you tour.`,
+    aeoAnswer: `Comparing villages by architecture, guard-gate security, master and village HOA fees and any special tax still owed, and proximity to the 215 Beltway or Red Rock Canyon prevents costly mismatches. ${GBP_OFFICE_SUMMARY} provides village-by-recent sales in that village and full HOA breakdowns before you tour.`,
     itemListName: 'Summerlin West Village Comparison Factors',
     itemListEntries: [
       'The Ridges — Guard-Gated Custom Estates',
@@ -356,13 +360,13 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-market',
     faqImageId: 'market-luxury-sunset',
     geoFocus: ['Summerlin West', 'ZIP 89134', 'ZIP 89135', 'ZIP 89138', 'ZIP 89144', 'Clark County'],
-    aeoEyebrow: 'Hyperlocal Market Intelligence · 89134–89144',
+    aeoEyebrow: 'Summerlin West market · 89134–89144',
     aeoQuestion:
       'What drives home prices and days on market in Summerlin West?',
-    aeoAnswer: `Pricing in Summerlin West varies sharply by village elevation, Red Rock view orientation, lot size, interior renovation level, and whether a property sits behind a guard gate. ${GBP_OFFICE_SUMMARY} prepares street-level MLS comparative analyses rather than relying on broad Clark County averages.`,
+    aeoAnswer: `Pricing in Summerlin West varies sharply by village elevation, Red Rock view orientation, lot size, interior renovation level, and whether a property sits behind a guard gate. ${GBP_OFFICE_SUMMARY} prepares a comparison of recent sales on that street rather than relying on broad Clark County averages.`,
     serviceName: 'Summerlin West Comparative Market & Investment Analysis',
     serviceDescription:
-      'Village-level MLS pricing, absorption rate tracking, and investment property consulting across Summerlin, Las Vegas, and Henderson.',
+      'Village pricing, how fast homes are selling, and investment advice across Summerlin, Las Vegas, and Henderson.',
     faqs: [
       {
         question: 'Why do broad Las Vegas averages differ from Summerlin West pricing?',
@@ -376,7 +380,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         question: 'Can Dr. Jan Duffy analyze investment property returns in Summerlin and Henderson?',
-        answer: `Yes. Investment property consulting is a verified service on our Google Business Profile (${BUSINESS.gbpShareUrl}). Call ${BUSINESS.phoneDisplay} to review HOA rental rules, cap-rate projections, and long-term resale liquidity.`,
+        answer: `Yes. Investment property consulting is a verified service on our Google listing (${BUSINESS.gbpShareUrl}). Call ${BUSINESS.phoneDisplay} to review HOA rental rules, expected rental return, and how easy the home may be to sell later.`,
       },
     ],
   },
@@ -386,7 +390,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'WebPage',
     title: 'Summerlin West Market Snapshot | Monthly Luxury Housing Brief',
     description:
-      'Current Summerlin West market snapshot: buyer leverage, inventory cadence, luxury pricing considerations, and street-level MLS strategy from Dr. Jan Duffy.',
+      'Current Summerlin West market snapshot: buyer leverage, inventory cadence, luxury pricing considerations, and street-by-street strategy from Dr. Jan Duffy.',
     keywords: [
       'Summerlin West market snapshot',
       'Summerlin housing report',
@@ -396,10 +400,10 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'market-luxury-sunset',
     faqImageId: 'h3-cma-review',
     geoFocus: ['Summerlin West', 'The Ridges', 'Red Rock Country Club', 'Las Vegas NV 89135'],
-    aeoEyebrow: 'Monthly Market Brief · Closed-Sale Grounded',
+    aeoEyebrow: 'This month’s market · based on recent sales',
     aeoQuestion:
       'How should buyers and sellers read the current Summerlin West market snapshot?',
-    aeoAnswer: `In Summerlin West, turnkey homes with unobstructed mountain views or modern renovations command faster offers, while dated properties require disciplined pricing against active competition. ${GBP_OFFICE_SUMMARY} reviews closed 90-day village comps before any client prices a listing or drafts an offer.`,
+    aeoAnswer: `In Summerlin West, turnkey homes with unobstructed mountain views or modern renovations command faster offers, while dated properties require disciplined pricing against active competition. ${GBP_OFFICE_SUMMARY} reviews homes that sold in that village in the last 90 days before any client prices a listing or drafts an offer.`,
     faqs: [
       {
         question:
@@ -411,11 +415,11 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
         question:
           'What factors move the needle fastest for Summerlin West sellers?',
         answer:
-          'Accurate launch pricing anchored to closed village comps, architectural twilight photography, professional staging, and pre-listing walkthrough preparation consistently shorten time on market.',
+          'Accurate launch pricing anchored to homes that sold in that village, architectural twilight photography, professional staging, and pre-listing walkthrough preparation consistently shorten time on market.',
       },
       {
         question: 'How do I get a custom market snapshot for my exact Summerlin street?',
-        answer: `Call ${BUSINESS.phoneDisplay} or visit our verified Google Business Profile (${BUSINESS.gbpShareUrl}) to request a complimentary street-level MLS market brief from Dr. Jan Duffy.`,
+        answer: `Call ${BUSINESS.phoneDisplay} or visit our Google listing (${BUSINESS.gbpShareUrl}) to request a complimentary street-by-street market brief from Dr. Jan Duffy.`,
       },
     ],
   },
@@ -425,24 +429,24 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'WebPage',
     title: 'Summerlin West Home Valuation | What Is My Summerlin Home Worth?',
     description:
-      'Get an instant Summerlin West home value estimate paired with a street-level comparative market analysis from Dr. Jan Duffy (10777 W Twain Ave #333, Las Vegas, NV 89135).',
+      'Get an instant Summerlin West home value estimate, then a comparison of recent sales on your street from Dr. Jan Duffy (10777 W Twain Ave #333, Las Vegas, NV 89135).',
     keywords: [
       'Summerlin West home valuation',
       'what is my Summerlin home worth',
       '89135 home value estimate',
-      'Las Vegas luxury CMA',
+      'Las Vegas home value estimate',
       'divorce probate home valuation Las Vegas',
     ],
     heroImageId: 'hero-valuation',
     faqImageId: 'h3-cma-review',
     geoFocus: ['Summerlin West', 'The Ridges', 'Red Rock Country Club', 'ZIP 89135', 'ZIP 89138'],
-    aeoEyebrow: 'Equity & Valuation Advisory · Instant + Human CMA',
+    aeoEyebrow: 'What your home may be worth',
     aeoQuestion:
       'How do I get an accurate valuation for a luxury home in Summerlin West?',
-    aeoAnswer: `Automated models miss view premiums, pool upgrades, lot orientation, and guard-gate positioning. Start with the RealScout valuation tool on this page, then pair it with a room-by-room comparative market analysis from ${GBP_OFFICE_SUMMARY}—including discreet valuations for estate, divorce, and probate sales.`,
-    serviceName: 'Summerlin West Luxury Home Valuation & CMA',
+    aeoAnswer: `Online estimates miss the view, the pool, the lot, and whether the village has a gate. Start with the value tool on this page, then walk the home with ${GBP_OFFICE_SUMMARY} and compare it with homes that sold nearby. That includes private valuations for estate, divorce, and probate sales.`,
+    serviceName: 'Summerlin West home valuation',
     serviceDescription:
-      'Automated equity estimate paired with an in-person comparative market analysis covering lot premiums, upgrades, and recent closed village comps.',
+      'An online estimate paired with a walkthrough and a comparison of recent sales, including upgrades and homes that sold in that village.',
     faqs: [
       {
         question:
@@ -453,12 +457,12 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question:
           'Does Dr. Jan Duffy provide valuations for divorce or probate real estate?',
-        answer: `Yes. Divorce and probate real estate is a verified specialty on our Google Business Profile (${BUSINESS.gbpShareUrl}). Call ${BUSINESS.phoneDisplay} for a discreet, documented valuation.`,
+        answer: `Yes. Divorce and probate real estate is a verified specialty on our Google listing (${BUSINESS.gbpShareUrl}). Call ${BUSINESS.phoneDisplay} for a discreet, documented valuation.`,
       },
       {
-        question: 'How long does an in-person Summerlin West CMA take?',
+        question: 'How long does an in-person Summerlin West price review take?',
         answer:
-          'After a 30-minute walkthrough of your residence, Dr. Jan Duffy delivers a written comparative market analysis within 24 hours.',
+          'After a 30-minute walkthrough, Dr. Jan Duffy sends a written comparison of recent sales within 24 hours.',
       },
     ],
   },
@@ -468,7 +472,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     schemaType: 'WebPage',
     title: 'Sell Your Summerlin West Luxury Home | Dr. Jan Duffy, REALTOR®',
     description:
-      'List your Summerlin West, The Ridges, or Red Rock Country Club home with Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties. Strategic pricing, luxury media, and SentriGuard security.',
+      'List your Summerlin West, The Ridges, or Red Rock Country Club home with Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties. Strategic pricing, luxury media, and a secure lockbox.',
     keywords: [
       'sell my Summerlin West home',
       'Summerlin luxury listing agent',
@@ -478,10 +482,10 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-sell',
     faqImageId: 'service-luxury-selling',
     geoFocus: ['Summerlin West', 'The Ridges', 'Red Rock Country Club', 'Sun City', 'Las Vegas NV 89135'],
-    aeoEyebrow: 'Luxury Seller Representation · BHHS Nevada Properties',
+    aeoEyebrow: 'Selling with Berkshire Hathaway Nevada Properties',
     aeoQuestion:
       'What is the listing process for selling a luxury home in Summerlin West?',
-    aeoAnswer: `${GBP_OFFICE_SUMMARY} leads every listing personally through six structured steps: on-site walkthrough and timeline, village pricing and positioning, prep and architectural media, MLS/BHHS syndication with SentriGuard-verified showings, negotiation through closing, and coordinated next-home transition.`,
+    aeoAnswer: `${GBP_OFFICE_SUMMARY} leads every listing personally through six structured steps: on-site walkthrough and timeline, village pricing and positioning, prep and architectural media, posting the home on the listing sites, with lockbox showings, negotiation through closing, and coordinated next-home transition.`,
     serviceName: 'Luxury Residential Home Sales & Listing Representation',
     serviceDescription:
       'Full-service luxury listing representation across Summerlin West, The Ridges, Red Rock Country Club, Sun City, and Del Webb.',
@@ -489,7 +493,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     howToSteps: [
       {
         name: 'On-Site Walkthrough & Timeline',
-        text: 'Walk the residence together, align on move timing, and verify HOA, SID/LID, and disclosure requirements.',
+        text: 'Walk the residence together, align on move timing, and verify HOA fees, special tax bills, and required disclosures.',
       },
       {
         name: 'Village Pricing & Positioning',
@@ -497,11 +501,11 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         name: 'Prep, Staging & Luxury Media',
-        text: 'Complete targeted high-ROI prep, luxury staging, architectural daylight/twilight photography, and 3D tours before MLS activation.',
+        text: 'Complete targeted high-ROI prep, luxury staging, architectural daylight/twilight photography, and 3D tours before the home is listed.',
       },
       {
         name: 'Syndication & Private Showings',
-        text: 'Syndicate across Las Vegas REALTORS MLS, RealScout buyer alerts, Berkshire Hathaway luxury channels, and SentriGuard-secured private tours.',
+        text: 'Post the home on local listing sites, alert matching buyers, share it through Berkshire Hathaway, and show it with a secure lockbox.',
       },
       {
         name: 'Negotiation Through Clean Closing',
@@ -516,7 +520,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question: 'What marketing tools are included when listing with Dr. Jan Duffy?',
         answer:
-          'Listings leverage Las Vegas REALTORS MLS distribution, Berkshire Hathaway HomeServices Nevada Properties luxury networks, RealScout buyer matching, architectural photography, and SentriGuard lockbox showing security.',
+          'Your home is posted on the local listing sites and through Berkshire Hathaway HomeServices Nevada Properties. Matching buyers get an alert. The home is photographed, and showings use a secure lockbox.',
       },
       {
         question: 'Do I work directly with Dr. Jan Duffy or get handed off to a junior team?',
@@ -545,13 +549,13 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-buying',
     faqImageId: 'h3-buyer-keys',
     geoFocus: ['Summerlin West', 'Stonebridge', 'Grand Park', 'The Ridges', 'Sun City Summerlin'],
-    aeoEyebrow: 'Step-by-Step Buyer Playbook · Resale & New Build',
+    aeoEyebrow: 'How buying a home here works',
     aeoQuestion:
       'What steps and ownership costs should buyers know before purchasing in Summerlin West?',
-    aeoAnswer: `Buying in Summerlin West involves six clear steps: financial pre-approval, village and HOA/SID-LID comparison, live MLS & new-construction touring, street-level comp analysis before offering, comprehensive inspection and HOA document review, and escrow closing. ${GBP_OFFICE_SUMMARY} represents buyers across resale, new construction, and 55+ active adult communities.`,
+    aeoAnswer: `Buying in Summerlin West involves six clear steps: financial pre-approval, village and HOA fees and special tax comparison, current homes for sale and new construction touring, a look at recent sales on that street before offering, comprehensive inspection and HOA document review, and escrow closing. ${GBP_OFFICE_SUMMARY} represents buyers across resale, new construction, and 55+ active adult communities.`,
     serviceName: 'Summerlin West Buyer & New Construction Representation',
     serviceDescription:
-      'Independent buyer representation covering resale homes, new-construction builder negotiations, HOA/SID-LID review, and private showings.',
+      'Independent buyer representation covering resale homes, new-construction builder negotiations, HOA fees and special tax review, and private showings.',
     howToName: '6 Steps to Buying a Home in Summerlin West',
     howToSteps: [
       {
@@ -559,11 +563,11 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
         text: 'Align jumbo, conventional, or cash verification before touring competitive Summerlin West inventory.',
       },
       {
-        name: 'Village, HOA & SID/LID Selection',
-        text: 'Compare master association dues, sub-HOA fees, guard-gate amenities, and SID/LID payoff balances across villages.',
+        name: 'Compare the village and the HOA',
+        text: 'Compare master association dues, sub-HOA fees, guard-gate amenities, and special tax balances across villages.',
       },
       {
-        name: 'Live MLS & New-Build Tours',
+        name: 'Tours of homes for sale and new builds',
         text: 'Tour shortlisted resale homes and builder model collections with independent representation from your first visit.',
       },
       {
@@ -594,7 +598,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       {
         question:
           'Can Dr. Jan Duffy represent out-of-state relocation buyers via virtual tours?',
-        answer: `Yes. Relocation services are a verified specialty on our Google Business Profile (${BUSINESS.gbpShareUrl}). We conduct live high-definition video walkthroughs, neighborhood drive-throughs, and remote closing coordination.`,
+        answer: `Yes. Relocation services are a verified specialty on our Google listing (${BUSINESS.gbpShareUrl}). We conduct live high-definition video walkthroughs, neighborhood drive-throughs, and remote closing coordination.`,
       },
     ],
   },
@@ -614,10 +618,10 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-mortgage',
     faqImageId: 'h3-closing-table',
     geoFocus: ['Summerlin West', 'Clark County NV', 'ZIP 89135', 'ZIP 89138'],
-    aeoEyebrow: 'Interactive Payment Estimator · Clark County Tax & HOA Ready',
+    aeoEyebrow: 'Estimate your monthly payment',
     aeoQuestion:
       'What costs belong in a realistic Summerlin West monthly housing payment?',
-    aeoAnswer: `A realistic Summerlin West monthly payment includes principal and interest, Clark County property taxes (Nevada has no state income tax and caps residential tax increases under AB 489), homeowners insurance, master and sub-association HOA dues, and any applicable SID/LID assessment. ${GBP_OFFICE_SUMMARY} connects buyers with trusted local jumbo and conventional lenders.`,
+    aeoAnswer: `A realistic Summerlin West monthly payment includes principal and interest, Clark County property taxes (Nevada has no state income tax and caps residential tax increases under AB 489), homeowners insurance, master and sub-association HOA dues, and any applicable special tax bill. ${GBP_OFFICE_SUMMARY} connects buyers with trusted local jumbo and conventional lenders.`,
     faqs: [
       {
         question: 'Should I include both master HOA and village sub-HOA dues in my estimate?',
@@ -652,7 +656,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-schools',
     faqImageId: 'school-private-campus',
     geoFocus: ['Summerlin West', 'Clark County School District', 'West Las Vegas'],
-    aeoEyebrow: 'Campus & Zoning Reference · Verify With CCSD',
+    aeoEyebrow: 'Schools and zoning · confirm with the district',
     aeoQuestion:
       'Which public and private school campuses are located near Summerlin West?',
     aeoAnswer: `Summerlin West addresses are zoned within the Clark County School District (CCSD) with nearby campuses including Palo Verde High School, Sig Rogich Middle School, and multiple Summerlin elementary schools, alongside private institutions such as The Meadows School, Faith Lutheran Middle School & High School, Alexander Dawson School, and Bishop Gorman High School. ${GBP_OFFICE_SUMMARY} provides official CCSD zoning lookup links for every listing you tour.`,
@@ -792,7 +796,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     heroImageId: 'hero-schools-commute',
     faqImageId: 'service-relocation-valley',
     geoFocus: ['Summerlin West', 'Downtown Summerlin', 'Red Rock Canyon', '215 Beltway', 'Las Vegas NV 89135'],
-    aeoEyebrow: 'Relocation Planning Brief · Verified GBP Service',
+    aeoEyebrow: 'Moving to Summerlin',
     aeoQuestion:
       'How do relocating buyers balance commute times, school access, and amenities in Summerlin West?',
     aeoAnswer: `Relocating buyers typically evaluate three variables simultaneously: drive time to Harry Reid International Airport and major employers via the 215 Beltway, verified CCSD or private school proximity, and daily access to Downtown Summerlin, trails, and Red Rock Canyon. ${GBP_OFFICE_SUMMARY} offers dedicated relocation consulting and curated village tours.`,
@@ -813,7 +817,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       },
       {
         question: 'Can I coordinate buying in Summerlin West while selling out of state?',
-        answer: `Yes. Call ${BUSINESS.phoneDisplay} or book through our Google Business Profile (${BUSINESS.gbpShareUrl}) to align bridge timelines, rent-backs, or contingent closing schedules.`,
+        answer: `Yes. Call ${BUSINESS.phoneDisplay} or book on Google (${BUSINESS.gbpShareUrl}) to align bridge timelines, rent-backs, or contingent closing schedules.`,
       },
     ],
   },
@@ -862,7 +866,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     faqs: [
       {
         question: 'Where is the Summerlin Real Estate office located?',
-        answer: `The Google Maps coordinates for ${BUSINESS.gbpTitle} are ${BUSINESS.latitude}, ${BUSINESS.longitude}. This is the same pin as the Google Business Profile at ${BUSINESS.gbpShareUrl}.`,
+        answer: `The Google Maps coordinates for ${BUSINESS.gbpTitle} are ${BUSINESS.latitude}, ${BUSINESS.longitude}. This is the same pin as the Google listing at ${BUSINESS.gbpShareUrl}.`,
       },
       {
         question: 'What are the office hours?',

@@ -12,8 +12,9 @@ import {
 } from '@/lib/business';
 
 const BUYER_LINKS = [
-  { href: '/listings', label: 'Summerlin West Luxury Listings' },
-  { href: '/properties/search', label: 'Search Homes by Village & Price' },
+  { href: '/', label: 'Summerlin West Homes for Sale' },
+  { href: '/properties/search', label: 'West Summerlin Homes for Sale' },
+  { href: '/listings', label: 'Browse Summerlin West Homes' },
   { href: '/buying-guide', label: 'Summerlin West Home Buying Guide' },
   { href: '/home-valuation', label: 'Summerlin West Home Valuation' },
   { href: '/sell-your-home', label: 'Sell Your Summerlin Home' },
@@ -79,7 +80,7 @@ export default function SiteFooter() {
                 className="inline-flex items-center gap-1.5 text-[#d8c58e] hover:underline"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                Verified Google Business Profile
+                See us on Google
               </a>
               <a
                 href={directionsHref()}
@@ -123,7 +124,7 @@ export default function SiteFooter() {
               ))}
             </ul>
             <h4 className="mb-2 mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-[#d8c58e]">
-              GBP Specialties
+              What we help with
             </h4>
             <ul className="space-y-1 text-xs text-white/70">
               {GBP_SERVICES.map((service) => (
@@ -179,7 +180,7 @@ export default function SiteFooter() {
               rel="noopener noreferrer"
               className="font-semibold text-[#d8c58e] underline-offset-2 hover:underline"
             >
-              Google Business Profile
+              See us on Google
             </a>
             <span className="text-white/30">·</span>
             <a
@@ -190,10 +191,10 @@ export default function SiteFooter() {
             </a>
           </p>
           <p className="mx-auto mt-4 max-w-4xl leading-relaxed text-white/60">
-            Listing information is provided by participating Las Vegas REALTORS®
-            MLS brokers and is deemed reliable but not guaranteed. Buyers should
-            independently verify square footage, property taxes, HOA/SID-LID
-            assessments, and school zoning. Equal Housing Opportunity.
+            Home listings come from local Las Vegas brokers. The details are
+            useful, and they are not guaranteed. Buyers should check square
+            footage, property taxes, HOA fees, any special tax bills, and school
+            zoning on their own. Equal Housing Opportunity.
           </p>
         </div>
       </div>

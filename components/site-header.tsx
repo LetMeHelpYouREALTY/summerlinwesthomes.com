@@ -221,7 +221,7 @@ export default function SiteHeader() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-semibold text-[#d8c58e] transition hover:text-[#ebdcb2]"
           >
-            <span>Verified Google Business Profile</span>
+            <span>See us on Google</span>
             <ExternalLink className="h-3 w-3" aria-hidden />
           </a>
         </div>
@@ -446,7 +446,7 @@ export default function SiteHeader() {
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center gap-1 font-semibold text-[#d8c58e] underline"
               >
-                Open Google Business Profile
+                See us on Google
                 <ExternalLink className="h-3 w-3" aria-hidden />
               </a>
             </div>

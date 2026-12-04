@@ -15,7 +15,7 @@ export default function SellYourHomePage() {
         imageId="hero-sell"
         eyebrow={`Luxury Listing Representation · ${BUSINESS.gbpTitle}`}
         title="Sell Your Summerlin West Home for Maximum Value"
-        subtitle="Precision village-comp pricing, architectural photography, Berkshire Hathaway HomeServices global luxury syndication, and verified SentriGuard showing security."
+        subtitle="Pricing from recent sales, architectural photography, sharing the home on luxury listing sites, and a secure lockbox."
       />
 
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-14">
@@ -49,7 +49,7 @@ export default function SellYourHomePage() {
             <CalendlyInlineSection
               intent="seller"
               title="Book Your Private Listing Consultation"
-              description={`Include your Summerlin address so ${BUSINESS.agentName} pulls closed village comps and net-sheet scenarios before your 30-minute strategy call.`}
+              description={`Include your Summerlin address so ${BUSINESS.agentName} pulls homes that sold in that village and an estimate of what you would take home, before your 30-minute call.`}
             />
           </div>
         </section>
@@ -76,17 +76,17 @@ export default function SellYourHomePage() {
               {
                 imageId: 'h3-staging',
                 heading: 'Editorial Staging & Twilight Photography',
-                text: 'Pre-market punch lists, luxury staging coordination, drone Red Rock view framing, and architectural twilight imagery before day one on MLS.',
+                text: 'Pre-market punch lists, luxury staging coordination, drone Red Rock view framing, and architectural twilight imagery before the first day on the market.',
               },
               {
                 imageId: 'h3-office',
                 heading: 'Discreet Divorce, Probate & Executive Sales',
-                text: 'Verified on our Google Business Profile: calm, court-compliant representation for divorce, estate, probate, and confidential executive listings.',
+                text: 'Verified on our Google listing: calm, court-compliant representation for divorce, estate, probate, and confidential executive listings.',
               },
               {
                 imageId: 'h3-closing-table',
                 heading: 'Contract Negotiation & Showing Security',
-                text: 'Every showing is tracked through verified SentriGuard Lockbox access with buyer pre-qualification review before private access is granted.',
+                text: 'Every showing uses a secure lockbox, and the buyer is checked before they get private access.',
               },
             ]}
           />
@@ -108,22 +108,22 @@ export default function SellYourHomePage() {
               {
                 imageId: 'h3-consultation',
                 heading: '1. On-Site Walkthrough & Timeline',
-                text: 'Walk the residence together, align on your move timeline, and verify HOA, SID/LID, and disclosure requirements.',
+                text: 'Walk the residence together, align on your move timeline, and verify HOA fees, special tax bills, and required disclosures.',
               },
               {
                 imageId: 'market-luxury-sunset',
                 heading: '2. Village Pricing & Positioning',
-                text: 'Analyze closed comps in The Ridges, Red Rock CC, Paseos, or Sun City so your launch price captures qualified buyers in week one.',
+                text: 'Analyze homes that sold in The Ridges, Red Rock CC, Paseos, or Sun City so your launch price captures qualified buyers in week one.',
               },
               {
                 imageId: 'h3-kitchen',
                 heading: '3. Prep, Staging & Luxury Media',
-                text: 'Complete targeted high-ROI prep, architectural photography, 3D tours, and property brochures before MLS activation.',
+                text: 'Complete targeted high-ROI prep, architectural photography, 3D tours, and property brochures before the home is listed.',
               },
               {
                 imageId: 'h3-showing',
                 heading: '4. Syndication & Private Showings',
-                text: 'Launch across Las Vegas MLS, BHHS luxury channels, and RealScout buyer alerts with SentriGuard-verified showings.',
+                text: 'The home goes on Las Vegas listing sites, Berkshire Hathaway luxury sites, and buyer alerts, with lockbox showings.',
               },
               {
                 imageId: 'h3-sold-home',
@@ -145,13 +145,13 @@ export default function SellYourHomePage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#d8c58e]">
                 <ShieldCheck className="h-4 w-4" aria-hidden />
-                Verified Google Business Profile Listing Standard
+                How a listing is handled
               </div>
               <h3 className="mt-2 font-serif text-2xl text-white md:text-3xl">
-                Protected Access, Transparent Comps &amp; Direct Representation
+                Private showings, recent sales, and one agent
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#e2e8f0]">
-                From SentriGuard Lockbox showing logs to direct communication
+                From secure lockbox records to direct communication
                 with {BUSINESS.agentName} seven days a week, every detail of
                 your sale is managed personally from the Summerlin office.
               </p>
@@ -169,7 +169,7 @@ export default function SellYourHomePage() {
                 rel="noopener noreferrer"
                 className="rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b1226]"
               >
-                Google Business Profile
+                See us on Google
               </a>
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function SellYourHomePage() {
       <ImageCta
         imageId="hero-sell"
         title="Thinking About Selling in Summerlin West?"
-        subtitle={`Call ${BUSINESS.phoneDisplay} for a confidential pricing consultation and custom net sheet.`}
+        subtitle={`Call ${BUSINESS.phoneDisplay} for a private pricing conversation and an estimate of what you would take home.`}
         primary={{ href: telHref(), label: `Call ${BUSINESS.phoneDisplay}` }}
         secondary={{ href: '/home-valuation', label: 'Instant Home Valuation' }}
       />

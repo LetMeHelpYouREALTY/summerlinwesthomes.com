@@ -169,7 +169,7 @@ export type GbpUpdate = {
 export const GBP_UPDATES: readonly GbpUpdate[] = [
   {
     id: 'gbp-live-map',
-    badge: 'Live MLS Map · 89134–89144',
+    badge: 'Homes for sale · 89134–89144',
     title: 'Explore Active Summerlin Listings on One Map',
     summary:
       'Filter active homes across ZIP codes 89134, 89135, 89138, and 89144 by price, square footage, and village proximity to Red Rock Canyon.',
@@ -207,9 +207,9 @@ export const GBP_PRODUCTS = [
   'ePropertyWatch',
   'Dream Home Collection App',
   'Percy AI App',
-  'SentriGuard Lockbox: Home Security for Homesellers',
-  'Las Vegas REALTORS MLS',
-  'MLS-Touch Mobile MLS App',
+  'Secure lockbox for showings',
+  'Local homes-for-sale list',
+  'Mobile home search',
 ] as const;
 
 export function formattedAddress(separator = ', '): string {

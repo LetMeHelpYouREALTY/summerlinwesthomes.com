@@ -150,7 +150,7 @@ export default function MortgageCalculatorPage() {
             </h2>
             <p className="mb-6 text-xs text-[#475569]">
               Illustrative estimate only—confirm actual rates, Clark County tax
-              cap, HOA fees, and SID/LID status with your lender and escrow
+              cap, HOA fees, and special tax bills with your lender and escrow
               officer.
             </p>
             <SectionImage
@@ -460,7 +460,7 @@ export default function MortgageCalculatorPage() {
               {
                 imageId: 'service-investment-advisory',
                 heading: 'SID / LID Special Assessments',
-                text: 'Newer Summerlin West phases may include a semi-annual SID/LID infrastructure assessment. Verify the payoff balance on the listing sheet before offering.',
+                text: 'Newer Summerlin West phases may include a twice-a-year special tax bill for roads and utilities. Verify the payoff balance on the listing sheet before offering.',
               },
               {
                 imageId: 'h3-consultation',
@@ -497,7 +497,7 @@ export default function MortgageCalculatorPage() {
         primary={{ href: '/listings', label: 'Browse Luxury Listings' }}
         secondary={{
           href: gbpProfileHref(),
-          label: 'Google Business Profile',
+          label: 'See us on Google',
           external: true,
         }}
       />

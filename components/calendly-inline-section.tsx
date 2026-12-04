@@ -42,7 +42,7 @@ export default function CalendlyInlineSection({
     <section className="border-t border-[#c6a769]/30 bg-white px-4 py-10 md:px-6">
       <div className="mx-auto max-w-5xl">
         <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6c2e]">
-          Verified GBP Appointment Booking · {BUSINESS.hoursLabel}
+          Book a time to talk · {BUSINESS.hoursLabel}
         </p>
         <h2 className="mt-1 mb-3 text-center font-serif text-2xl text-[#0b1226] md:text-3xl">
           {title}
@@ -71,7 +71,7 @@ export default function CalendlyInlineSection({
             rel="noopener noreferrer"
             className="inline-flex items-center rounded-lg border border-[#c6a769]/60 px-5 py-3 text-sm font-semibold text-[#0b1226] transition hover:bg-[#faf8f4]"
           >
-            Google Business Profile
+            See us on Google
           </a>
         </div>
       </div>
